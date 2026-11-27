@@ -1,0 +1,160 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { PortableTextBlock } from "emdash";
+import { PortableText } from "emdash/ui";
+import { Container } from "@structure";
+import { Prose } from "@components/content";
+import { Breadcrumbs, type BreadcrumbItemData } from "@components/navigation";
+import ScientificHtml from "./ScientificHtml.astro";
+import ScientificImage from "./ScientificImage.astro";
+import type { ServiceDetailSection } from "@site/config/services";
+import type { SiteLocale } from "@site/config/locale";
+import { editorialText } from "@site/config/editorial-copy";
+
+interface Props {
+  locale: SiteLocale;
+  title: string;
+  titleEdit?: HTMLAttributes<"h1">;
+  bodyEdit?: HTMLAttributes<"div">;
+  breadcrumbs: BreadcrumbItemData[];
+  overview?: ServiceDetailSection;
+  design?: ServiceDetailSection;
+  designBody: PortableTextBlock[];
+  primaryImage?: PortableTextBlock;
+  mainFeatures?: ServiceDetailSection;
+  featureItems: { image?: PortableTextBlock; body: PortableTextBlock[] }[];
+  supportingMedia: PortableTextBlock[];
+  additional: ServiceDetailSection[];
+  resources?: ServiceDetailSection;
+  afterResources: ServiceDetailSection[];
+}
+
+const {
+  locale,
+  title,
+  titleEdit = {},
+  bodyEdit = {},
+  breadcrumbs,
+  overview,
+  design,
+  designBody,
+  primaryImage,
+  mainFeatures,
+  featureItems,
+  supportingMedia,
+  additional,
+  resources,
+  afterResources,
+} = Astro.props;
+const t = (key: Parameters<typeof editorialText>[1]) => editorialText(locale, key);
+const portableComponents = {
+  type: { htmlBlock: ScientificHtml, image: ScientificImage },
+};
+---
+
+<section class="service-detail-banner">
+  <Container>
+    <h1 {...titleEdit}>{title}</h1>
+    <Breadcrumbs items={breadcrumbs} label={t("breadcrumb")} />
+  </Container>
+</section>
+
+<Container class="service-detail-content">
+  <div {...bodyEdit}>
+    <div class="service-detail-intro">
+      <div class="service-detail-copy">
+        {overview && (
+          <section aria-labelledby="service-overview">
+            <h2 id="service-overview">{overview.title}</h2>
+            <Prose>
+              <PortableText value={overview.body} components={portableComponents} />
+            </Prose>
+          </section>
+        )}
+      </div>
+      {primaryImage && (
+        <div class="service-detail-primary-image">
+          <PortableText value={[primaryImage]} components={portableComponents} />
+        </div>
+      )}
+    </div>
+
+    {design && (
+      <section class="service-detail-section service-design-full" aria-labelledby="service-design">
+        <h2 id="service-design">{design.title}</h2>
+        <Prose class="service-design-list">
+          <PortableText value={designBody} components={portableComponents} />
+        </Prose>
+      </section>
+    )}
+
+    {mainFeatures && featureItems.length > 0 && (
+      <section class="service-features" aria-labelledby="service-features-title">
+        <h2 id="service-features-title">{mainFeatures.title}</h2>
+        <div class:list={["service-features-grid", `service-features-grid--${featureItems.length}`]}>
+          {featureItems.map((feature) => (
+            <div class="service-feature">
+              {feature.image && (
+                <div class="service-feature-icon">
+                  <PortableText value={[feature.image]} components={portableComponents} />
+                </div>
+              )}
+              <Prose>
+                <PortableText value={feature.body} components={portableComponents} />
+              </Prose>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {supportingMedia.length > 0 && (
+      <div class="service-supporting-media">
+        <Prose>
+          <PortableText value={supportingMedia} components={portableComponents} />
+        </Prose>
+      </div>
+    )}
+
+    {additional.map((section) => (
+      <section class="service-detail-section" aria-labelledby={`service-${section.id}`}>
+        <h2 id={`service-${section.id}`}>{section.title}</h2>
+        {section.highlights && section.highlights.length > 1 ? (
+          <ul class="service-highlights">
+            {section.highlights.map((highlight) => <li>{highlight}</li>)}
+          </ul>
+        ) : (
+          <Prose>
+            <PortableText value={section.body} components={portableComponents} />
+          </Prose>
+        )}
+      </section>
+    ))}
+
+    {resources && resources.body.length > 0 && (
+      <section class="service-detail-section service-detail-resources" aria-labelledby="service-resources">
+        <h2 id="service-resources">{resources.title}</h2>
+        <div class="service-resources-grid">
+          {resources.body.map((block) => (
+            <PortableText value={[block]} components={portableComponents} />
+          ))}
+        </div>
+      </section>
+    )}
+
+    {afterResources.map((section) => (
+      <section class="service-detail-section" aria-labelledby={`service-${section.id}`}>
+        <h2 id={`service-${section.id}`}>{section.title}</h2>
+        {section.highlights && section.highlights.length > 1 ? (
+          <ul class="service-highlights">
+            {section.highlights.map((highlight) => <li>{highlight}</li>)}
+          </ul>
+        ) : (
+          <Prose>
+            <PortableText value={section.body} components={portableComponents} />
+          </Prose>
+        )}
+      </section>
+    ))}
+  </div>
+</Container>

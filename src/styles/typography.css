@@ -1,0 +1,419 @@
+/* Public typography system: one Poppins family and one balanced scale. */
+.public-site-root {
+  --site-type-meta: clamp(.78rem, .12vw + .74rem, .85rem);
+  --site-type-small: clamp(.84rem, .14vw + .8rem, .92rem);
+  --site-type-body: clamp(1rem, .14vw + .96rem, 1.05rem);
+  --site-type-card-title: clamp(1.05rem, .45vw + .95rem, 1.3rem);
+  --site-type-section: clamp(2.15rem, 3.35vw, 3.75rem);
+  --site-type-hero: clamp(3.2rem, 5.25vw, 5.65rem);
+  --site-type-home-hero: clamp(3.45rem, 5.6vw, 5.85rem);
+}
+
+/* Explicit local family wins over legacy serif/mono shorthands. */
+.public-site-root body,
+.public-site-root body :where(*) {
+  font-family: var(--font-body) !important;
+}
+
+/* Site shell. */
+.public-site-root .topline-inner {
+  font-size: var(--site-type-meta) !important;
+  letter-spacing: .08em;
+}
+
+.public-site-root .site-primary-nav a,
+.public-site-root .site-header[data-dense-nav] .site-primary-nav a,
+.public-site-root .header-locale > summary,
+.public-site-root .header-locale nav a,
+.public-site-root .header-contact {
+  font-size: var(--site-type-meta) !important;
+}
+
+/* Keep all text CTAs readable and consistent, including legacy mobile rules. */
+.public-site-root :is(.site-cta, .academic-home .ah-button, .reference-button) {
+  font-size: var(--site-type-meta) !important;
+}
+
+/* Shared archive heroes: reduce oversized headings while preserving hierarchy. */
+.public-site-root .archive-banner--editorial .archive-banner__headline {
+  font-size: var(--site-type-hero) !important;
+  letter-spacing: -.05em;
+}
+
+.public-site-root .archive-banner__description {
+  font-size: clamp(1rem, .45vw + .92rem, 1.18rem) !important;
+  line-height: 1.68;
+}
+
+.public-site-root :is(.archive-banner__eyebrow, .archive-banner__meta) {
+  font-size: var(--site-type-meta) !important;
+}
+
+/* Home hero and all large section headings. */
+.public-site-root .academic-home .ah-hero h1 {
+  font-size: var(--site-type-home-hero) !important;
+  line-height: .95;
+}
+
+.public-site-root .academic-home :is(
+  .home-demo-heading h2,
+  .bio-preview-layout h2,
+  .expertise-section h2,
+  .section-title-grid h2,
+  .home-service-head h2,
+  .signal-copy h2,
+  .reference-section-heading h2
+) {
+  font-size: var(--site-type-section) !important;
+  letter-spacing: -.05em;
+}
+
+.public-site-root .academic-home :is(
+  .ah-intro,
+  .bio-preview-side p,
+  .section-title-grid p,
+  .home-service-head p,
+  .signal-copy p,
+  .reference-section-intro,
+  .expertise-card-copy p
+) {
+  font-size: var(--site-type-body) !important;
+}
+
+.public-site-root .academic-home :is(
+  .ah-kicker,
+  .ah-hero-eyebrow,
+  .ah-hero-role,
+  .ah-hero-facts span,
+  .ah-hero-footnote,
+  .ah-section-index,
+  .reference-kicker,
+  .feature-kicker,
+  .feature-art-label,
+  .feature-counter,
+  .feature-open,
+  .home-service-caption span,
+  .signal-top,
+  .diagram-note,
+  .item-index,
+  .archive-entry small,
+  .quick-links a
+) {
+  font-size: var(--site-type-meta) !important;
+}
+
+.public-site-root .academic-home :is(
+  .feature-details h3,
+  .home-service-caption strong,
+  .archive-entry strong,
+  .home-knowledge-card h3
+) {
+  font-size: var(--site-type-card-title) !important;
+}
+
+.public-site-root .academic-home .story-stage-caption h3 {
+  font-size: var(--site-type-body) !important;
+}
+
+/* Shared section-heading scale for every archive family. */
+.public-site-root :is(
+  .research-reference .archive-head h2,
+  .workshops-reference .workshop-studio-head h2,
+  .workshops-reference .workshop-practice-head h2,
+  .patents-reference .patent-registry-head h2,
+  .products-reference .product-catalogue-intro h2,
+  .tutorials-reference .tutorial-library-head h2,
+  .solutions-reference .solution-archive-head h2,
+  .service-reference .service-ref-section-head h2,
+  .service-reference .service-ref-capabilities-head h2,
+  .service-reference .service-ref-process-panel h2,
+  .academic-about .chronology-heading h2,
+  .academic-about .education-heading h2
+) {
+  font-size: var(--site-type-section) !important;
+}
+
+/* Research archive. */
+.public-site-root .research-reference :is(
+  .section-label,
+  .section-text-link,
+  .featured-image-meta,
+  .feature-topic,
+  .total-number span,
+  .card-meta,
+  .card-link,
+  .dialog-foot > div:first-child span,
+  .dialog-tools a
+) {
+  font-size: var(--site-type-meta) !important;
+}
+
+.public-site-root .research-reference :is(
+  .featured-body p,
+  .archive-head p,
+  .card-desc,
+  .closing-content p,
+  .search-field input,
+  .sort-wrap select,
+  .archive-meta,
+  .reset-filters,
+  .pagination
+) {
+  font-size: var(--site-type-body) !important;
+}
+
+.public-site-root .research-reference :is(.card-title, .list-view .card-title) {
+  font-size: var(--site-type-card-title) !important;
+}
+
+.public-site-root .research-reference .chip {
+  font-size: var(--site-type-meta) !important;
+}
+
+/* Workshops: enlarge the topic rail and session copy highlighted by the client. */
+.public-site-root .workshops-reference :is(
+  .workshop-index-label,
+  .workshop-session-panel-foot > span,
+  .workshop-session-number,
+  .workshop-tab-body small,
+  .workshop-stage-top,
+  .workshop-figure-meta,
+  .workshop-stage-author,
+  .workshop-practice-title span,
+  .workshop-practice-step figcaption
+) {
+  font-size: var(--site-type-meta) !important;
+}
+
+.public-site-root .workshops-reference :is(
+  .workshop-studio-head p,
+  .workshop-stage-copy p,
+  .workshop-practice-head p
+) {
+  font-size: var(--site-type-body) !important;
+}
+
+.public-site-root .workshops-reference .workshop-tab-body strong {
+  font-size: clamp(1rem, .22vw + .96rem, 1.12rem) !important;
+}
+
+.public-site-root .workshops-reference .workshop-stage h3 {
+  font-size: clamp(1.8rem, 2.3vw, 2.45rem) !important;
+}
+
+.public-site-root .workshops-reference .workshop-stage-buttons .site-cta {
+  font-size: var(--site-type-meta) !important;
+}
+
+/* Patents. */
+.public-site-root .patents-reference :is(
+  .patent-registry-head .showcase-kicker,
+  .patent-year-rail > div > span,
+  .patent-result-summary > span:last-child,
+  .patent-year-head span,
+  .patent-record-index,
+  .patent-record-main small,
+  .patent-dossier-kicker,
+  .patent-dossier-specs dt,
+  .patent-dossier-figure figcaption
+) {
+  font-size: var(--site-type-meta) !important;
+}
+
+.public-site-root .patents-reference :is(
+  .patent-registry-head p,
+  .patent-search input,
+  .patent-status-switch button,
+  .patent-reset,
+  .patent-year-rail button,
+  .patent-result-summary span:first-child,
+  .patent-record-number,
+  .patent-dossier-info > p,
+  .patent-dossier-specs dd,
+  .patent-load-more
+) {
+  font-size: var(--site-type-body) !important;
+}
+
+.public-site-root .patents-reference .patent-record-main strong {
+  font-size: var(--site-type-card-title) !important;
+}
+
+/* Products. */
+.public-site-root .products-reference :is(
+  .product-eyebrow,
+  .product-catalogue-status,
+  .product-feature-specs dd,
+  .product-feature-visual > p,
+  .product-group-head span,
+  .product-row-copy > span
+) {
+  font-size: var(--site-type-meta) !important;
+}
+
+.public-site-root .products-reference :is(
+  .product-catalogue-intro > p,
+  .product-feature-copy > p,
+  .product-row-copy p,
+  .product-row-facts span,
+  .product-search-field input,
+  .product-filter-tabs button,
+  .product-row-arrow
+) {
+  font-size: var(--site-type-body) !important;
+}
+
+.public-site-root .products-reference .product-row-copy h3 {
+  font-size: var(--site-type-card-title) !important;
+}
+
+/* Tutorials. */
+.public-site-root .tutorials-reference :is(
+  .tutorial-eyebrow,
+  .tutorial-chapters a > span,
+  .tutorial-topline span,
+  .tutorial-topline time,
+  .tutorial-topic,
+  .tutorial-figure-wrap figcaption
+) {
+  font-size: var(--site-type-meta) !important;
+}
+
+.public-site-root .tutorials-reference :is(
+  .tutorial-library-head > p,
+  .tutorial-description,
+  .tutorial-detail,
+  .tutorial-text-link
+) {
+  font-size: var(--site-type-body) !important;
+}
+
+.public-site-root .tutorials-reference .tutorial-chapters strong {
+  font-size: clamp(.95rem, .2vw + .9rem, 1.05rem) !important;
+}
+
+/* Solutions. */
+.public-site-root .solutions-reference :is(
+  .solution-eyebrow,
+  .solution-copy > span,
+  .solution-media-caption,
+  .solution-link
+) {
+  font-size: var(--site-type-meta) !important;
+}
+
+.public-site-root .solutions-reference :is(.solution-archive-head p, .solution-copy p) {
+  font-size: var(--site-type-body) !important;
+}
+
+.public-site-root .solutions-reference .solution-copy h3 {
+  font-size: clamp(1.35rem, 1.5vw, 1.75rem) !important;
+}
+
+/* Services. */
+.public-site-root .service-reference :is(
+  .service-ref-eyebrow,
+  .service-ref-capabilities-head > div > p,
+  .service-ref-capability-layout aside > div > span,
+  .service-ref-capability-layout nav a b,
+  .service-ref-group > header span,
+  .service-ref-media > span
+) {
+  font-size: var(--site-type-meta) !important;
+}
+
+.public-site-root .service-reference :is(
+  .service-ref-expertise-grid p,
+  .service-ref-capabilities-head > p,
+  .service-ref-capability-layout nav a,
+  .service-ref-copy p,
+  .service-ref-process-panel header > p
+) {
+  font-size: var(--site-type-body) !important;
+}
+
+.public-site-root .service-reference .service-ref-copy h4 {
+  font-size: var(--site-type-card-title) !important;
+}
+
+/* About and detail pages. */
+.public-site-root .academic-about .about-intro h1 {
+  font-size: clamp(2.8rem, 4vw, 4.05rem) !important;
+}
+
+.public-site-root .academic-about :is(
+  .about-eyebrow,
+  .about-section-serial,
+  .about-profile-period,
+  .about-stats small,
+  .about-source-note,
+  .chronology-eyebrow,
+  .chronology-footnote p,
+  .about-science-point > span,
+  .education-kicker
+) {
+  font-size: var(--site-type-meta) !important;
+}
+
+.public-site-root .academic-about :is(
+  .about-profile-entry p,
+  .about-profile-entry li,
+  .about-profile-summary,
+  .about-profile-body,
+  .chronology-heading > p,
+  .chronology-desc,
+  .about-science-head p,
+  .about-science-point p,
+  .education-heading > p:last-child,
+  .education-entry p
+) {
+  font-size: var(--site-type-body) !important;
+}
+
+.public-site-root .academic-about .chronology-role {
+  font-size: var(--site-type-meta) !important;
+}
+
+.public-site-root .academic-about .chronology-desc :is(p, li) {
+  font-size: var(--site-type-body) !important;
+}
+
+.public-site-root :is(.scientific-article > h1, .service-detail-banner h1) {
+  font-size: clamp(2.35rem, 4.2vw, 4.25rem) !important;
+}
+
+.public-site-root :is(.scientific-article .prose, .service-detail-content .prose) {
+  font-size: var(--site-type-body) !important;
+}
+
+/* Contact remains part of every public route and follows the same scale. */
+.public-site-root .academic-contact :is(
+  .ac-system-line,
+  .ac-kicker,
+  .ac-form-heading span,
+  .ac-topics li span,
+  .ac-card small,
+  .ac-direct > span
+) {
+  font-size: var(--site-type-meta) !important;
+}
+
+.public-site-root .academic-contact :is(.ac-intro, .ac-card p, label, input, textarea, button) {
+  font-size: var(--site-type-body) !important;
+}
+
+@media (max-width: 45rem) {
+  .public-site-root {
+    --site-type-hero: clamp(2.7rem, 11vw, 4.1rem);
+    --site-type-home-hero: clamp(3rem, 11.5vw, 4.35rem);
+    --site-type-section: clamp(2rem, 8vw, 3.05rem);
+  }
+
+  .public-site-root .topline-inner {
+    font-size: .7rem !important;
+  }
+
+  .public-site-root .archive-banner__description {
+    font-size: .98rem !important;
+  }
+}

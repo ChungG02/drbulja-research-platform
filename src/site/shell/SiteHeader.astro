@@ -1,0 +1,217 @@
+---
+import "../../styles/academic-shell.css";
+import LiveSearch from "emdash/ui/search";
+import { Navigation } from "@components/navigation";
+import { Container } from "@structure";
+import type { SiteHeaderProps } from "./shell-contract";
+import { academicCopyFor } from "@site/config/academic-copy";
+
+interface Props extends SiteHeaderProps {}
+
+const {
+  identity,
+  items = [],
+  currentPath,
+  isLoggedIn = false,
+  homeHref,
+  labels,
+  searchRouteMap,
+  localeLinks = [],
+  menuAvailable = true,
+  currentLocale,
+} = Astro.props;
+const resolvedLocaleLinks = localeLinks ?? [];
+const copy = academicCopyFor(currentLocale);
+
+const orderedItems = [...(items ?? [])].sort((a, b) => {
+  const rank = (url: string) =>
+    url.replace(/\/$/, "") === homeHref.replace(/\/$/, "")
+      ? -1
+      : /\/pages\/[^/]+\/?$/.test(url)
+        ? 1
+        : 0;
+  return rank(a.url) - rank(b.url);
+});
+const nameParts = identity.siteTitle.split(",")[0].trim().split(/\s+/);
+const brandParts = nameParts.length > 2 ? [nameParts[0], nameParts.at(-1)!] : nameParts;
+const headerItems = orderedItems;
+const contactHref = `${homeHref.replace(/#.*$/, "")}#contact-home`;
+const [toplineName = identity.siteTitle, ...toplineCredentialParts] = identity.siteTitle
+  .split(",")
+  .map((part) => part.trim())
+  .filter(Boolean);
+const toplineCredentials = toplineCredentialParts.join(" · ");
+---
+
+<header
+  class="site-header"
+  data-authenticated={isLoggedIn ? "true" : "false"}
+  data-site-header
+  data-primary-menu-state={menuAvailable ? "exact" : "missing"}
+>
+  <div class="site-topline">
+    <Container class="topline-inner">
+      <span>{toplineName.toUpperCase()}{toplineCredentials && <b>{toplineCredentials}</b>}</span>
+      <span>{copy.field}</span>
+    </Container>
+  </div>
+  <Container class="header-inner">
+    <a class="site-brand" href={homeHref} aria-label={identity.siteTitle}>
+      {identity.siteLogo?.url ? (
+        <img src={identity.siteLogo.url} alt={identity.siteLogo.alt || identity.siteTitle} />
+      ) : (
+        <strong class="brand-wordmark">
+          {brandParts.map((part) => <span>{part.replace(/\.$/, "")}</span>)}
+        </strong>
+      )}
+    </a>
+
+    <div class="site-primary-panel" id="site-primary-panel" data-menu-panel>
+      <Navigation
+        items={headerItems}
+        {currentPath}
+        label={labels.primaryNavigation}
+        class="site-primary-nav"
+      />
+    </div>
+
+    <div class="header-actions">
+      <details class="header-locale">
+        <summary aria-label={labels.languageNavigation}>
+          <span>{currentLocale.toUpperCase()}</span>
+          <svg aria-hidden="true" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"></path></svg>
+        </summary>
+        <nav aria-label={labels.languageNavigation}>
+          {resolvedLocaleLinks.map((link) => (
+            <a href={link.href} aria-current={link.current ? "page" : undefined}>{link.locale.toUpperCase()}</a>
+          ))}
+        </nav>
+      </details>
+
+      <a class="header-contact" href={contactHref}>{copy.contact}</a>
+
+      <details class="header-search">
+        <summary aria-label={labels.searchPlaceholder}>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg>
+        </summary>
+        <div class="search-popover">
+          <LiveSearch
+            class="header-live-search"
+            inputClass="header-live-search-input"
+            resultsClass="header-live-search-results"
+            placeholder={labels.searchPlaceholder}
+            collections={["posts", "pages", "products", "services"]}
+            routeMap={searchRouteMap}
+          />
+        </div>
+      </details>
+
+      <details class="mobile-navigation" data-mobile-navigation>
+        <summary aria-label={labels.openMenu}>
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </summary>
+        <div class="mobile-navigation-panel">
+          <Navigation
+            items={headerItems}
+            {currentPath}
+            label={labels.primaryNavigation}
+            class="mobile-primary-nav"
+          />
+        </div>
+      </details>
+    </div>
+  </Container>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  if (header) {
+    const panel = header.querySelector<HTMLElement>("[data-menu-panel]");
+    const row = header.querySelector<HTMLElement>(".header-inner");
+    const brand = header.querySelector<HTMLElement>(".site-brand");
+    const actions = header.querySelector<HTMLElement>(".header-actions");
+    const navList = panel?.querySelector<HTMLElement>(".navigation-list");
+    let frame = 0;
+
+    const cssGap = (element: HTMLElement) => {
+      const value = getComputedStyle(element).columnGap;
+      const parsed = Number.parseFloat(value);
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+
+    const navigationFits = () => {
+      if (!row || !panel || !brand || !actions || !navList) return true;
+
+      const rowGap = cssGap(row);
+      const requiredWidth =
+        brand.scrollWidth + navList.scrollWidth + actions.clientWidth + rowGap * 2;
+
+      return requiredWidth <= row.clientWidth + 1;
+    };
+
+    const fit = () => {
+      if (!row || !panel || !brand) return;
+      header.removeAttribute("data-compact-nav");
+      header.removeAttribute("data-dense-nav");
+
+      if (!matchMedia("(min-width: 1281px)").matches) return;
+      if (navigationFits()) return;
+
+      header.dataset.denseNav = "true";
+      if (!navigationFits()) {
+        header.removeAttribute("data-dense-nav");
+        header.dataset.compactNav = "true";
+      }
+    };
+    const resize = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(fit);
+    });
+    if (row) resize.observe(row);
+    document.fonts.ready.then(fit);
+    fit();
+  }
+
+  const mobileMenus = Array.from(
+    document.querySelectorAll<HTMLDetailsElement>("[data-mobile-navigation]"),
+  );
+  const syncMobileMenuLock = () => {
+    document.documentElement.classList.toggle(
+      "mobile-menu-open",
+      mobileMenus.some((menu) => menu.open),
+    );
+  };
+  mobileMenus.forEach((menu) => {
+    const toggle = menu.querySelector<HTMLElement>("summary");
+    const closeMenu = () => {
+      menu.open = false;
+      syncMobileMenuLock();
+    };
+    const syncMenu = () => {
+      toggle?.setAttribute("aria-expanded", String(menu.open));
+      if (menu.open) {
+        header
+          ?.querySelectorAll<HTMLDetailsElement>(".header-search[open], .header-locale[open]")
+          .forEach((details) => (details.open = false));
+      }
+      syncMobileMenuLock();
+    };
+    menu.addEventListener("toggle", syncMenu);
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+        toggle?.focus();
+      }
+    });
+    menu.querySelectorAll("a").forEach((link) =>
+      link.addEventListener("click", closeMenu),
+    );
+    syncMenu();
+  });
+  const desktopNavigation = matchMedia("(min-width: 1281px)");
+  desktopNavigation.addEventListener("change", (event) => {
+    if (!event.matches) return;
+    mobileMenus.forEach((menu) => (menu.open = false));
+    syncMobileMenuLock();
+  });
+</script>

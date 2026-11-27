@@ -1,0 +1,18 @@
+---
+import PublicMotion from "./PublicMotion.astro";
+import ContactPanel from "@site/compositions/ContactPanel.astro";
+import type { SiteFooterProps } from "./shell-contract";
+import type { NavigationItemData } from "@components/navigation";
+import "../../styles/academic-shell.css";
+interface Props extends SiteFooterProps {
+  primaryItems?: NavigationItemData[] | null;
+}
+const {
+  items = [],
+  currentLocale,
+} = Astro.props;
+const contact = items?.find((item) => item.url?.startsWith("mailto:"));
+---
+
+{contact && <ContactPanel href={contact.url} {currentLocale} />}
+<PublicMotion />

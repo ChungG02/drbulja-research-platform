@@ -1,0 +1,79 @@
+---
+import { HtmlBlock } from "emdash/ui";
+import sanitizeHtml from "sanitize-html";
+interface Props {
+  node: {
+    _type: "htmlBlock";
+    _key: string;
+    html: string;
+    css?: string;
+    js?: string;
+    isolated?: boolean;
+  };
+}
+const { node } = Astro.props;
+const hasMath = /<math[\s>]/i.test(node.html ?? "");
+// Extends only the frontend MathML presentation contract; no executable content allowed.
+const mathTags = [
+  "math",
+  "mrow",
+  "mi",
+  "mn",
+  "mo",
+  "mfrac",
+  "msqrt",
+  "mroot",
+  "msub",
+  "msup",
+  "msubsup",
+  "munder",
+  "mover",
+  "munderover",
+  "mtable",
+  "mtr",
+  "mtd",
+  "mtext",
+  "mspace",
+  "mfenced",
+  "menclose",
+  "mstyle",
+  "mpadded",
+  "mphantom",
+  "semantics",
+  "annotation",
+];
+const html = hasMath
+  ? sanitizeHtml(node.html, {
+      allowedTags: [...sanitizeHtml.defaults.allowedTags, ...mathTags],
+      allowedAttributes: {
+        "*": ["class", "id"],
+        math: ["xmlns", "display"],
+        mo: [
+          "fence",
+          "separator",
+          "stretchy",
+          "symmetric",
+          "largeop",
+          "movablelimits",
+        ],
+        mspace: ["width", "height", "depth"],
+        mtable: ["columnalign", "rowalign", "columnspacing", "rowspacing"],
+        mtd: ["columnspan", "rowspan"],
+        mstyle: ["displaystyle", "scriptlevel"],
+        annotation: ["encoding"],
+      },
+      allowedSchemes: ["https", "http", "mailto"],
+      disallowedTagsMode: "discard",
+    })
+  : "";
+---
+
+{hasMath ? (
+  <div
+    id={node._key}
+    class="emdash-html-block scientific-math"
+    set:html={html}
+  />
+) : (
+  <HtmlBlock node={node} />
+)}

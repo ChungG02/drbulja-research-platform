@@ -1,0 +1,76 @@
+---
+import { restoreSeedMedia } from "@queries/source-media";
+import Base from "@layouts/Base.astro";
+import { resolveSiteLocale } from "@site/config/locale";
+import { wordpressCanonicalPath } from "@site/config/wordpress-permalinks";
+import {
+  entryHref,
+  homeHref,
+  collectionIndexHref,
+} from "@site/config/url-policy";
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { loadSiteIdentity } from "@queries/site-identity";
+import { resolveMediaUrl } from "@components/media";
+import { prepareServiceDetail } from "@site/config/services";
+import ServiceDetail from "@site/compositions/ServiceDetail.astro";
+import { getSiteMessages } from "@site/config/messages";
+import { editorialText } from "@site/config/editorial-copy";
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return new Response(null, { status: 404 });
+if (slug === "services") {
+  return Astro.redirect(collectionIndexHref("services", locale), 301);
+}
+const originalPath = wordpressCanonicalPath("services", slug);
+if (locale === "en" && originalPath && Astro.url.pathname !== originalPath) {
+  return Astro.redirect(`${originalPath}${Astro.url.search}`, 301);
+}
+
+const [result, identityResult] = await Promise.all([
+  getEmDashEntry("services", slug, { locale }),
+  loadSiteIdentity(),
+]);
+if (result.error) return new Response("Unable to load content", { status: 500 });
+const entry = result.entry
+  ? restoreSeedMedia(result.entry, "services", Astro.url.origin, resolveMediaUrl)
+  : null;
+if (!entry || result.fallbackLocale) return new Response(null, { status: 404 });
+if (Astro.cache?.enabled) {
+  Astro.cache.set(result.cacheHint);
+  Astro.cache.set(identityResult.cacheHint);
+}
+
+const seo = getSeoMeta(entry, {
+  siteTitle: identityResult.identity.siteTitle,
+  siteUrl: Astro.url.origin,
+  path: entryHref("services", entry, locale),
+  defaultOgImage: resolveMediaUrl(entry.data.featured_image, Astro.url.origin),
+});
+const breadcrumbs = [
+  { label: messages.shell.home, href: homeHref(locale) },
+  { label: editorialText(locale, "servicesLabel"), href: collectionIndexHref("services", locale) },
+  { label: entry.data.title, href: entryHref("services", entry, locale) },
+];
+const detail = prepareServiceDetail(entry.data.content ?? []);
+---
+
+<Base
+  title={seo.title}
+  pageTitle={seo.ogTitle}
+  description={seo.description}
+  image={seo.ogImage}
+  canonical={seo.canonical}
+  robots={seo.robots}
+  content={{ collection: "services", id: entry.data.id, slug: entry.id }}
+>
+  <ServiceDetail
+    {locale}
+    title={entry.data.title}
+    titleEdit={entry.edit.title}
+    bodyEdit={entry.edit.content}
+    {breadcrumbs}
+    {...detail}
+  />
+</Base>

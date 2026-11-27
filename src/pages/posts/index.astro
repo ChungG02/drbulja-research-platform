@@ -1,0 +1,95 @@
+---
+import { resolveMediaUrl } from "@components/media";
+import { restoreSeedMedia } from "@queries/source-media";
+
+import Base from "@layouts/Base.astro";
+import { resolveSiteLocale } from "@site/config/locale";
+import {
+  entryHref,
+  homeHref,
+  collectionIndexHref,
+  numberedPagination,
+} from "@site/config/url-policy";
+import { firstContentImage } from "@site/config/research";
+import { loadResearchProfile } from "@queries/research-profile";
+
+import { loadNumberedListing } from "@queries/listing";
+import { getTaxonomyTermsWithCacheHint } from "emdash";
+import ResearchArchive from "@site/compositions/ResearchArchive.astro";
+import { getSiteMessages } from "@site/config/messages";
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const requestedPage = Number.parseInt(Astro.url.searchParams.get("page") ?? "1", 10);
+const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+
+const [listing, profileResult, termsResult] = await Promise.all([
+  loadNumberedListing("posts", {
+    locale,
+    page,
+    pageSize: 10,
+    orderBy: { publication_date: "desc" },
+  }),
+  loadResearchProfile(locale),
+  getTaxonomyTermsWithCacheHint("category", { locale, includeCounts: false }),
+]);
+if (listing.error || profileResult.error)
+  return new Response("Unable to load archive", { status: 500 });
+if (listing.outOfRange) return new Response(null, { status: 404 });
+if (Astro.cache?.enabled) {
+  Astro.cache.set(listing.cacheHint);
+  Astro.cache.set(profileResult.cacheHint);
+  Astro.cache.set(termsResult.cacheHint);
+}
+
+const profileEntry =
+  profileResult.fallbackLocale || !profileResult.entry
+    ? null
+    : restoreSeedMedia(
+        profileResult.entry,
+        "pages",
+        Astro.url.origin,
+        resolveMediaUrl,
+      );
+const profile = profileEntry
+  ? {
+      title: profileEntry.data.title,
+      excerpt: profileEntry.data.excerpt,
+      content: (profileEntry.data.content ?? []).slice(0, 12),
+      image:
+        firstContentImage(profileEntry.data.content) ??
+        firstContentImage(
+          profileResult.portraitEntry
+            ? restoreSeedMedia(
+                profileResult.portraitEntry,
+                "pages",
+                Astro.url.origin,
+                resolveMediaUrl,
+              ).data.content
+            : [],
+        ),
+      href: entryHref("pages", profileEntry, locale),
+    }
+  : null;
+
+const items = listing.entries
+  .map((e) => restoreSeedMedia(e, "posts", Astro.url.origin, resolveMediaUrl))
+  .map((e) => ({
+    title: e.data.title,
+    excerpt: e.data.excerpt,
+    image: e.data.featured_image,
+    href: entryHref("posts", e, locale),
+  }));
+const baseHref = collectionIndexHref("posts", locale);
+const pagination = numberedPagination(baseHref, listing.page, listing.totalPages);
+---
+
+<Base title={messages.posts.title} canonical={Astro.url.href}>
+  <ResearchArchive
+    {locale}
+    title={messages.posts.title}
+    {items}
+    {profile}
+    homeHref={homeHref(locale)}
+    {pagination}
+  />
+</Base>

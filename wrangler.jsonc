@@ -1,0 +1,71 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "drbulja",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-02-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "drbulja",
+      "database_id": "5602d634-a303-4759-90f4-4952be0152b3",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "drbulja",
+    },
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "remote": true,
+      "allowed_sender_addresses": ["noreply@chungdev.website"],
+    },
+  ],
+  "vars": {
+    "CONTACT_FROM_EMAIL": "noreply@chungdev.website",
+    "CONTACT_TO_EMAIL": "laivanchung.1607@gmail.com",
+    "CHATBOT_PUBLIC_ENABLED": "true",
+  },
+  // Sandboxed plugins require Worker Loader, available on Workers paid plans.
+  "worker_loaders": [
+    {
+      "binding": "LOADER",
+    },
+  ],
+  "triggers": {
+    "crons": ["*/5 * * * *"],
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "3559bc69759546e5acdad4cb8f0ad428",
+    },
+  ],
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "drbulja-chatbot",
+      "remote": true,
+    },
+  ],
+  "ai": {
+    "binding": "AI",
+  },
+  "ratelimits": [
+    {
+      "name": "CHATBOT_RATE_LIMIT",
+      "namespace_id": "14021",
+      "simple": {
+        "limit": 5,
+        "period": 60,
+      },
+    },
+  ],
+  "placement": {
+    "region": "gcp:us-east4",
+  },
+  // Add EMDASH_SITE_URL to vars when the canonical production URL is known.
+}

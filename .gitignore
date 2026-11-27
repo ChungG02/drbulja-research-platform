@@ -1,0 +1,22 @@
+node_modules
+dist
+.astro
+.emdash/migrations.json
+.pnpm-store
+.tmp
+.tmp-demo-reference
+uploads
+data.db
+.wrangler
+
+# Generated local QA output and resumable indexing state
+artifacts/
+drbulja-runtime-results.json
+scripts/chatbot-index-progress*.json
+
+# Environment / Wrangler secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*

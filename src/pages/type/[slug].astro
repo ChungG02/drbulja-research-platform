@@ -1,0 +1,103 @@
+---
+import { resolveMediaUrl } from "@components/media";
+import { restoreSeedMedia } from "@queries/source-media";
+
+import Base from "@layouts/Base.astro";
+import { resolveSiteLocale } from "@site/config/locale";
+import {
+  entryHref,
+  homeHref,
+  numberedPagination,
+  termHref,
+} from "@site/config/url-policy";
+import { firstContentImage } from "@site/config/research";
+import { loadResearchProfile } from "@queries/research-profile";
+
+import { decodeSlug } from "emdash";
+import { loadTerm } from "@queries/term";
+import { loadNumberedListing } from "@queries/listing";
+import ResearchArchive from "@site/compositions/ResearchArchive.astro";
+const locale = resolveSiteLocale(Astro.currentLocale);
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return new Response(null, { status: 404 });
+const termResult = await loadTerm("type", slug, { locale });
+if (termResult.error)
+  return new Response("Unable to load taxonomy", { status: 500 });
+const term = termResult.term;
+if (!term) return new Response(null, { status: 404 });
+const requestedPage = Number.parseInt(Astro.url.searchParams.get("page") ?? "1", 10);
+const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+const [profileResult, listing] = await Promise.all([
+  loadResearchProfile(locale),
+  loadNumberedListing("products", {
+    locale,
+    page,
+    pageSize: 10,
+    where: { type: term.slug },
+    orderBy: { publication_date: "desc" },
+  }),
+]);
+if (profileResult.error || listing.error)
+  return new Response("Unable to load taxonomy content", { status: 500 });
+if (listing.outOfRange) return new Response(null, { status: 404 });
+if (Astro.cache?.enabled) {
+  Astro.cache.set(termResult.cacheHint);
+  Astro.cache.set(profileResult.cacheHint);
+  Astro.cache.set(listing.cacheHint);
+}
+
+const profileEntry =
+  profileResult.fallbackLocale || !profileResult.entry
+    ? null
+    : restoreSeedMedia(
+        profileResult.entry,
+        "pages",
+        Astro.url.origin,
+        resolveMediaUrl,
+      );
+const profile = profileEntry
+  ? {
+      title: profileEntry.data.title,
+      excerpt: profileEntry.data.excerpt,
+      content: (profileEntry.data.content ?? []).slice(0, 12),
+      image:
+        firstContentImage(profileEntry.data.content) ??
+        firstContentImage(
+          profileResult.portraitEntry
+            ? restoreSeedMedia(
+                profileResult.portraitEntry,
+                "pages",
+                Astro.url.origin,
+                resolveMediaUrl,
+              ).data.content
+            : [],
+        ),
+      href: entryHref("pages", profileEntry, locale),
+    }
+  : null;
+const items = [
+  ...listing.entries
+    .map((e) =>
+      restoreSeedMedia(e, "products", Astro.url.origin, resolveMediaUrl),
+    )
+    .map((e) => ({
+      title: e.data.title,
+      excerpt: e.data.excerpt,
+      image: e.data.featured_image,
+      href: entryHref("products", e, locale),
+    })),
+];
+const baseHref = termHref("type", term, locale);
+const pagination = numberedPagination(baseHref, listing.page, listing.totalPages);
+---
+
+<Base title={term.label} canonical={Astro.url.href}>
+  <ResearchArchive
+    {locale}
+    title={term.label}
+    {items}
+    {profile}
+    homeHref={homeHref(locale)}
+    {pagination}
+  />
+</Base>

@@ -1,0 +1,394 @@
+---
+import {
+  getMenuWithCacheHint,
+  getTranslations,
+  getWidgetAreaWithCacheHint,
+} from "emdash";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import type {
+  LocaleLinkData,
+  NavigationItemData,
+} from "@components/navigation";
+import { loadSiteIdentity } from "@queries/site-identity";
+import {
+  DEFAULT_SITE_LOCALE,
+  isSiteLocale,
+  resolveSiteLocale,
+  SITE_LOCALES,
+  type SiteLocale,
+} from "@site/config/locale";
+import {
+  contentTranslationLocaleLinks,
+  structuralLocaleLinks,
+} from "@site/config/locale-navigation";
+import { getSiteMessages } from "@site/config/messages";
+import {
+  homeHref,
+  localePreferenceHref,
+  liveSearchRouteMapFor,
+  localizePublicHref,
+} from "@site/config/url-policy";
+import SiteHeader from "@site/shell/SiteHeader.astro";
+import type { LocalizedWidgetData } from "@site/shell/shell-contract";
+import SiteFooter from "@site/shell/SiteFooter.astro";
+import "../styles/tokens.css";
+import "../styles/theme.css";
+import "../styles/card-media-policy.css";
+import "../styles/site-cta.css";
+import "../styles/typography.css";
+import DrBuljaChatbot from "@site/components/DrBuljaChatbot.astro";
+interface Props {
+  title: string;
+  pageTitle?: string | null;
+  description?: string | null;
+  image?: string | null;
+  canonical?: string | null;
+  robots?: string | null;
+  type?: "website" | "article";
+  publishedTime?: string | null;
+  modifiedTime?: string | null;
+  author?: string | null;
+  content?: { collection: string; id: string; slug?: string | null };
+  /** Real locale destinations prepared by a route-specific identity query. */
+  localeDestinations?: Partial<Record<SiteLocale, string>>;
+  /** Prepared menu destination that owns the current detail route. */
+  activeNavHref?: string | null;
+}
+
+interface MenuItemLike {
+  label: string;
+  url: string;
+  target?: string | null;
+  children?: readonly MenuItemLike[] | null;
+}
+
+const {
+  title,
+  pageTitle,
+  description,
+  image,
+  canonical,
+  robots,
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  author,
+  content,
+  localeDestinations,
+  activeNavHref,
+} = Astro.props;
+
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+
+const [
+  identityResult,
+  primaryMenuResult,
+  footerMenuResult,
+  footerWidgetAreaResult,
+] = await Promise.all([
+  loadSiteIdentity(),
+  getMenuWithCacheHint("primary", { locale }),
+  getMenuWithCacheHint("footer", { locale }),
+  getWidgetAreaWithCacheHint("footer"),
+]);
+
+const isLoggedIn = !!Astro.locals.user;
+const shouldCachePublicResponse = !isLoggedIn;
+
+if (Astro.cache?.enabled && shouldCachePublicResponse) {
+  Astro.cache.set({
+    maxAge: 3600,
+    swr: 86400,
+    tags: ["drbulja-public-site"],
+  });
+  Astro.cache.set(identityResult.cacheHint);
+  Astro.cache.set(primaryMenuResult.cacheHint);
+  Astro.cache.set(footerMenuResult.cacheHint);
+  Astro.cache.set(footerWidgetAreaResult.cacheHint);
+}
+
+const identity = identityResult.identity;
+const { siteTitle } = identity;
+const fullTitle =
+  title.trim() === siteTitle.trim() ? siteTitle : `${title} — ${siteTitle}`;
+
+const pageCtx = createPublicPageContext({
+  Astro,
+  kind: content ? "content" : "custom",
+  pageType: type,
+  title: fullTitle,
+  pageTitle: pageTitle ?? title,
+  description,
+  canonical,
+  image,
+  content,
+  seo: { ogImage: image, robots },
+  articleMeta: { publishedTime, modifiedTime, author },
+  siteName: siteTitle,
+});
+
+function hasExactMenu(menu: { locale: string } | null | undefined): boolean {
+  return menu?.locale === locale;
+}
+
+function localizeMenuItems(
+  items: readonly MenuItemLike[] | null | undefined,
+): NavigationItemData[] {
+  const normalizedHomeHref = homeHref(locale).replace(/\/+$/, "") || "/";
+
+  return (items ?? []).map((item) => {
+    const url = localizePublicHref(item.url, locale);
+    const normalizedUrl = url.replace(/\/+$/, "") || "/";
+    const normalizedActiveHref = activeNavHref
+      ? activeNavHref.replace(/\/+$/, "") || "/"
+      : null;
+
+    return {
+      label: item.label,
+      url,
+      target: item.target,
+      active: normalizedActiveHref === normalizedUrl ? true : undefined,
+      exact: normalizedUrl === normalizedHomeHref ? true : undefined,
+      children: item.children?.length
+        ? localizeMenuItems(item.children)
+        : undefined,
+    };
+  });
+}
+
+/**
+ * EmDash menu lookup intentionally supports locale fallback. Public IntelCloud
+ * shell navigation is stricter: a locale only renders its own menu row.
+ */
+const primaryMenu = hasExactMenu(primaryMenuResult.data)
+  ? primaryMenuResult.data
+  : null;
+const footerMenu = hasExactMenu(footerMenuResult.data)
+  ? footerMenuResult.data
+  : null;
+
+const primaryItems = localizeMenuItems(primaryMenu?.items);
+const footerItems = localizeMenuItems(footerMenu?.items);
+
+/**
+ * Widget areas themselves are site-wide rather than translation groups.
+ * - Content widgets therefore render only in the default locale.
+ * - Menu widgets render only when that menu has an exact-locale translation.
+ * - The direct `footer` menu widget is omitted because SiteFooter already owns
+ *   the footer navigation column.
+ * - Component widgets are not rendered in the strict footer surface until a
+ *   locale-aware Platform renderer exists for that component ID.
+ */
+const footerWidgets: LocalizedWidgetData[] = [];
+
+for (const widget of footerWidgetAreaResult.data?.widgets ?? []) {
+  if (
+    widget.type === "content" &&
+    locale === DEFAULT_SITE_LOCALE &&
+    widget.content
+  ) {
+    footerWidgets.push({
+      id: widget.id,
+      type: "content",
+      title: widget.title ?? "",
+      content: widget.content,
+    });
+    continue;
+  }
+
+  if (
+    widget.type !== "menu" ||
+    !widget.menuName ||
+    widget.menuName === "footer"
+  ) {
+    continue;
+  }
+
+  const widgetMenuResult = await getMenuWithCacheHint(widget.menuName, {
+    locale,
+  });
+  if (Astro.cache?.enabled) Astro.cache.set(widgetMenuResult.cacheHint);
+  const widgetMenu = widgetMenuResult.data;
+
+  if (!widgetMenu || !hasExactMenu(widgetMenu)) {
+    continue;
+  }
+
+  footerWidgets.push({
+    id: widget.id,
+    type: "menu",
+    title: widgetMenu.label || widget.title || widget.menuName,
+    items: localizeMenuItems(widgetMenu.items),
+  });
+}
+
+const routeLocaleLinks: LocaleLinkData[] | null = localeDestinations
+  ? SITE_LOCALES.flatMap((targetLocale) => {
+      const href = localeDestinations[targetLocale];
+      if (!href) return [];
+      return [
+        {
+          locale: targetLocale,
+          label: messages.shell.localeNames[targetLocale],
+          href,
+          current: targetLocale === locale,
+        } satisfies LocaleLinkData,
+      ];
+    })
+  : null;
+
+let localeLinks =
+  routeLocaleLinks ??
+  structuralLocaleLinks(Astro.url, locale, messages.shell.localeNames);
+
+// A structural route can still carry an EmDash content context for inline
+// editing (the Homepage is the canonical example). Preserve structural locale
+// identity in that case instead of exposing the backing Page detail URLs.
+if (
+  !routeLocaleLinks &&
+  content &&
+  localeLinks.length === 0 &&
+  SITE_LOCALES.length > 1
+) {
+  const translationResult = await getTranslations(
+    content.collection,
+    content.id,
+  );
+
+  if (translationResult.error) {
+    console.error(
+      `[translations:${content.collection}:${content.id}] Failed to load translations:`,
+      translationResult.error,
+    );
+    localeLinks = [];
+  } else {
+    localeLinks = contentTranslationLocaleLinks(
+      content.collection,
+      translationResult.translations,
+      locale,
+      messages.shell.localeNames,
+    );
+  }
+}
+
+// Language navigation is an explicit preference. The Worker consumes this
+// marker and stores it before redirecting to the clean locale URL.
+localeLinks = localeLinks.map((link) => ({
+  ...link,
+  href: isSiteLocale(link.locale)
+    ? localePreferenceHref(link.href, link.locale)
+    : link.href,
+}));
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang={locale} class="public-site-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <EmDashHead page={pageCtx} />
+    <!-- Google Analytics 4 -->
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-TQ48J44C"></script>
+
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+
+      gtag("js", new Date());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{messages.shell.skip}</a>
+    <EmDashBodyStart page={pageCtx} />
+
+    <SiteHeader
+      currentLocale={locale}
+      identity={identity}
+      items={primaryItems}
+      menuAvailable={primaryMenu !== null}
+      {currentPath}
+      {isLoggedIn}
+      homeHref={homeHref(locale)}
+      labels={{
+        home: messages.shell.home,
+        openMenu: messages.shell.openMenu,
+        primaryNavigation: messages.shell.primary,
+        searchPlaceholder: messages.shell.searchPlaceholder,
+        languageNavigation: messages.shell.language,
+      }}
+      searchRouteMap={liveSearchRouteMapFor(locale)}
+      {localeLinks}
+    />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <SiteFooter
+      currentLocale={locale}
+      primaryItems={primaryItems}
+      identity={identity}
+      items={footerItems}
+      widgets={footerWidgets}
+      menuAvailable={footerMenu !== null}
+      {currentPath}
+      homeHref={homeHref(locale)}
+      labels={{
+        home: messages.shell.home,
+        footerNavigation: messages.shell.footer,
+        languageNavigation: messages.shell.language,
+      }}
+      {localeLinks}
+    />
+    
+    <DrBuljaChatbot {locale} messages={messages.chatbot} />
+    
+    <EmDashBodyEnd page={pageCtx} />
+    <!-- Public beacon token; the private Cloudflare API token stays in Worker Secret. -->
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token":"3105fa50898d406086d604d574740741"}'></script>
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  .public-site-root {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-bg);
+  }
+
+  main {
+    min-height: 50vh;
+  }
+
+  img {
+    max-width: 100%;
+  }
+</style>

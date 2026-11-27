@@ -1,0 +1,344 @@
+---
+import { resolveMediaUrl } from "@components/media";
+import { restoreSeedMedia } from "@queries/source-media";
+import {
+  getEmDashCollection,
+  getSeoMeta,
+  getTaxonomyTermsWithCacheHint,
+} from "emdash";
+import Base from "@layouts/Base.astro";
+import HomePage from "@site/compositions/HomePage.astro";
+import { loadResearchLibrary } from "@queries/research-library";
+import { loadTranslationAnchor } from "@queries/translation-anchor";
+import { sourceTermSlug } from "@queries/term";
+import { loadResearchProfile } from "@queries/research-profile";
+import { loadSiteIdentity } from "@queries/site-identity";
+import { resolveSiteLocale } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import { editorialText } from "@site/config/editorial-copy";
+import {
+  entryHref,
+  homeHref,
+  termHref,
+  collectionIndexHref,
+} from "@site/config/url-policy";
+import {
+  contentImageAt,
+  firstContentImage,
+  type ArchiveItem,
+} from "@site/config/research";
+type HomeItem = ArchiveItem & { kind?: string; year?: string };
+const HOME_POST_LIMITS = {
+  researches: 5,
+  patents: 1,
+  workshops: 1,
+  tutorials: 1,
+  solutions: 1,
+} as const;
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+// Resolve one entry before the large archive reads. Besides avoiding the
+// duplicate Home query in loadResearchProfile(), this lets the Worker load
+// EmDash's lazy content/byline modules while request memory is still low.
+const homeResult = await loadTranslationAnchor("pages", "home", locale);
+if (homeResult.error)
+  return new Response("Unable to load homepage", { status: 500 });
+const [
+  profileResult,
+  identityResult,
+  products,
+  services,
+  serviceIndexResult,
+  categoryResult,
+  sourceCategories,
+] = await Promise.all([
+  loadResearchProfile(locale, homeResult),
+  loadSiteIdentity(),
+  loadResearchLibrary("products", locale),
+  loadResearchLibrary("services", locale),
+  loadTranslationAnchor("services", "services", locale),
+  getTaxonomyTermsWithCacheHint("category", { locale, includeCounts: false }),
+  getTaxonomyTermsWithCacheHint("category", { locale: "en", includeCounts: false }),
+]);
+if (
+  homeResult.error ||
+  profileResult.error ||
+  products.error ||
+  services.error ||
+  serviceIndexResult.error
+)
+  return new Response("Unable to load homepage", { status: 500 });
+const home = homeResult.entry
+  ? restoreSeedMedia(
+      homeResult.entry,
+      "pages",
+      Astro.url.origin,
+      resolveMediaUrl,
+    )
+  : null;
+const about = profileResult.entry
+  ? restoreSeedMedia(
+      profileResult.entry,
+      "pages",
+      Astro.url.origin,
+      resolveMediaUrl,
+    )
+  : null;
+if (
+  !home ||
+  homeResult.fallbackLocale ||
+  !about ||
+  profileResult.fallbackLocale
+)
+  return new Response(null, { status: 404 });
+
+const homepageCategories = categoryResult.data.flatMap((term) => {
+  const sourceSlug = sourceTermSlug(sourceCategories.data, term);
+  const limit = sourceSlug
+    ? HOME_POST_LIMITS[sourceSlug as keyof typeof HOME_POST_LIMITS]
+    : undefined;
+
+  return sourceSlug && limit ? [{ term, sourceSlug, limit }] : [];
+});
+const homepageCategoryResults = await Promise.all(
+  homepageCategories.map(async (category) => ({
+    category,
+    result: await getEmDashCollection("posts", {
+      locale,
+      limit: category.limit,
+      orderBy: { publication_date: "desc" },
+      where: { category: category.term.slug },
+    }),
+  })),
+);
+if (homepageCategoryResults.some(({ result }) => result.error))
+  return new Response("Unable to load homepage", { status: 500 });
+
+const postEntries = [
+  ...new Map(
+    homepageCategoryResults
+      .flatMap(({ result }) => result.entries)
+      .map((entry) => [entry.data.id, entry] as const),
+  ).values(),
+];
+const categoryLabelByEntryId = new Map(
+  homepageCategoryResults.flatMap(({ category, result }) =>
+    result.entries.map(
+      (entry) => [entry.data.id, category.term.label] as const,
+    ),
+  ),
+);
+if (Astro.cache?.enabled) {
+  Astro.cache.set(homeResult.cacheHint);
+  Astro.cache.set(profileResult.cacheHint);
+  Astro.cache.set(identityResult.cacheHint);
+  Astro.cache.set(categoryResult.cacheHint);
+  Astro.cache.set(serviceIndexResult.cacheHint);
+  Astro.cache.set(sourceCategories.cacheHint);
+  for (const result of [products, services])
+    for (const hint of result.cacheHints) Astro.cache.set(hint);
+  for (const { result } of homepageCategoryResults)
+    Astro.cache.set(result.cacheHint);
+}
+const postItems = postEntries
+  .map((e) => restoreSeedMedia(e, "posts", Astro.url.origin, resolveMediaUrl))
+  .map((e) => ({
+    id: e.data.id,
+    date:
+      "publication_date" in e.data ? String(e.data.publication_date ?? "") : "",
+    kind: categoryLabelByEntryId.get(e.data.id) ?? messages.posts.title,
+    year:
+      "publication_date" in e.data && e.data.publication_date
+        ? String(e.data.publication_date).slice(0, 4)
+        : undefined,
+    title: e.data.title,
+    excerpt: e.data.excerpt,
+    image:
+      ("content" in e.data ? firstContentImage(e.data.content) : null) ||
+      e.data.featured_image,
+    href: entryHref("posts", e, locale),
+  }))
+  .sort((a, b) => b.date.localeCompare(a.date));
+const postItemsById = new Map(postItems.map((item) => [item.id, item]));
+const productItems: HomeItem[] = products.entries
+  .map((e) =>
+    restoreSeedMedia(e, "products", Astro.url.origin, resolveMediaUrl),
+  )
+  .map((e) => ({
+    title: e.data.title,
+    excerpt: e.data.excerpt,
+    image:
+      ("description" in e.data
+        ? firstContentImage(e.data.description)
+        : null) || e.data.featured_image,
+    kind: messages.products.title,
+    year:
+      "publication_date" in e.data && e.data.publication_date
+        ? String(e.data.publication_date).slice(0, 4)
+        : undefined,
+    href: entryHref("products", e, locale),
+  }));
+const serviceItems: HomeItem[] = services.entries
+  .filter((entry) => entry.data.id !== serviceIndexResult.entry?.data.id)
+  .map((e) =>
+    restoreSeedMedia(e, "services", Astro.url.origin, resolveMediaUrl),
+  )
+  .map((e) => {
+    const content = "content" in e.data ? e.data.content : [];
+    const image =
+      e.data.title === "PCB filters"
+        ? contentImageAt(content, 1)
+        : firstContentImage(content);
+    return {
+      title: e.data.title,
+      excerpt: e.data.excerpt,
+      image: image || e.data.featured_image,
+      kind: editorialText(locale, "engineeringCapabilitiesTitle"),
+      href: entryHref("services", e, locale),
+    };
+  });
+const groups = homepageCategoryResults.map(({ category, result }) => ({
+  slug: category.term.slug,
+  sourceSlug: category.sourceSlug,
+  title: category.term.label,
+  href: termHref("category", category.term, locale),
+  items: result.entries.flatMap((entry) => {
+    const item = postItemsById.get(entry.data.id);
+    return item ? [item] : [];
+  }),
+}));
+const research = groups.find((group) => group.sourceSlug === "researches");
+const tutorials = groups.find((group) => group.sourceSlug === "tutorials");
+const featured: HomeItem[] = [];
+const addFeatured = (item?: HomeItem) => {
+  if (item && !featured.some((current) => current.href === item.href))
+    featured.push(item);
+};
+addFeatured(
+  productItems.find((item) => item.title === "10 GHz 1:16 variable power divider"),
+);
+addFeatured(
+  productItems.find(
+    (item) => item.title === "52 GHz surface mount SIW Bandpass filter",
+  ),
+);
+addFeatured(
+  tutorials?.items.find(
+    (item) => item.title === "How to design and tune an RF filter?",
+  ) as HomeItem | undefined,
+);
+for (const item of [...productItems, ...postItems]) {
+  if (featured.length >= 3) break;
+  addFeatured(item);
+}
+const featuredServices: HomeItem[] = [];
+for (const title of [
+  "PCB filters",
+  "Lens Antenna Design",
+  "Variable power dividers and couplers",
+]) {
+  const item = serviceItems.find((service) => service.title === title);
+  if (item) featuredServices.push(item);
+}
+for (const item of serviceItems) {
+  if (featuredServices.length >= 3) break;
+  if (!featuredServices.some((service) => service.href === item.href))
+    featuredServices.push(item);
+}
+const homeContent = home.data.content ?? [];
+const contentBlockText = (block: (typeof homeContent)[number] | undefined) =>
+  block?._type === "block"
+    ? (Array.isArray(block.children) ? block.children : [])
+        .map((child: { text?: unknown }) => String(child.text ?? ""))
+        .join("")
+    : "";
+const textBlocks = homeContent
+  .filter((b) => b._type === "block")
+  .map((block) => contentBlockText(block));
+// The translated Home entries preserve the same Portable Text structure but
+// localize both heading copy and image alt text. Identify Expertise by its
+// three image/title/description groups instead of matching an English label.
+const focusIndex = homeContent.findIndex(
+  (block, index) =>
+    block._type === "image" &&
+    homeContent[index + 1]?._type === "block" &&
+    homeContent[index + 2]?._type === "block" &&
+    homeContent[index + 3]?._type === "image" &&
+    homeContent[index + 4]?._type === "block" &&
+    homeContent[index + 5]?._type === "block" &&
+    homeContent[index + 6]?._type === "image" &&
+    homeContent[index + 7]?._type === "block" &&
+    homeContent[index + 8]?._type === "block",
+);
+const expertiseTitle =
+  focusIndex > 0 ? contentBlockText(homeContent[focusIndex - 1]) : "";
+const focus =
+  focusIndex < 0
+    ? []
+    : [0, 1, 2]
+        .map((i) => ({
+          title: contentBlockText(homeContent[focusIndex + 1 + i * 3]),
+          description: contentBlockText(homeContent[focusIndex + 2 + i * 3]),
+        }))
+        .filter((item) => item.title && item.description);
+const role = textBlocks
+  .find((text) => text.startsWith("Job Title:"))
+  ?.replace("Job Title: ", "");
+const patents = groups.find((group) => group.sourceSlug === "patents");
+const metrics = [
+  {
+    value: "20+",
+    label: "Years of research",
+    href: entryHref("pages", about, locale),
+  },
+  {
+    value: "70+",
+    label: "Patent files",
+    href: patents?.href ?? termHref("category", { slug: "patents" }, locale),
+  },
+  {
+    value: "70+",
+    label: "Scientific publications",
+    href: research?.href ?? collectionIndexHref("posts", locale),
+  },
+];
+const seo = getSeoMeta(home, {
+  siteTitle: identityResult.identity.siteTitle,
+  siteUrl: Astro.url.origin,
+  path: homeHref(locale),
+});
+const profile = {
+  title: about.data.title,
+  excerpt: about.data.excerpt,
+  content: about.data.content ?? [],
+  image: firstContentImage(about.data.content),
+  href: entryHref("pages", about, locale),
+};
+---
+
+<Base
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  robots={seo.robots}
+  content={{ collection: "pages", id: home.data.id, slug: home.id }}
+>
+  <HomePage
+    {locale}
+    title={identityResult.identity.siteTitle}
+    intro={home.data.excerpt}
+    introEdit={home.edit.excerpt}
+    image="/images/new-hero.jpg"
+    {profile}
+    products={featured}
+    services={featuredServices.slice(0, 3)}
+    {groups}
+    latest={postItems.slice(0, 6)}
+    {focus}
+    {expertiseTitle}
+    {role}
+    {metrics}
+    researchHref={research?.href ?? collectionIndexHref("posts", locale)}
+    servicesHref={collectionIndexHref("services", locale)}
+  />
+</Base>

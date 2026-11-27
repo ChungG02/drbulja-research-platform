@@ -1,0 +1,1627 @@
+---
+/**
+ * DrBulja floating chatbot (public website).
+ * The Site Key is public; never put Secret Key or CHATBOT_SYNC_TOKEN here.
+ * Calls only POST /api/chatbot/ask.
+ */
+import type { SiteLocale } from "@site/config/locale";
+import type { ChatbotMessages } from "@site/config/chatbot-messages";
+
+const TURNSTILE_SITE_KEY = "0x4AAAAAAF_EtUdh1_vXy8is";
+
+interface Props {
+  locale: SiteLocale;
+  messages: ChatbotMessages;
+}
+
+const { locale, messages } = Astro.props;
+const messagesJson = JSON.stringify(messages).replace(/</g, "\\u003c");
+---
+
+<div
+  id="drbulja-chatbot"
+  class="dbc"
+  data-site-key={TURNSTILE_SITE_KEY}
+  data-locale={locale}
+>
+  <button
+    type="button"
+    class="dbc-launcher"
+    data-dbc-open
+    aria-label={messages.openLabel}
+    aria-controls="dbc-panel"
+    aria-expanded="false"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="23"
+      height="23"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path
+        d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"
+      ></path>
+      <path d="M8.5 11.5h7M8.5 14.5h4.5"></path>
+    </svg>
+    <span>{messages.launcher}</span>
+  </button>
+
+  <section
+    id="dbc-panel"
+    class="dbc-panel"
+    aria-label={messages.panelLabel}
+    role="region"
+    hidden
+  >
+    <header class="dbc-header">
+      <div class="dbc-mark" aria-hidden="true">DB</div>
+      <div class="dbc-heading">
+        <strong>DrBulja AI Assistant</strong>
+        <span>{messages.subtitle}</span>
+      </div>
+      <div class="dbc-actions">
+        <button
+          type="button"
+          class="dbc-new-chat"
+          data-dbc-new-chat
+          aria-label={messages.newChatLabel}
+          title={messages.newChatLabel}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"></path>
+            <path d="M12 8v7M8.5 11.5h7"></path>
+          </svg>
+          <span>{messages.newChatLabel}</span>
+        </button>
+        <button
+          type="button"
+          class="dbc-close"
+          data-dbc-close
+          aria-label={messages.closeLabel}>×</button
+        >
+      </div>
+    </header>
+
+    <div
+      class="dbc-transcript"
+      data-dbc-transcript
+      role="log"
+      aria-live="polite"
+      aria-relevant="additions text"
+    >
+      <article class="dbc-message dbc-message--assistant">
+        <div class="dbc-bubble">
+          {messages.welcome}
+        </div>
+      </article>
+    </div>
+
+    <div class="dbc-composer">
+      <div class="dbc-security" data-dbc-security>
+        <div data-dbc-turnstile></div>
+        <p class="dbc-security-status" data-dbc-security-status role="status">
+          {messages.verificationIdle}
+        </p>
+      </div>
+
+      <form class="dbc-form" data-dbc-form>
+        <label class="dbc-sr-only" for="dbc-question">{messages.questionLabel}</label>
+        <textarea
+          id="dbc-question"
+          class="dbc-input"
+          data-dbc-question
+          rows="2"
+          maxlength="600"
+          placeholder={messages.placeholder}
+          required></textarea>
+        <button
+          type="submit"
+          class="dbc-send"
+          data-dbc-send
+          disabled
+          aria-label={messages.sendLabel}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="19"
+            height="19"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            ><path d="m5 12 14-8-4 16-3-7-7-1Z"></path><path d="M12 13 19 4"
+            ></path></svg
+          >
+        </button>
+      </form>
+      <p
+        class="dbc-feedback"
+        data-dbc-feedback
+        role="status"
+        aria-live="polite"
+      >
+      </p>
+      <p class="dbc-disclaimer">
+        {messages.disclaimer}
+      </p>
+    </div>
+  </section>
+  <script type="application/json" data-dbc-messages set:html={messagesJson}></script>
+</div>
+
+<script>
+  type TurnstileAPI = {
+    render: (
+      container: HTMLElement,
+      options: Record<string, unknown>,
+    ) => string;
+    reset: (widgetId: string) => void;
+  };
+
+  type Source = {
+    id?: number;
+    title?: string;
+    heading?: string | null;
+    url?: string;
+  };
+
+  type AskResponse = {
+    answer?: string;
+    sources?: Source[];
+    error?: string;
+    code?: string;
+    verified?: boolean;
+    verificationExpiresAt?: number;
+  };
+
+  type ConversationRole = "user" | "assistant";
+
+  type StoredMessage = {
+    role: ConversationRole;
+    content: string;
+    sources: Source[];
+  };
+
+  type KatexRenderer = typeof import("katex")["default"];
+  let katexPromise: Promise<KatexRenderer> | undefined;
+
+  function loadKatex(): Promise<KatexRenderer> {
+    if (!katexPromise) {
+      katexPromise = Promise.all([
+        import("katex"),
+        import("katex/dist/katex.min.css"),
+      ]).then(([module]) => module.default);
+    }
+
+    return katexPromise;
+  }
+
+  const HISTORY_STORAGE_VERSION = 1;
+  const VERIFICATION_STORAGE_VERSION = 1;
+  const VERIFICATION_STORAGE_KEY =
+    `drbulja-chatbot:verification:v${VERIFICATION_STORAGE_VERSION}`;
+  const MAX_STORED_MESSAGES = 24;
+  const MAX_STORED_TEXT_LENGTH = 8_000;
+
+  type InlineToken = {
+    start: number;
+    end: number;
+    kind: "strong" | "code" | "math";
+    content: string;
+  };
+
+  function plainMarkdownText(value: string): string {
+    return value.replace(
+      /\\([\\`*_{}\[\]()#+\-.!~$])/g,
+      "$1",
+    );
+  }
+
+  function nextInlineToken(
+    value: string,
+    offset: number,
+  ): InlineToken | null {
+    const patterns: Array<{
+      kind: InlineToken["kind"];
+      expression: RegExp;
+    }> = [
+      {
+        kind: "strong",
+        expression: /(?<!\\)\*\*(.+?)(?<!\\)\*\*/g,
+      },
+      {
+        kind: "code",
+        expression: /(?<!\\)`([^`\n]+?)(?<!\\)`/g,
+      },
+      {
+        kind: "math",
+        expression: /(?<!\\)\\\((.+?)(?<!\\)\\\)/g,
+      },
+      {
+        kind: "math",
+        expression: /(?<!\\)\$(?!\$)(.+?)(?<!\\)\$(?!\$)/g,
+      },
+    ];
+
+    let selected: InlineToken | null = null;
+
+    for (const pattern of patterns) {
+      pattern.expression.lastIndex = offset;
+      const match = pattern.expression.exec(value);
+      if (!match || typeof match[1] !== "string") continue;
+
+      const token: InlineToken = {
+        start: match.index,
+        end: match.index + match[0].length,
+        kind: pattern.kind,
+        content: match[1],
+      };
+
+      if (!selected || token.start < selected.start) {
+        selected = token;
+      }
+    }
+
+    return selected;
+  }
+
+  function appendMath(
+    parent: HTMLElement,
+    source: string,
+    displayMode: boolean,
+  ): void {
+    const element = document.createElement(
+      displayMode ? "div" : "span",
+    );
+    element.className = displayMode
+      ? "dbc-math dbc-math--display"
+      : "dbc-math dbc-math--inline";
+
+    // Models sometimes escape subscript underscores for Markdown.
+    const expression = source.trim().replace(/\\_/g, "_");
+
+    element.textContent = displayMode ? expression : `$${expression}$`;
+    parent.appendChild(element);
+
+    void loadKatex()
+      .then((katex) => {
+        if (!element.isConnected) return;
+
+        try {
+          katex.render(expression, element, {
+            displayMode,
+            output: "htmlAndMathml",
+            throwOnError: false,
+            trust: false,
+            strict: "warn",
+            maxExpand: 200,
+            maxSize: 20,
+          });
+        } catch {
+          // Keep the readable TeX fallback already rendered in the element.
+        }
+      })
+      .catch(() => {
+        katexPromise = undefined;
+      });
+  }
+
+  function appendInlineContent(
+    parent: HTMLElement,
+    value: string,
+  ): void {
+    let offset = 0;
+
+    while (offset < value.length) {
+      const token = nextInlineToken(value, offset);
+
+      if (!token) {
+        parent.appendChild(
+          document.createTextNode(
+            plainMarkdownText(value.slice(offset)),
+          ),
+        );
+        break;
+      }
+
+      if (token.start > offset) {
+        parent.appendChild(
+          document.createTextNode(
+            plainMarkdownText(
+              value.slice(offset, token.start),
+            ),
+          ),
+        );
+      }
+
+      if (token.kind === "math") {
+        appendMath(parent, token.content, false);
+      } else if (token.kind === "code") {
+        const code = document.createElement("code");
+        code.textContent = plainMarkdownText(token.content);
+        parent.appendChild(code);
+      } else {
+        const strong = document.createElement("strong");
+        appendInlineContent(strong, token.content);
+        parent.appendChild(strong);
+      }
+
+      offset = token.end;
+    }
+  }
+
+  function displayMathAt(
+    lines: string[],
+    start: number,
+  ): { expression: string; next: number } | null {
+    const trimmed = lines[start]?.trim() ?? "";
+    const delimiter = trimmed.startsWith("$$")
+      ? "$$"
+      : trimmed.startsWith("\\[")
+        ? "\\["
+        : null;
+
+    if (delimiter) {
+      const closing = delimiter === "$$" ? "$$" : "\\]";
+      const first = trimmed.slice(delimiter.length);
+
+      if (first.endsWith(closing)) {
+        return {
+          expression: first.slice(0, -closing.length),
+          next: start + 1,
+        };
+      }
+
+      const parts = [first];
+
+      for (let index = start + 1; index < lines.length; index += 1) {
+        const line = lines[index] ?? "";
+        const lineTrimmed = line.trim();
+
+        if (lineTrimmed.endsWith(closing)) {
+          parts.push(lineTrimmed.slice(0, -closing.length));
+          return {
+            expression: parts.join("\n"),
+            next: index + 1,
+          };
+        }
+
+        parts.push(line);
+      }
+
+      return null;
+    }
+
+    if (
+      trimmed.length > 2 &&
+      trimmed.startsWith("$") &&
+      !trimmed.startsWith("$$") &&
+      trimmed.endsWith("$") &&
+      !trimmed.endsWith("\\$")
+    ) {
+      return {
+        expression: trimmed.slice(1, -1),
+        next: start + 1,
+      };
+    }
+
+    return null;
+  }
+
+  function isBlockStart(lines: string[], index: number): boolean {
+    const line = lines[index] ?? "";
+
+    return (
+      /^#{1,4}\s+/.test(line.trim()) ||
+      /^\s*(?:[-*+] |\d+\. )/.test(line) ||
+      displayMathAt(lines, index) !== null
+    );
+  }
+
+  function renderAssistantContent(
+    bubble: HTMLElement,
+    text: string,
+  ): void {
+    bubble.classList.add("dbc-bubble--rich");
+    const lines = text.replace(/\r\n?/g, "\n").split("\n");
+    let index = 0;
+    let currentList: HTMLUListElement | HTMLOListElement | null = null;
+    let currentListKind = "";
+
+    while (index < lines.length) {
+      const line = lines[index] ?? "";
+      const trimmed = line.trim();
+
+      if (!trimmed) {
+        currentList = null;
+        currentListKind = "";
+        index += 1;
+        continue;
+      }
+
+      const math = displayMathAt(lines, index);
+      if (math) {
+        currentList = null;
+        currentListKind = "";
+        appendMath(bubble, math.expression, true);
+        index = math.next;
+        continue;
+      }
+
+      const headingMatch = /^(#{1,4})\s+(.+)$/.exec(trimmed);
+      if (headingMatch) {
+        currentList = null;
+        currentListKind = "";
+        const heading = document.createElement(
+          headingMatch[1].length <= 2 ? "h3" : "h4",
+        );
+        appendInlineContent(heading, headingMatch[2]);
+        bubble.appendChild(heading);
+        index += 1;
+        continue;
+      }
+
+      const listMatch = /^(\s*)([-*+]|\d+\.)\s+(.+)$/.exec(line);
+      if (listMatch) {
+        const kind = /\d+\./.test(listMatch[2]) ? "ol" : "ul";
+
+        if (!currentList || currentListKind !== kind) {
+          currentList = document.createElement(kind);
+          currentListKind = kind;
+          bubble.appendChild(currentList);
+        }
+
+        const item = document.createElement("li");
+        const indentation = listMatch[1].replace(/\t/g, "  ").length;
+        const depth = Math.min(3, Math.floor(indentation / 2));
+        if (depth > 0) item.classList.add(`dbc-list-depth-${depth}`);
+        appendInlineContent(item, listMatch[3]);
+        currentList.appendChild(item);
+        index += 1;
+        continue;
+      }
+
+      currentList = null;
+      currentListKind = "";
+      const paragraphLines = [trimmed];
+      index += 1;
+
+      while (
+        index < lines.length &&
+        (lines[index]?.trim() ?? "") &&
+        !isBlockStart(lines, index)
+      ) {
+        paragraphLines.push(lines[index]!.trim());
+        index += 1;
+      }
+
+      const paragraph = document.createElement("p");
+      appendInlineContent(paragraph, paragraphLines.join(" "));
+      bubble.appendChild(paragraph);
+    }
+  }
+
+  function setupChatbot(): void {
+    const root = document.getElementById(
+      "drbulja-chatbot",
+    ) as HTMLDivElement | null;
+    if (!root || root.dataset.initialized === "true") return;
+    root.dataset.initialized = "true";
+
+    const messagesElement = root.querySelector<HTMLScriptElement>(
+      "[data-dbc-messages]",
+    );
+    if (!messagesElement?.textContent) return;
+
+    const copy = JSON.parse(messagesElement.textContent) as Record<
+      string,
+      string
+    >;
+    const locale = root.dataset.locale ?? "en";
+
+    const openButton =
+      root.querySelector<HTMLButtonElement>("[data-dbc-open]")!;
+    const closeButton =
+      root.querySelector<HTMLButtonElement>("[data-dbc-close]")!;
+    const newChatButton =
+      root.querySelector<HTMLButtonElement>("[data-dbc-new-chat]")!;
+    const panel = root.querySelector<HTMLElement>("[id='dbc-panel']")!;
+    const transcript = root.querySelector<HTMLElement>(
+      "[data-dbc-transcript]",
+    )!;
+    const form = root.querySelector<HTMLFormElement>("[data-dbc-form]")!;
+    const input = root.querySelector<HTMLTextAreaElement>(
+      "[data-dbc-question]",
+    )!;
+    const sendButton =
+      root.querySelector<HTMLButtonElement>("[data-dbc-send]")!;
+    const feedback = root.querySelector<HTMLElement>("[data-dbc-feedback]")!;
+    const securityContainer = root.querySelector<HTMLElement>(
+      "[data-dbc-security]",
+    )!;
+    const securityStatus = root.querySelector<HTMLElement>(
+      "[data-dbc-security-status]",
+    )!;
+    const widgetContainer = root.querySelector<HTMLElement>(
+      "[data-dbc-turnstile]",
+    )!;
+
+    if (
+      !openButton ||
+      !closeButton ||
+      !newChatButton ||
+      !panel ||
+      !transcript ||
+      !form ||
+      !input ||
+      !sendButton ||
+      !feedback ||
+      !securityContainer ||
+      !securityStatus ||
+      !widgetContainer
+    )
+      return;
+
+    const siteKey = root.dataset.siteKey ?? "";
+    const storageKey =
+      `drbulja-chatbot:conversation:v${HISTORY_STORAGE_VERSION}:${locale}`;
+    let turnstileToken = "";
+    let widgetId: string | undefined;
+    let scriptPromise: Promise<void> | undefined;
+    let busy = false;
+    let verifiedSession = false;
+    let conversationHistory: StoredMessage[] = [];
+
+    const api = (): TurnstileAPI | undefined =>
+      (window as Window & { turnstile?: TurnstileAPI }).turnstile;
+
+    const updateButton = (): void => {
+      sendButton.disabled =
+        busy ||
+        (!verifiedSession && !turnstileToken) ||
+        input.value.trim().length < 3;
+      newChatButton.disabled = busy;
+    };
+
+    const status = (message: string, isError = false): void => {
+      feedback.textContent = message;
+      feedback.classList.toggle("dbc-error", isError);
+    };
+
+    const scrollDown = (): void => {
+      transcript.scrollTop = transcript.scrollHeight;
+    };
+
+    function loadVerificationMarker(): boolean {
+      try {
+        const raw = window.localStorage.getItem(
+          VERIFICATION_STORAGE_KEY,
+        );
+        if (!raw) return false;
+
+        const marker = JSON.parse(raw) as {
+          version?: unknown;
+          expiresAt?: unknown;
+        };
+
+        if (
+          marker.version === VERIFICATION_STORAGE_VERSION &&
+          typeof marker.expiresAt === "number" &&
+          Number.isSafeInteger(marker.expiresAt) &&
+          marker.expiresAt > Date.now()
+        ) {
+          return true;
+        }
+
+        window.localStorage.removeItem(
+          VERIFICATION_STORAGE_KEY,
+        );
+      } catch {
+        // The server-side cookie remains authoritative.
+      }
+
+      return false;
+    }
+
+    function activateVerificationSession(
+      expiresAt: unknown,
+    ): void {
+      if (
+        typeof expiresAt !== "number" ||
+        !Number.isSafeInteger(expiresAt) ||
+        expiresAt <= Date.now()
+      ) {
+        return;
+      }
+
+      verifiedSession = true;
+      turnstileToken = "";
+      securityContainer.hidden = true;
+
+      try {
+        window.localStorage.setItem(
+          VERIFICATION_STORAGE_KEY,
+          JSON.stringify({
+            version: VERIFICATION_STORAGE_VERSION,
+            expiresAt,
+          }),
+        );
+      } catch {
+        // The current page still keeps the verified state in memory.
+      }
+
+      updateButton();
+    }
+
+    function clearVerificationSession(): void {
+      verifiedSession = false;
+      securityContainer.hidden = false;
+
+      try {
+        window.localStorage.removeItem(
+          VERIFICATION_STORAGE_KEY,
+        );
+      } catch {
+        // The server will still reject an expired or invalid cookie.
+      }
+
+      resetVerification();
+      void ensureVerification();
+    }
+
+    function normalizeSources(value: unknown): Source[] {
+      if (!Array.isArray(value)) return [];
+
+      const normalized: Source[] = [];
+
+      for (const item of value.slice(0, 6)) {
+        if (
+          !item ||
+          typeof item !== "object" ||
+          Array.isArray(item)
+        ) {
+          continue;
+        }
+
+        const source = item as Record<string, unknown>;
+        if (
+          typeof source.title !== "string" ||
+          typeof source.url !== "string"
+        ) {
+          continue;
+        }
+
+        normalized.push({
+          id: Number.isInteger(source.id)
+            ? Number(source.id)
+            : undefined,
+          title: source.title.slice(0, 300),
+          heading:
+            typeof source.heading === "string"
+              ? source.heading.slice(0, 300)
+              : null,
+          url: source.url.slice(0, 2_000),
+        });
+      }
+
+      return normalized;
+    }
+
+    function loadHistory(): StoredMessage[] {
+      try {
+        const raw = window.localStorage.getItem(storageKey);
+        if (!raw) return [];
+
+        const stored = JSON.parse(raw) as {
+          version?: unknown;
+          messages?: unknown;
+        };
+
+        if (
+          stored.version !== HISTORY_STORAGE_VERSION ||
+          !Array.isArray(stored.messages)
+        ) {
+          return [];
+        }
+
+        const restored: StoredMessage[] = [];
+
+        for (const value of stored.messages.slice(-MAX_STORED_MESSAGES)) {
+          if (
+            !value ||
+            typeof value !== "object" ||
+            Array.isArray(value)
+          ) {
+            continue;
+          }
+
+          const message = value as Record<string, unknown>;
+          if (
+            (message.role !== "user" && message.role !== "assistant") ||
+            typeof message.content !== "string"
+          ) {
+            continue;
+          }
+
+          const content = message.content
+            .trim()
+            .slice(0, MAX_STORED_TEXT_LENGTH);
+          if (!content) continue;
+
+          restored.push({
+            role: message.role,
+            content,
+            sources: normalizeSources(message.sources),
+          });
+        }
+
+        return restored;
+      } catch {
+        return [];
+      }
+    }
+
+    function persistHistory(): void {
+      try {
+        window.localStorage.setItem(
+          storageKey,
+          JSON.stringify({
+            version: HISTORY_STORAGE_VERSION,
+            messages: conversationHistory.slice(-MAX_STORED_MESSAGES),
+          }),
+        );
+      } catch {
+        // Chat remains usable when browser storage is unavailable or full.
+      }
+    }
+
+    function renderMessage(
+      role: ConversationRole,
+      text: string,
+      sources: Source[] = [],
+    ): void {
+      const article = document.createElement("article");
+      article.className = `dbc-message dbc-message--${role}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "dbc-bubble";
+      // Model output is untrusted. Build allowlisted DOM nodes only.
+      if (role === "assistant") {
+        renderAssistantContent(bubble, text);
+      } else {
+        bubble.textContent = text;
+      }
+      article.appendChild(bubble);
+
+      if (sources.length) {
+        const box = document.createElement("div");
+        box.className = "dbc-sources";
+        const heading = document.createElement("strong");
+        heading.textContent = copy.sources;
+        box.appendChild(heading);
+
+        for (const source of sources) {
+          if (!source.url || !source.title) continue;
+          try {
+            const url = new URL(source.url);
+            if (
+              url.protocol !== "https:" ||
+              url.origin !== window.location.origin
+            )
+              continue;
+            const link = document.createElement("a");
+            link.href = url.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            const number = Number.isInteger(source.id) ? `[${source.id}] ` : "";
+            link.textContent = `${number}${source.title}${source.heading ? ` — ${source.heading}` : ""}`;
+            box.appendChild(link);
+          } catch {
+            // Invalid source links are ignored.
+          }
+        }
+        if (box.querySelector("a")) article.appendChild(box);
+      }
+
+      transcript.appendChild(article);
+      scrollDown();
+    }
+
+    function renderConversation(): void {
+      transcript.replaceChildren();
+      renderMessage("assistant", copy.welcome);
+
+      for (const message of conversationHistory) {
+        renderMessage(
+          message.role,
+          message.content,
+          message.sources,
+        );
+      }
+    }
+
+    function addMessage(
+      role: ConversationRole,
+      text: string,
+      sources: Source[] = [],
+    ): void {
+      const content = text
+        .trim()
+        .slice(0, MAX_STORED_TEXT_LENGTH);
+      if (!content) return;
+
+      const normalizedSources = normalizeSources(sources);
+      const message: StoredMessage = {
+        role,
+        content,
+        sources: normalizedSources,
+      };
+
+      conversationHistory.push(message);
+      conversationHistory =
+        conversationHistory.slice(-MAX_STORED_MESSAGES);
+      persistHistory();
+      renderMessage(role, content, normalizedSources);
+    }
+
+    function showTypingIndicator(): HTMLElement {
+      const article = document.createElement("article");
+      article.className =
+        "dbc-message dbc-message--assistant dbc-message--typing";
+      article.setAttribute("role", "status");
+      article.setAttribute("aria-label", copy.searching);
+
+      const bubble = document.createElement("div");
+      bubble.className = "dbc-bubble dbc-typing";
+      bubble.setAttribute("aria-hidden", "true");
+
+      for (let index = 0; index < 3; index += 1) {
+        const dot = document.createElement("span");
+        dot.className = "dbc-typing-dot";
+        bubble.appendChild(dot);
+      }
+
+      article.appendChild(bubble);
+      transcript.appendChild(article);
+      scrollDown();
+      return article;
+    }
+
+    function loadTurnstile(): Promise<void> {
+      if (api()) return Promise.resolve();
+      if (scriptPromise) return scriptPromise;
+
+      scriptPromise = new Promise<void>((resolve, reject) => {
+        const element = document.createElement("script");
+        element.src =
+          "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        element.async = true;
+        element.onload = () =>
+          api() ? resolve() : reject(new Error("Turnstile unavailable"));
+        element.onerror = () => {
+          element.remove();
+          reject(new Error("Could not load Turnstile"));
+        };
+        document.head.appendChild(element);
+      }).catch((error: unknown) => {
+        scriptPromise = undefined;
+        throw error;
+      });
+
+      return scriptPromise;
+    }
+
+    async function ensureVerification(): Promise<void> {
+      if (verifiedSession) {
+        securityContainer.hidden = true;
+        updateButton();
+        return;
+      }
+
+      securityContainer.hidden = false;
+      if (widgetId) return;
+      securityStatus.textContent = copy.verificationLoading;
+      try {
+        await loadTurnstile();
+        const turnstile = api();
+        if (!turnstile) throw new Error("Turnstile API unavailable");
+        widgetId = turnstile.render(widgetContainer, {
+          sitekey: siteKey,
+          action: "chatbot_ask",
+          theme: "auto",
+          size: "flexible",
+          language: locale === "zh" ? "zh-cn" : locale,
+          callback: (token: string) => {
+            turnstileToken = token;
+            securityStatus.textContent = copy.verificationComplete;
+            updateButton();
+          },
+          "expired-callback": () => {
+            turnstileToken = "";
+            securityStatus.textContent = copy.verificationExpired;
+            updateButton();
+          },
+          "error-callback": () => {
+            turnstileToken = "";
+            securityStatus.textContent = copy.verificationFailed;
+            updateButton();
+          },
+          "timeout-callback": () => {
+            turnstileToken = "";
+            securityStatus.textContent = copy.verificationTimedOut;
+            updateButton();
+          },
+        });
+        securityStatus.textContent = copy.verificationPrompt;
+      } catch {
+        securityStatus.textContent = copy.verificationUnavailable;
+      }
+    }
+
+    function resetVerification(): void {
+      turnstileToken = "";
+
+      if (verifiedSession) {
+        securityContainer.hidden = true;
+        updateButton();
+        return;
+      }
+
+      securityContainer.hidden = false;
+      if (widgetId && api()) {
+        try {
+          api()!.reset(widgetId);
+          securityStatus.textContent = copy.verificationNext;
+        } catch {
+          securityStatus.textContent = copy.verificationReopen;
+        }
+      }
+      updateButton();
+    }
+
+    function showPanel(visible: boolean): void {
+      panel.hidden = !visible;
+      openButton.setAttribute("aria-expanded", String(visible));
+      openButton.hidden = visible;
+      if (visible) {
+        if (!verifiedSession) {
+          void ensureVerification();
+        }
+        input.focus();
+        scrollDown();
+      } else {
+        openButton.focus();
+      }
+    }
+
+    openButton.addEventListener("click", () => showPanel(true));
+    closeButton.addEventListener("click", () => showPanel(false));
+    newChatButton.addEventListener("click", () => {
+      if (busy) return;
+
+      conversationHistory = [];
+      try {
+        window.localStorage.removeItem(storageKey);
+      } catch {
+        // The in-memory conversation is still cleared.
+      }
+
+      renderConversation();
+      input.value = "";
+      status(copy.newChatStarted);
+      updateButton();
+      input.focus();
+    });
+    input.addEventListener("input", updateButton);
+    input.addEventListener("keydown", (event: KeyboardEvent) => {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    panel.addEventListener("keydown", (event: KeyboardEvent) => {
+      if (event.key === "Escape") showPanel(false);
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (busy || question.length < 3 || question.length > 600) return;
+      if (!verifiedSession && !turnstileToken) {
+        status(copy.securityRequired, true);
+        return;
+      }
+
+      const submittedToken = verifiedSession
+        ? ""
+        : turnstileToken;
+      // A Turnstile token must not be reused, even after a failed request.
+      if (!verifiedSession) {
+        turnstileToken = "";
+      }
+      busy = true;
+      updateButton();
+      status(copy.searching);
+      addMessage("user", question);
+      input.value = "";
+      const typingIndicator = showTypingIndicator();
+
+      try {
+        const response = await fetch("/api/chatbot/ask", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question,
+            locale,
+            turnstileToken: submittedToken,
+          }),
+          signal: AbortSignal.timeout(55_000),
+        });
+
+        const payload: AskResponse = await response.json();
+
+        if (payload.verified === true) {
+          activateVerificationSession(
+            payload.verificationExpiresAt,
+          );
+        }
+
+        if (
+          response.status === 403 &&
+          payload.code === "verification_required"
+        ) {
+          clearVerificationSession();
+        }
+
+        if (!response.ok)
+          throw new Error(
+            payload.error || `Request failed (HTTP ${response.status})`,
+          );
+        if (typeof payload.answer !== "string" || !payload.answer.trim())
+          throw new Error(copy.emptyResponse);
+
+        typingIndicator.remove();
+        addMessage(
+          "assistant",
+          payload.answer,
+          Array.isArray(payload.sources) ? payload.sources : [],
+        );
+        status("");
+      } catch (error) {
+        typingIndicator.remove();
+        const message =
+          error instanceof Error ? error.message : copy.unexpectedError;
+        addMessage(
+          "assistant",
+          locale === "en"
+            ? `${copy.requestFailed} ${message}`
+            : copy.requestFailed,
+        );
+        status(copy.retry, true);
+      } finally {
+        typingIndicator.remove();
+        busy = false;
+        if (!verifiedSession) {
+          resetVerification();
+        } else {
+          updateButton();
+        }
+        input.focus();
+      }
+    });
+
+    verifiedSession = loadVerificationMarker();
+    securityContainer.hidden = verifiedSession;
+    conversationHistory = loadHistory();
+    renderConversation();
+    updateButton();
+  }
+
+  setupChatbot();
+  document.addEventListener("astro:page-load", setupChatbot);
+</script>
+
+<style is:global>
+  #drbulja-chatbot {
+    --dbc-ink: #162a3a;
+    --dbc-blue: #0c5778;
+    --dbc-border: #dce7ef;
+    --dbc-scroll-track: #edf1f4;
+    --dbc-scroll-thumb: #9ba5ae;
+    --dbc-scroll-thumb-hover: #7f8993;
+    font-family:
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      sans-serif;
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 2147482000;
+    color: var(--dbc-ink);
+    line-height: 1.5;
+  }
+  #drbulja-chatbot *,
+  #drbulja-chatbot *::before,
+  #drbulja-chatbot *::after {
+    box-sizing: border-box;
+  }
+  #drbulja-chatbot button,
+  #drbulja-chatbot textarea {
+    font: inherit;
+  }
+  #drbulja-chatbot [hidden] {
+    display: none !important;
+  }
+  #drbulja-chatbot .dbc-launcher {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0e6485, #092f49);
+    color: #fff;
+    box-shadow: 0 12px 34px rgba(2, 35, 55, 0.28);
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  #drbulja-chatbot .dbc-launcher:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(2, 35, 55, 0.32);
+  }
+  #drbulja-chatbot .dbc-launcher:focus-visible,
+  #drbulja-chatbot button:focus-visible,
+  #drbulja-chatbot textarea:focus-visible,
+  #drbulja-chatbot a:focus-visible {
+    outline: 3px solid #6db8e3;
+    outline-offset: 3px;
+  }
+  #drbulja-chatbot .dbc-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(390px, calc(100vw - 24px));
+    height: min(640px, calc(100dvh - 40px));
+    overflow: hidden;
+    border: 1px solid var(--dbc-border);
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 22px 80px rgba(9, 36, 54, 0.25);
+  }
+  #drbulja-chatbot .dbc-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 16px;
+    background: linear-gradient(120deg, #0d4b69, #092d45);
+    color: #fff;
+  }
+  #drbulja-chatbot .dbc-mark {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.23);
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  #drbulja-chatbot .dbc-heading {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+  #drbulja-chatbot .dbc-heading strong {
+    font-size: 14px;
+    font-weight: 750;
+  }
+  #drbulja-chatbot .dbc-heading span {
+    font-size: 11px;
+    color: #d7eaf3;
+  }
+  #drbulja-chatbot .dbc-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+  }
+  #drbulja-chatbot .dbc-new-chat,
+  #drbulja-chatbot .dbc-close {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  #drbulja-chatbot .dbc-new-chat {
+    min-height: 34px;
+    padding: 6px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  #drbulja-chatbot .dbc-new-chat:disabled {
+    cursor: wait;
+    opacity: 0.5;
+  }
+  #drbulja-chatbot .dbc-close {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    font-size: 28px;
+    line-height: 1;
+  }
+  #drbulja-chatbot .dbc-new-chat:hover,
+  #drbulja-chatbot .dbc-close:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+  #drbulja-chatbot .dbc-transcript {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 17px 14px;
+    background: #f5f8fb;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  #drbulja-chatbot .dbc-transcript,
+  #drbulja-chatbot .dbc-input {
+    scrollbar-color: var(--dbc-scroll-thumb) var(--dbc-scroll-track);
+    scrollbar-width: thin;
+  }
+  #drbulja-chatbot .dbc-transcript::-webkit-scrollbar {
+    width: 6px;
+  }
+  #drbulja-chatbot .dbc-input::-webkit-scrollbar {
+    width: 5px;
+  }
+  #drbulja-chatbot .dbc-transcript::-webkit-scrollbar-track,
+  #drbulja-chatbot .dbc-input::-webkit-scrollbar-track {
+    background: var(--dbc-scroll-track);
+    border-radius: 999px;
+  }
+  #drbulja-chatbot .dbc-transcript::-webkit-scrollbar-thumb,
+  #drbulja-chatbot .dbc-input::-webkit-scrollbar-thumb {
+    min-height: 28px;
+    border: 1px solid var(--dbc-scroll-track);
+    border-radius: 999px;
+    background: var(--dbc-scroll-thumb);
+  }
+  #drbulja-chatbot .dbc-transcript::-webkit-scrollbar-thumb:hover,
+  #drbulja-chatbot .dbc-input::-webkit-scrollbar-thumb:hover {
+    background: var(--dbc-scroll-thumb-hover);
+  }
+  #drbulja-chatbot .dbc-transcript::-webkit-scrollbar-button,
+  #drbulja-chatbot .dbc-input::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  #drbulja-chatbot .dbc-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 94%;
+  }
+  #drbulja-chatbot .dbc-message--user {
+    align-self: flex-end;
+    align-items: flex-end;
+  }
+  #drbulja-chatbot .dbc-bubble {
+    padding: 11px 13px;
+    border: 1px solid #e3ebf1;
+    border-radius: 14px 14px 14px 4px;
+    color: #213447;
+    background: #fff;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(10, 35, 55, 0.035);
+  }
+  #drbulja-chatbot .dbc-message--user .dbc-bubble {
+    background: #0c5778;
+    color: #fff;
+    border-color: #0c5778;
+    border-radius: 14px 14px 4px 14px;
+  }
+  #drbulja-chatbot .dbc-bubble--rich {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.55;
+  }
+  #drbulja-chatbot .dbc-bubble--rich > :first-child {
+    margin-top: 0;
+  }
+  #drbulja-chatbot .dbc-bubble--rich > :last-child {
+    margin-bottom: 0;
+  }
+  #drbulja-chatbot .dbc-bubble--rich p {
+    margin: 0 0 9px;
+  }
+  #drbulja-chatbot .dbc-bubble--rich h3,
+  #drbulja-chatbot .dbc-bubble--rich h4 {
+    margin: 12px 0 6px;
+    color: #142d40;
+    line-height: 1.3;
+  }
+  #drbulja-chatbot .dbc-bubble--rich h3 {
+    font-size: 14px;
+  }
+  #drbulja-chatbot .dbc-bubble--rich h4 {
+    font-size: 13.5px;
+  }
+  #drbulja-chatbot .dbc-bubble--rich ul,
+  #drbulja-chatbot .dbc-bubble--rich ol {
+    margin: 0 0 9px;
+    padding-left: 20px;
+  }
+  #drbulja-chatbot .dbc-bubble--rich li + li {
+    margin-top: 4px;
+  }
+  #drbulja-chatbot .dbc-bubble--rich .dbc-list-depth-1 {
+    margin-left: 12px;
+  }
+  #drbulja-chatbot .dbc-bubble--rich .dbc-list-depth-2 {
+    margin-left: 24px;
+  }
+  #drbulja-chatbot .dbc-bubble--rich .dbc-list-depth-3 {
+    margin-left: 36px;
+  }
+  #drbulja-chatbot .dbc-bubble--rich code {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: #eef3f7;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.92em;
+  }
+  #drbulja-chatbot .dbc-math--inline {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: -0.1em;
+  }
+  #drbulja-chatbot .dbc-math--display {
+    max-width: 100%;
+    margin: 4px 0 10px;
+    padding: 4px 0 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  #drbulja-chatbot .dbc-math--display .katex-display {
+    margin: 0;
+    text-align: left;
+  }
+  #drbulja-chatbot .dbc-math .katex {
+    font-size: 1.04em;
+  }
+  #drbulja-chatbot .dbc-typing {
+    min-width: 52px;
+    min-height: 38px;
+    padding: 11px 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  #drbulja-chatbot .dbc-typing-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #708596;
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+    animation: dbc-typing-bounce 0.78s ease-in-out infinite both !important;
+  }
+  #drbulja-chatbot .dbc-typing-dot:nth-child(1) {
+    animation-delay: -0.26s !important;
+  }
+  #drbulja-chatbot .dbc-typing-dot:nth-child(2) {
+    animation-delay: -0.13s !important;
+  }
+  #drbulja-chatbot .dbc-typing-dot:nth-child(3) {
+    animation-delay: 0s !important;
+  }
+  @keyframes dbc-typing-bounce {
+    0%,
+    70%,
+    100% {
+      opacity: 0.38;
+      transform: translateY(0) scale(0.8);
+    }
+    35% {
+      opacity: 1;
+      transform: translateY(-8px) scale(1.08);
+    }
+  }
+  #drbulja-chatbot .dbc-sources {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 2px 4px;
+    max-width: 100%;
+  }
+  #drbulja-chatbot .dbc-sources strong {
+    font-size: 11px;
+    color: #63758a;
+  }
+  #drbulja-chatbot .dbc-sources a {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #08618a;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+  }
+  #drbulja-chatbot .dbc-sources a:hover {
+    color: #06374f;
+  }
+  #drbulja-chatbot .dbc-composer {
+    flex: none;
+    padding: 11px 13px 12px;
+    background: #fff;
+    border-top: 1px solid var(--dbc-border);
+  }
+  #drbulja-chatbot .dbc-security {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 22px;
+  }
+  #drbulja-chatbot [data-dbc-turnstile] {
+    width: 100%;
+    min-width: 0;
+  }
+  #drbulja-chatbot .dbc-security-status {
+    margin: 0 0 6px;
+    font-size: 11px;
+    color: #687c8c;
+  }
+  #drbulja-chatbot .dbc-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    border: 1px solid #c9d8e3;
+    border-radius: 13px;
+    padding: 5px 5px 5px 11px;
+    background: #fff;
+  }
+  #drbulja-chatbot .dbc-form:focus-within {
+    border-color: #2f84aa;
+    box-shadow: 0 0 0 3px rgba(40, 135, 180, 0.12);
+  }
+  #drbulja-chatbot .dbc-input {
+    flex: 1;
+    min-width: 0;
+    max-height: 105px;
+    min-height: 44px;
+    resize: none;
+    border: 0;
+    outline: 0;
+    color: #193246;
+    background: transparent;
+    font-size: 13px;
+    padding: 8px 0;
+  }
+  #drbulja-chatbot .dbc-input::placeholder {
+    color: #788a9b;
+  }
+  #drbulja-chatbot .dbc-input:focus-visible {
+    outline: 0;
+  }
+  #drbulja-chatbot .dbc-send {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 10px;
+    background: #0b6285;
+    color: #fff;
+    cursor: pointer;
+  }
+  #drbulja-chatbot .dbc-send:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+  #drbulja-chatbot .dbc-feedback {
+    margin: 5px 0 0;
+    min-height: 0;
+    font-size: 11px;
+    color: #657889;
+  }
+  #drbulja-chatbot .dbc-feedback:empty {
+    display: none;
+  }
+  #drbulja-chatbot .dbc-feedback.dbc-error {
+    color: #a22d3c;
+  }
+  #drbulja-chatbot .dbc-disclaimer {
+    margin: 6px 0 0;
+    color: #82909b;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  #drbulja-chatbot .dbc-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 480px) {
+    #drbulja-chatbot {
+      right: 10px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    #drbulja-chatbot .dbc-panel {
+      width: calc(100vw - 20px);
+      height: min(640px, calc(100dvh - 24px));
+      border-radius: 15px;
+    }
+    #drbulja-chatbot .dbc-launcher {
+      padding: 12px 14px;
+    }
+    #drbulja-chatbot .dbc-header {
+      gap: 8px;
+      padding: 13px;
+    }
+  }
+  @media (max-width: 380px) {
+    #drbulja-chatbot .dbc-new-chat span {
+      display: none;
+    }
+    #drbulja-chatbot .dbc-new-chat {
+      width: 34px;
+      justify-content: center;
+      padding: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #drbulja-chatbot .dbc-launcher {
+      transition: none;
+    }
+    #drbulja-chatbot .dbc-launcher:hover {
+      transform: none;
+    }
+  }
+</style>

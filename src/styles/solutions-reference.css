@@ -1,0 +1,291 @@
+.solutions-reference {
+  --solution-bg: #080c0e;
+  --solution-ink: #f3f0ea;
+  --solution-muted: #aab2b2;
+  --solution-line: rgb(223 230 226 / 16%);
+  --solution-accent: #f2a23c;
+  background: var(--solution-bg);
+  color: var(--solution-ink);
+}
+
+.solutions-reference .solution-archive {
+  padding: 3.35rem 0 4.5rem;
+  background: var(--solution-bg);
+}
+
+.solutions-reference .solution-archive > .container {
+  --container-gutter: var(--site-content-gutter);
+  width: 100%;
+  max-width: calc(var(--site-content-width) + var(--container-gutter) + var(--container-gutter));
+}
+
+.solutions-reference .solution-archive-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(17rem, .5fr);
+  column-gap: clamp(3rem, 8vw, 8.75rem);
+  align-items: end;
+  margin: 0 0 2rem;
+}
+
+.solutions-reference .solution-eyebrow {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1.55rem;
+  color: var(--solution-accent);
+  font-size: .65rem;
+  font-weight: 750;
+  letter-spacing: .18em;
+}
+
+.solutions-reference .solution-eyebrow i {
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  background: var(--solution-accent);
+}
+
+.solutions-reference .solution-archive-head h2 {
+  margin: 0;
+  max-width: 44rem;
+  color: var(--solution-ink);
+  font-size: clamp(2.15rem, 3.4vw, 2.58rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+
+.solutions-reference .solution-archive-head p {
+  margin: 0 0 .15rem;
+  max-width: 25rem;
+  color: var(--solution-muted);
+  font-size: .84rem;
+  line-height: 1.7;
+}
+
+.solutions-reference .solution-rows {
+  border-bottom: 1px solid var(--solution-line);
+}
+
+.solutions-reference .solution-row {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr) 23rem;
+  gap: 0;
+  align-items: stretch;
+  min-height: 15rem;
+  border-top: 1px solid var(--solution-line);
+  padding: 0;
+}
+
+.solutions-reference .solution-index {
+  display: flex;
+  align-items: flex-start;
+  border-right: 1px solid var(--solution-line);
+  padding: 1.9rem 1.2rem 1.5rem 0;
+  color: var(--solution-accent);
+  font-size: .67rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.solutions-reference .solution-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.75rem clamp(2rem, 4.2vw, 4.75rem) 1.8rem 2.1rem;
+}
+
+.solutions-reference .solution-copy > span {
+  color: #818b8a;
+  font-size: .57rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.solutions-reference .solution-copy h3 {
+  margin: .55rem 0 .65rem;
+  max-width: 48rem;
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+  font-weight: 560;
+  line-height: 1.19;
+  letter-spacing: -.035em;
+}
+
+.solutions-reference .solution-copy h3 a {
+  color: var(--solution-ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--solution-accent), var(--solution-accent));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size 220ms ease;
+}
+
+.solutions-reference .solution-copy p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  max-width: 46rem;
+  color: var(--solution-muted);
+  font-size: .78rem;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.solutions-reference .solution-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  margin-top: .9rem;
+  color: var(--solution-ink);
+  font-size: .6rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.solutions-reference .solution-link span {
+  color: var(--solution-accent);
+  font-size: .85rem;
+  transition: transform 180ms ease;
+}
+
+.solutions-reference .solution-media {
+  display: block;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  overflow: hidden;
+  border: 1px solid var(--solution-line);
+  border-radius: 0;
+  background: #eef0ec;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.solutions-reference .solution-media :is(picture, figure) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.solutions-reference .solution-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 240ms ease;
+}
+
+.solutions-reference .solution-row:hover .solution-copy h3 a {
+  background-size: 100% 1px;
+}
+
+.solutions-reference .solution-row:hover .solution-link span {
+  transform: translate(2px, -2px);
+}
+
+.solutions-reference .solution-row:hover .solution-media {
+  border-color: var(--solution-accent);
+  transform: translateY(-2px);
+}
+
+.solutions-reference .solution-row:hover .solution-media img {
+  transform: scale(1.015);
+}
+
+@media (max-width: 73.75rem) {
+  .solutions-reference .solution-archive > .container {
+    width: 100%;
+  }
+
+  .solutions-reference .solution-row {
+    grid-template-columns: 4rem minmax(0, 1fr) 20rem;
+  }
+
+  .solutions-reference .solution-copy {
+    padding-inline: 1.75rem 2.5rem;
+  }
+}
+
+@media (max-width: 53.125rem) {
+  .solutions-reference .solution-archive-head {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .solutions-reference .solution-archive-head p {
+    max-width: 36rem;
+  }
+
+  .solutions-reference .solution-row {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .solutions-reference .solution-index {
+    grid-row: 1 / 3;
+    padding-top: 1.65rem;
+  }
+
+  .solutions-reference .solution-copy {
+    padding: 1.55rem 0 1.25rem 1.4rem;
+  }
+
+  .solutions-reference .solution-media {
+    grid-column: 2;
+    width: calc(100% - 1.4rem);
+    margin: 0 0 1.65rem 1.4rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .solutions-reference .solution-archive {
+    padding: 2.8rem 0 3.5rem;
+  }
+
+  .solutions-reference .solution-archive > .container {
+    width: 100%;
+  }
+
+  .solutions-reference .solution-eyebrow {
+    margin-bottom: 1.2rem;
+  }
+
+  .solutions-reference .solution-archive-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .solutions-reference .solution-row {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .solutions-reference .solution-index {
+    padding-right: .75rem;
+  }
+
+  .solutions-reference .solution-copy {
+    padding-left: 1rem;
+  }
+
+  .solutions-reference .solution-media {
+    width: calc(100% - 1rem);
+    margin-left: 1rem;
+  }
+
+  .solutions-reference .solution-copy p {
+    -webkit-line-clamp: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-reference *,
+  .solutions-reference *::before,
+  .solutions-reference *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

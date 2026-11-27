@@ -1,0 +1,18 @@
+---
+import { PTImage } from "emdash/ui";
+import type { ComponentProps } from "astro/types";
+import { resolveSiteLocale } from "@site/config/locale";
+import { editorialText } from "@site/config/editorial-copy";
+type Props = ComponentProps<typeof PTImage>;
+const { node } = Astro.props;
+const locale = resolveSiteLocale(Astro.currentLocale);
+---
+
+{node?.asset ? (
+  <PTImage node={node} />
+) : (
+  <figure class="missing-scientific-image">
+    <div class="media-placeholder">{editorialText(locale, "imageUnavailable")}</div>
+    {node?.alt && <figcaption>{node.alt}</figcaption>}
+  </figure>
+)}

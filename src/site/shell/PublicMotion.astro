@@ -1,0 +1,63 @@
+---
+import "../../styles/public-motion.css";
+---
+
+<div class="reading-progress" aria-hidden="true"></div>
+<script>
+  const root = document.querySelector(".public-site-root");
+  if (root) {
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const elements = [
+      ...root.querySelectorAll<HTMLElement>(
+        "main .ah-heading, main .ah-focus-card, main .ah-publication, main .ah-project-card, main .research-entry, main .aa-spotlight-heading, main .aa-spotlight-card, main .aa-entry, main .service-section, main .scientific-article > h1, main .scientific-article .prose > h2, main .scientific-article .prose > p, main .scientific-article .prose > ul, main .profile-sidebar, main .scientific-article figure, .academic-contact .ac-heading, .academic-contact .ac-card, .academic-footer .af-grid > div",
+      ),
+    ];
+    let observer: IntersectionObserver | undefined;
+    const configure = () => {
+      observer?.disconnect();
+      elements.forEach((el) => el.classList.remove("motion-pending"));
+      if (preference.matches) return;
+      observer = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove("motion-pending");
+              observer?.unobserve(entry.target);
+            }
+          }),
+        { threshold: 0, rootMargin: "0px 0px -24px 0px" },
+      );
+      elements.forEach((el) => {
+        el.classList.add("motion-reveal");
+        if (el.getBoundingClientRect().top > innerHeight) {
+          el.classList.add("motion-pending");
+          observer!.observe(el);
+        }
+      });
+    };
+    configure();
+    preference.addEventListener("change", configure);
+    const progress = root.querySelector<HTMLElement>(".reading-progress");
+    let ticking = false;
+    const update = () => {
+      const height = document.documentElement.scrollHeight - innerHeight;
+      progress?.style.setProperty(
+        "--reading-progress",
+        String(height > 0 ? Math.min(1, scrollY / height) : 0),
+      );
+      ticking = false;
+    };
+    addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    addEventListener("resize", update, { passive: true });
+    update();
+  }
+</script>

@@ -1,0 +1,254 @@
+---
+import { Container } from "@structure";
+import type { SiteLocale } from "@site/config/locale";
+import {
+  archiveHeroCopyFor,
+  editorialText,
+  type ArchiveHeroVariant,
+} from "@site/config/editorial-copy";
+
+interface Props {
+  title: string;
+  homeHref: string;
+  locale: SiteLocale;
+  variant?: ArchiveHeroVariant;
+  totalItems?: number;
+  aboutHref?: string | null;
+}
+
+const { title, homeHref, locale, variant, totalItems, aboutHref } = Astro.props;
+const t = (key: Parameters<typeof editorialText>[1]) => editorialText(locale, key);
+const editorial = variant ? archiveHeroCopyFor(locale, variant) : null;
+
+const bannerImages: Record<ArchiveHeroVariant, string> = {
+  researches: "/images/archive-banners/researches.jpg",
+  products: "/images/archive-banners/products.jpg",
+  patents: "/images/archive-banners/patents.jpg",
+  workshops: "/images/archive-banners/workshops.jpg",
+  tutorials: "/images/archive-banners/tutorials.jpg",
+  solutions: "/images/archive-banners/solutions.jpg",
+  services: "/images/archive-banners/services.jpg",
+};
+
+const normalizedTitle = title.trim().toLowerCase();
+const titleBannerKey = normalizedTitle in bannerImages
+  ? normalizedTitle as ArchiveHeroVariant
+  : null;
+// Localized archive titles and slugs differ from the source identity (for
+// example, "Brevets" is the French translation of "Patents"). Prefer the
+// route-resolved variant so every translation reuses the correct banner.
+const bannerKey = variant ?? titleBannerKey;
+const bannerImage = bannerKey ? bannerImages[bannerKey] : undefined;
+---
+
+<section
+  class:list={[
+    "archive-banner",
+    {
+      "archive-banner--visual": bannerImage,
+      "archive-banner--editorial": Boolean(editorial),
+      [`archive-banner--${bannerKey}`]: bannerImage,
+    },
+  ]}
+>
+  {bannerImage ? (
+    <>
+      <img
+        class="archive-banner__image"
+        src={bannerImage}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <Container class="archive-banner__content">
+        {editorial ? (
+          <div class="archive-banner__copy">
+            {variant === "services" ? (
+              <div class="archive-banner__eyebrow"><span aria-hidden="true"></span> {t("personalExpertise")} <strong>{t("rfMicrowave")}</strong></div>
+            ) : (
+              <div class="archive-banner__eyebrow"><span aria-hidden="true"></span> {t("archive")} <strong>{title.toLocaleUpperCase(locale)}</strong></div>
+            )}
+            <h1 class="archive-banner__headline">
+              {editorial.headline}<span aria-hidden="true">.</span>
+            </h1>
+            <p class="archive-banner__description">{editorial.description}</p>
+            {variant !== "services" && (
+              <div class="archive-banner__meta">
+                <span>{String(totalItems ?? 0).padStart(3, "0")} {t("originalTitles")}</span>
+                <span>{t("rfMicrowaveWireless")}</span>
+              </div>
+            )}
+            <div class="archive-banner__actions">
+              <a class="archive-banner__button archive-banner__button--primary" href={variant === "services" ? "#service-index" : "#archive-index"}>
+                {variant === "services" ? t("exploreCapabilities") : t("browseArchive")} <span aria-hidden="true">↓</span>
+              </a>
+              {aboutHref && (
+                <a class="archive-banner__button archive-banner__button--secondary" href={aboutHref}>{t("aboutResearcher")} <span data-entry-arrow aria-hidden="true">↗︎</span></a>
+              )}
+            </div>
+          </div>
+        ) : (
+          <>
+            <h1>{title}</h1>
+            <nav class="banner-crumbs" aria-label={t("breadcrumb")}>
+              <a href={homeHref}>{t("home")}</a>
+              <span aria-hidden="true">→</span>
+              <span aria-current="page">{title}</span>
+            </nav>
+          </>
+        )}
+      </Container>
+    </>
+  ) : (
+    <Container>
+      <h1>{title}</h1>
+      <nav class="banner-crumbs" aria-label={t("breadcrumb")}>
+        <a href={homeHref}>{t("home")}</a>
+        <span aria-hidden="true">→</span>
+        <span aria-current="page">{title}</span>
+      </nav>
+    </Container>
+  )}
+</section>
+
+<style>
+  .archive-banner.archive-banner--editorial {
+    height: auto;
+    min-height: clamp(32rem, 38vw, 40.5rem);
+  }
+
+  .archive-banner--editorial::after {
+    background: linear-gradient(90deg, rgba(8,7,7,.98) 0%, rgba(12,8,7,.9) 37%, rgba(12,8,7,.35) 65%, rgba(5,6,6,.04) 100%);
+  }
+
+  .archive-banner--editorial .archive-banner__content {
+    display: flex;
+    min-height: clamp(32rem, 38vw, 40.5rem);
+    align-items: center;
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .archive-banner__copy {
+    position: relative;
+    z-index: 2;
+    width: min(48rem, 56%);
+    color: #fff4e8;
+  }
+
+  .archive-banner__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    color: #aa8664;
+    font: 700 .7rem/1.4 var(--font-mono);
+    letter-spacing: .12em;
+  }
+
+  .archive-banner__eyebrow > span {
+    width: 2.5rem;
+    border-top: 1px solid #f6a64b;
+  }
+
+  .archive-banner__eyebrow strong {
+    color: #f6a64b;
+    font: inherit;
+  }
+
+  .archive-banner--editorial .archive-banner__headline {
+    max-width: 10ch;
+    margin: clamp(1.5rem, 2.5vw, 2.25rem) 0 1.4rem;
+    color: #fff6ec;
+    font-size: clamp(4rem, 7vw, 7.5rem);
+    font-weight: 900;
+    line-height: .94;
+    letter-spacing: -.065em;
+  }
+
+  .archive-banner__headline > span { color: #f6a64b; }
+
+  .archive-banner__headline em {
+    color: #f6a64b;
+    font-family: var(--font-body);
+    font-weight: 500;
+  }
+
+  .archive-banner__description {
+    max-width: 38rem;
+    margin: 0;
+    color: #ead2bd;
+    font-size: clamp(1rem, 1.4vw, 1.35rem);
+    line-height: 1.7;
+  }
+
+  .archive-banner__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem 2rem;
+    margin-top: 1.8rem;
+    color: #f8ad54;
+    font: 700 .65rem/1.5 var(--font-mono);
+    letter-spacing: .06em;
+  }
+
+  .archive-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin-top: 2rem;
+  }
+
+  .archive-banner__button {
+    display: inline-flex;
+    min-height: 3.55rem;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    border: 1px solid #6f523b;
+    padding: .9rem 1.35rem;
+    color: #fff6ec;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .025em;
+    text-decoration: none;
+    will-change: transform;
+    transition: color .25s, background .25s, border-color .25s, transform .25s;
+  }
+
+  .archive-banner__button:hover {
+    transform: translateY(-3px);
+  }
+
+  .archive-banner__button--primary {
+    border-color: #f6a64b;
+    background: #f6a64b;
+    color: #17110d !important;
+  }
+
+  .archive-banner__button--primary:hover { background: #ffb65d; }
+
+  .archive-banner__button--secondary:hover {
+    border-color: #f6a64b;
+    color: #ffb65d !important;
+  }
+
+  @media (max-width: 61.25rem) {
+    .archive-banner__copy { width: min(43rem, 72%); }
+    .archive-banner--editorial .archive-banner__headline { font-size: clamp(3.6rem, 9vw, 6rem); }
+  }
+
+  @media (max-width: 45rem) {
+    .archive-banner--editorial,
+    .archive-banner--editorial .archive-banner__content { min-height: 35rem; }
+    .archive-banner--editorial::after { background: rgba(8,7,7,.86); }
+    .archive-banner__copy { width: 100%; }
+    .archive-banner--editorial .archive-banner__headline { max-width: 9ch; font-size: clamp(3.25rem, 15vw, 5rem); }
+    .archive-banner__description { max-width: 31rem; font-size: .98rem; }
+    .archive-banner__actions { align-items: stretch; flex-direction: column; }
+    .archive-banner__button { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .archive-banner__button { transition: none; }
+  }
+</style>

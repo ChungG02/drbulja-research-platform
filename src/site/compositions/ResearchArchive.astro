@@ -1,0 +1,774 @@
+---
+import { Image } from "emdash/ui";
+import { Container, Rail, Stack, Sticky } from "@structure";
+import type { ArchiveItem, ProfileData } from "@site/config/research";
+import { getIntlLocale, type SiteLocale } from "@site/config/locale";
+import { editorialText, formatEditorialText } from "@site/config/editorial-copy";
+import type { NumberedPagination } from "@site/config/url-policy";
+import ProfileSidebar from "./ProfileSidebar.astro";
+import EntryRow from "./EntryRow.astro";
+import ArchiveHeroBanner from "./ArchiveHeroBanner.astro";
+import "../../styles/archive-showcase.css";
+import "../../styles/research-reference.css";
+import "../../styles/workshops-reference.css";
+import "../../styles/patents-reference.css";
+import "../../styles/products-reference.css";
+import "../../styles/tutorials-reference.css";
+import "../../styles/solutions-reference.css";
+
+type ArchiveVariant =
+  | "researches"
+  | "patents"
+  | "products"
+  | "tutorials"
+  | "workshops"
+  | "solutions";
+
+interface Props {
+  locale: SiteLocale;
+  title: string;
+  items: ArchiveItem[];
+  homeHref: string;
+  profile?: ProfileData | null;
+  pagination?: NumberedPagination;
+  filters?: { label: string; href: string }[];
+  variant?: ArchiveVariant;
+  totalItems?: number;
+  itemOffset?: number;
+}
+
+const {
+  locale,
+  title,
+  items,
+  homeHref,
+  profile,
+  pagination,
+  filters = [],
+  variant,
+  totalItems = items.length,
+  itemOffset = 0,
+} = Astro.props;
+const t = (key: Parameters<typeof editorialText>[1]) => editorialText(locale, key);
+const tf = (key: Parameters<typeof editorialText>[1], values: Record<string, string | number>) =>
+  formatEditorialText(locale, key, values);
+
+const firstItem = items[0];
+const yearFor = (item: ArchiveItem) => item.date?.slice(0, 4) || t("archiveValue");
+const patentYearFor = (item: ArchiveItem) => item.patent?.filedYear ?? yearFor(item);
+const years = [...new Set(items.map(patentYearFor))].sort((a, b) =>
+  b.localeCompare(a, undefined, { numeric: true }),
+);
+const patentGroups = years.map((year) => ({
+  year,
+  items: items.filter((item) => patentYearFor(item) === year),
+}));
+const patentInitialLimit = 8;
+const dateLabelFor = (item: ArchiveItem) => {
+  if (!item.date) return yearFor(item);
+  const date = new Date(item.date);
+  if (Number.isNaN(date.valueOf())) return yearFor(item);
+  return new Intl.DateTimeFormat(getIntlLocale(locale), {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(date).toUpperCase();
+};
+const workshopTopicFor = (item: ArchiveItem) => item.terms?.[0]?.label?.toLocaleUpperCase(locale) ?? t("rfEngineering").toLocaleUpperCase(locale);
+const patentRecordLabelFor = (item: ArchiveItem) =>
+  item.patent?.recordType === "grant" ? t("grantRecord") : item.patent?.recordType === "application" ? t("applicationRecord") : t("patentRecord");
+const patentNumberFor = (item: ArchiveItem) =>
+  item.patent?.recordType === "grant" && item.patent.patentNumber
+    ? `${t("patent")} ${item.patent.patentNumber}`
+    : item.patent?.publicationNumber
+      ? `${t("publication")} ${item.patent.publicationNumber}`
+      : item.patent?.patentNumber
+        ? `${t("patent")} ${item.patent.patentNumber}`
+        : t("publishedRecord");
+
+const productGroups = new Map<string, ArchiveItem[]>();
+for (const item of items.slice(firstItem ? 1 : 0)) {
+  const labels = item.terms?.map((term) => term.label).filter(Boolean) ?? [];
+  const groupLabels = labels.length > 0 ? labels : [title];
+  for (const label of groupLabels) {
+    const groupItems = productGroups.get(label) ?? [];
+    if (!groupItems.includes(item)) groupItems.push(item);
+    productGroups.set(label, groupItems);
+  }
+}
+const productGroupEntries = [...productGroups.entries()];
+const productFilterCounts = new Map<string, number>();
+for (const item of items) {
+  for (const term of item.terms ?? []) {
+    productFilterCounts.set(term.label, (productFilterCounts.get(term.label) ?? 0) + 1);
+  }
+}
+const productFilters = [...productFilterCounts.entries()];
+const productGroupFor = (item: ArchiveItem) => item.terms?.[0]?.label ?? title;
+const frequencyFor = (item: ArchiveItem) => item.title.match(/\b\d+(?:\.\d+)?\s*GHz\b/i)?.[0] ?? yearFor(item);
+const tutorialItems = [...items].sort((left, right) => (left.date ?? "").localeCompare(right.date ?? ""));
+const tutorialChapterFor = (item: ArchiveItem) => {
+  const itemTitle = item.title.toLocaleLowerCase();
+  if (itemTitle.includes("rf filter")) return "RF filters";
+  if (itemTitle.includes("microstrip")) return "Microstrip antennas";
+  if (itemTitle.includes("phase shifter")) return "Phase shifters";
+  if (itemTitle.includes("attenuator")) return "Attenuators";
+  return item.terms?.[0]?.label ?? item.title;
+};
+const tutorialDateFor = (item: ArchiveItem) => {
+  if (!item.date) return yearFor(item);
+  const date = new Date(item.date);
+  if (Number.isNaN(date.valueOf())) return yearFor(item);
+  const parts = new Intl.DateTimeFormat(getIntlLocale(locale), { day: "2-digit", month: "short", year: "numeric" }).formatToParts(date);
+  const value = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${value("day")} ${value("month")} ${value("year")}`.toUpperCase();
+};
+const researchFilterCounts = new Map<string, number>();
+for (const item of items) {
+  for (const term of item.terms ?? []) {
+    researchFilterCounts.set(term.label, (researchFilterCounts.get(term.label) ?? 0) + 1);
+  }
+}
+const researchFilters = [...researchFilterCounts]
+  .sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0]))
+  .slice(0, 5)
+  .map(([label]) => label);
+const researchTopicFor = (item: ArchiveItem) => item.terms?.[0]?.label ?? title;
+const researchTopicsFor = (item: ArchiveItem) => (item.terms ?? []).map((term) => term.label).join("\u001f");
+const dateFor = (item: ArchiveItem) => item.date?.slice(0, 7) || yearFor(item);
+---
+
+<ArchiveHeroBanner
+  {locale}
+  {title}
+  {homeHref}
+  {variant}
+  {totalItems}
+  aboutHref={profile?.href}
+/>
+
+{variant ? (
+  <div class:list={["archive-showcase", `archive-showcase--${variant}`, { "research-reference": variant === "researches", "workshops-reference": variant === "workshops", "patents-reference": variant === "patents", "products-reference": variant === "products", "tutorials-reference": variant === "tutorials", "solutions-reference": variant === "solutions" }]} data-archive-showcase data-summary-default={t("showingArchiveEntries")} data-summary-one={t("matchingResearchOne")} data-summary-many={t("matchingResearchMany")}>
+    {variant === "researches" && (
+      <>
+        {firstItem && (
+          <section class="feature-section section-wrap" aria-labelledby="featured-research-title">
+            <Container class="research-reference-container">
+              <div class="section-line">
+                <span class="section-label">{t("editorSelection")}</span>
+                <span class="line-fill" aria-hidden="true"></span>
+                <a href="#archive-library" class="section-text-link site-cta">{t("viewFullArchive")} <span aria-hidden="true">↗</span></a>
+              </div>
+              <article class="featured-card showcase-reveal">
+                <div class="featured-art">
+                  <div class="featured-image-mat">
+                    {firstItem.image ? <Image image={firstItem.image} loading="lazy" /> : <span class="image-unavailable">{t("imageUnavailable")}</span>}
+                  </div>
+                  <div class="featured-image-meta">{t("originalFigure")} <span>·</span> FIG. 1 / {yearFor(firstItem)}</div>
+                </div>
+                <div class="featured-body">
+                  <div class="feature-kicker"><span class="mini-dot" aria-hidden="true"></span> {t("featuredResearch")} <span class="badge-year">{yearFor(firstItem)}</span></div>
+                  <h2 id="featured-research-title">{firstItem.title}</h2>
+                  {firstItem.excerpt && <p>{firstItem.excerpt}</p>}
+                  <div class="featured-bottom">
+                    <a class="reference-button reference-button-primary site-cta" href={firstItem.href}>{t("readResearch")} <span aria-hidden="true">↗</span></a>
+                    {firstItem.terms && firstItem.terms.length > 0 && <span class="feature-topic">{firstItem.terms.slice(0, 3).map((term) => term.label).join(" / ")}</span>}
+                  </div>
+                </div>
+              </article>
+            </Container>
+          </section>
+        )}
+
+        <section class="archive-section section-wrap" id="archive-library" aria-labelledby="research-library-title">
+          <Container class="research-reference-container">
+            <div class="archive-head">
+              <div>
+                <div class="section-label">{t("completeJournal")}</div>
+                <h2 id="research-library-title">{t("exploreResearch")}<span class="orange">.</span></h2>
+                <p>{t("researchArchiveIntro")}</p>
+              </div>
+              <div class="total-number"><strong>{totalItems}</strong><span>{t("originalResearchTitles")}</span></div>
+            </div>
+
+            <div class="explorer" role="search" aria-label={t("researchSearchFilters")}>
+              <div class="filter-bar" aria-label={t("filterResearchTopics")}>
+                <button type="button" class="chip is-active" data-filter-value="all" aria-pressed="true">{t("allResearch")}</button>
+                {researchFilters.map((filter) => <button type="button" class="chip" data-filter-value={filter} aria-pressed="false">{filter}</button>)}
+              </div>
+              <div class="filter-utilities">
+                <label class="search-field">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+                  <input type="search" placeholder={tf("searchResearches", { count: totalItems })} autocomplete="off" aria-label={t("searchResearchArticles")} data-archive-search />
+                </label>
+                <label class="sort-wrap"><span class="sr-only">{t("sortArticles")}</span><select data-archive-sort><option value="newest">{t("newestFirst")}</option><option value="oldest">{t("oldestFirst")}</option><option value="alpha">{t("titleAz")}</option><option value="index">{t("archiveOrder")}</option></select></label>
+                <div class="display-switch" role="group" aria-label={t("displayMode")}>
+                  <button class="view-btn is-active" type="button" data-view="grid" aria-label={t("gridView")} aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></button>
+                  <button class="view-btn" type="button" data-view="list" aria-label={t("listView")} aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="archive-meta"><span data-archive-summary>{tf("showingArchiveEntries", { count: items.length })}</span><button class="reset-filters" type="button" data-reset-filters hidden>{t("clearFilters")} <span>×</span></button></div>
+
+            <div class="research-grid" data-archive-grid aria-live="polite">
+              {items.map((item, index) => (
+                <article class="research-card showcase-reveal" data-archive-card data-title={item.title.toLocaleLowerCase()} data-search={`${item.title} ${item.excerpt ?? ""} ${researchTopicsFor(item)}`.toLocaleLowerCase()} data-year={yearFor(item)} data-index={index} data-topics={researchTopicsFor(item)}>
+                  <div class="card-media">
+                    <a class="card-image-wrap" href={item.href} aria-label={`${t("readResearchAria")}: ${item.title}`}>
+                      {item.image ? <Image image={item.image} loading="lazy" /> : <span class="image-unavailable">{t("imageUnavailable")}</span>}
+                    </a>
+                    <button class="figure-action" type="button" data-open-figure data-figure-title={item.title} data-figure-href={item.href} aria-label={`${t("zoomScientificFigure")}: ${item.title}`} disabled={!item.image}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"></path></svg> {t("viewFigure")}
+                    </button>
+                  </div>
+                  <div class="card-copy">
+                    <div class="card-meta"><span class="topic">{researchTopicFor(item)}</span><time datetime={item.date}>{dateFor(item)}</time></div>
+                    <h3 class="card-title"><a href={item.href}>{item.title}</a></h3>
+                    {item.excerpt && <p class="card-desc">{item.excerpt}</p>}
+                    <a class="card-link site-cta" href={item.href}><span>{t("readOriginalResearch")}</span><span aria-hidden="true">↗</span></a>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div class="empty-state" data-archive-empty hidden><div class="empty-icon" aria-hidden="true">⌕</div><h3>{t("noMatchingResearch")}</h3><p>{t("broadenResearchSearch")}</p><button type="button" class="reference-button reference-button-outline" data-empty-reset>{t("resetFilters")} <span>↗</span></button></div>
+
+            {pagination && (
+              <nav class="pagination" aria-label={t("pagination")}>
+                <span>{itemOffset + 1}–{Math.min(itemOffset + items.length, totalItems)} / {totalItems} {t("studies")}</span>
+                <div class="page-buttons">
+                  {pagination.previousHref ? <a class="page-arrow" href={pagination.previousHref} aria-label={t("previousPage")}>‹</a> : <span class="page-arrow is-disabled" aria-disabled="true">‹</span>}
+                  {pagination.items.map((item) => item.kind === "ellipsis" ? <span class="page-ellipsis" aria-hidden="true">…</span> : item.current ? <span class="active" aria-current="page">{item.page}</span> : <a href={item.href} aria-label={`${t("page")} ${item.page}`}>{item.page}</a>)}
+                  {pagination.nextHref ? <a class="page-arrow" href={pagination.nextHref} aria-label={t("nextPage")}>›</a> : <span class="page-arrow is-disabled" aria-disabled="true">›</span>}
+                </div>
+              </nav>
+            )}
+          </Container>
+        </section>
+
+        <section class="closing-section">
+          <Container class="research-reference-container closing-inner">
+            <div class="closing-topline"><span class="section-label">{t("moreThanPublicationList")}</span><span class="close-icon" aria-hidden="true">✳</span></div>
+            <div class="closing-content">
+              <div><h2>{t("exploreThinkingLead")}<br /><span>{t("exploreThinkingAccent")}</span></h2><p>{t("broaderResearchWork")}</p></div>
+              <div class="closing-links"><a href="#archive-library">{t("exploreResearch")} <span>↗</span></a><a href={profile?.href ?? homeHref}>{t("meetDrBulja")} <span>↗</span></a><a href={homeHref}>{t("backHome")} <span>↗</span></a></div>
+            </div>
+          </Container>
+        </section>
+      </>
+    )}
+
+    {variant === "patents" && (
+      <section class="patent-registry patent-reference-section" id="patent-registry" aria-labelledby="patent-registry-title">
+        <Container class="patent-reference-container">
+          <div class="patent-registry-head">
+            <div><span class="showcase-kicker">{t("patentArchive")}</span><h2 id="patent-registry-title">{t("inventionRegistry")}.</h2></div>
+            <p>{t("patentArchiveIntro")}</p>
+          </div>
+          <div class="patent-toolbar" role="search" aria-label={t("patentSearchFilters")}>
+            <label class="patent-search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg>
+              <input type="search" autocomplete="off" placeholder={t("searchPatentPlaceholder")} aria-label={t("searchPatentRegistry")} data-archive-search />
+            </label>
+            <div class="patent-status-switch" role="group" aria-label={t("recordType")}>
+              <button type="button" class="is-active" data-status-filter="all" aria-pressed="true">{t("all")}</button>
+              <button type="button" data-status-filter="grant" aria-pressed="false">{t("grants")}</button>
+              <button type="button" data-status-filter="application" aria-pressed="false">{t("applications")}</button>
+            </div>
+            <button class="patent-reset" type="button" data-reset-filters data-reset-always>{t("reset")} <span aria-hidden="true">↻</span></button>
+          </div>
+          <div class="patent-layout">
+            <aside class="patent-year-rail" aria-label={t("filterFilingYear")}>
+              <div><span>{t("filedIn")}</span><button class="is-active" type="button" data-filter-value="all" aria-pressed="true">{t("allYears")}</button>{patentGroups.map((group) => <button type="button" data-filter-value={group.year} aria-pressed="false">{group.year} <span>{group.items.length}</span></button>)}</div>
+            </aside>
+            <div class="patent-groups" id="patent-records">
+              <div class="patent-result-summary"><span set:html={tf("showingPatentRecords", { visible: `<strong data-visible-count>${Math.min(items.length, patentInitialLimit)}</strong>`, total: items.length })}></span><span>{t("clickDossier")}</span></div>
+              {patentGroups.map((group, groupIndex) => (
+                <section class="patent-year-group" data-filter-group={group.year} aria-labelledby={`patent-year-${groupIndex}`} hidden={group.items.every((item) => items.indexOf(item) >= patentInitialLimit)}>
+                  <div class="patent-year-head"><h3 id={`patent-year-${groupIndex}`}>{group.year}</h3><span>{String(group.items.length).padStart(2, "0")} {t("dossiers")}</span><i aria-hidden="true"></i></div>
+                  {group.items.map((item, index) => (
+                    <details class="patent-record showcase-reveal" open={index === 0 && groupIndex === 0} hidden={items.indexOf(item) >= patentInitialLimit} data-patent-record data-archive-card data-title={item.title.toLocaleLowerCase()} data-search={`${item.title} ${item.excerpt ?? ""} ${item.patent?.publicationNumber ?? ""} ${item.patent?.patentNumber ?? ""}`.toLocaleLowerCase()} data-year={group.year} data-status={item.patent?.recordType ?? "record"} data-index={items.indexOf(item)}>
+                      <summary class="patent-record-summary">
+                        <span class="patent-record-index">{String(itemOffset + items.indexOf(item) + 1).padStart(2, "0")}</span>
+                        <span class="patent-record-main"><strong>{item.title}</strong><small>{patentRecordLabelFor(item)} <i aria-hidden="true">·</i> {t("filed")} {item.patent?.filed ?? group.year}</small></span>
+                        <span class="patent-record-number">{patentNumberFor(item)}</span>
+                        <span class="patent-record-toggle" aria-hidden="true"></span>
+                      </summary>
+                      <div class="patent-record-body">
+                        <div class="patent-dossier-info">
+                          <span class="patent-dossier-kicker">{t("originalPatentDossier")}</span>
+                          {item.excerpt && <p>{item.excerpt}</p>}
+                          <dl class="patent-dossier-specs">
+                            <div><dt>{t("filed")}</dt><dd>{item.patent?.filed ?? group.year}</dd></div>
+                            <div><dt>{t("recordType")}</dt><dd>{patentRecordLabelFor(item)}</dd></div>
+                            {item.patent?.publicationNumber && <div><dt>{t("publicationNumber")}</dt><dd>{item.patent.publicationNumber}</dd></div>}
+                            {item.patent?.patentNumber && <div><dt>{t("patentNumber")}</dt><dd>{item.patent.patentNumber}</dd></div>}
+                          </dl>
+                          <a class="patent-source-link site-cta" href={item.href}>{t("readOriginalPatentLong")} <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <figure class="patent-dossier-figure">
+                          <button type="button" class="patent-record-figure" data-open-figure data-figure-title={item.title} data-figure-href={item.href} disabled={!item.image} aria-label={`${t("viewFigure")}: ${item.title}`}>
+                            {item.image ? <Image image={item.image} loading="lazy" /> : <span class="showcase-image-missing">{t("imageUnavailable")}</span>}
+                            {item.image && <span class="patent-figure-zoom" data-entry-arrow aria-hidden="true">↗︎</span>}
+                          </button>
+                          <figcaption>{t("patentFigureCaption")}</figcaption>
+                        </figure>
+                      </div>
+                    </details>
+                  ))}
+                </section>
+              ))}
+              <p class="patent-empty" data-archive-empty hidden>{t("noMatchingFilings")}</p>
+              <button class="patent-load-more" type="button" data-patent-load-more aria-controls="patent-records" hidden={items.length <= patentInitialLimit}>{t("showMorePatents")} <span aria-hidden="true">↓</span></button>
+            </div>
+          </div>
+        </Container>
+      </section>
+    )}
+
+    {variant === "products" && (
+      <section class="product-catalogue product-reference-section" id="product-catalogue" aria-labelledby="product-catalogue-title">
+        <Container class="product-reference-container">
+          <div class="product-catalogue-intro">
+            <div><span class="product-eyebrow">{t("productPortfolio")}</span><h2 id="product-catalogue-title">{t("productRange")}<span>.</span></h2></div>
+            <p>{t("productArchiveIntro")}</p>
+          </div>
+          <div class="product-catalogue-controls">
+            <div class="product-filter-tabs" role="group" aria-label={t("filterProducts")}>
+              <button class="is-active" type="button" data-filter-value="all" aria-pressed="true">{t("all")} <span>{String(items.length).padStart(2, "0")}</span></button>
+              {productFilters.map(([label, count]) => <button type="button" data-filter-value={label} aria-pressed="false">{label} <span>{String(count).padStart(2, "0")}</span></button>)}
+            </div>
+            <label class="product-search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16.1 16.1 4.5 4.5"></path></svg><input type="search" autocomplete="off" placeholder={t("searchFrequencyDevice")} aria-label={t("searchProductRecords")} data-archive-search /></label>
+          </div>
+          <div class="product-catalogue-status"><span set:html={tf("showingProductRecords", { visible: `<strong data-visible-count>${items.length}</strong>`, total: items.length })}></span><span>{t("filterDeviceFrequency")}</span></div>
+          {firstItem && (
+            <article class="product-feature showcase-reveal" data-archive-card data-title={firstItem.title.toLocaleLowerCase()} data-search={`${firstItem.title} ${firstItem.excerpt ?? ""} ${productGroupFor(firstItem)}`.toLocaleLowerCase()} data-year={yearFor(firstItem)} data-index="0" data-group={productGroupFor(firstItem)}>
+              <div class="product-feature-copy">
+                <span class="product-eyebrow">{t("productSpotlight")} <i aria-hidden="true">/</i> 01</span>
+                <h3>{firstItem.title}</h3>
+                {firstItem.excerpt && <p>{firstItem.excerpt}</p>}
+                <dl class="product-feature-specs">
+                  <div><dt>{frequencyFor(firstItem)}</dt><dd>{t("primaryFrequency")}</dd></div>
+                  <div><dt>{yearFor(firstItem)}</dt><dd>{t("publishedRecord")}</dd></div>
+                  <div><dt>{productGroupFor(firstItem)}</dt><dd>{t("productType")}</dd></div>
+                </dl>
+                <a class="product-feature-action site-cta" href={firstItem.href}>{t("exploreTechnicalRecord")} <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="product-feature-visual">
+                <button class="product-figure product-figure--large" type="button" data-open-figure data-figure-title={firstItem.title} data-figure-href={firstItem.href} disabled={!firstItem.image} aria-label={`${t("viewFigure")}: ${firstItem.title}`}>
+                  {firstItem.image ? <Image image={firstItem.image} loading="lazy" /> : <span class="showcase-image-missing">{t("imageUnavailable")}</span>}
+                  {firstItem.image && <span class="product-figure-expand" data-entry-arrow aria-hidden="true">↗︎</span>}
+                </button>
+                <p>{t("originalFigure")} <span>·</span> {productGroupFor(firstItem).toLocaleUpperCase(locale)}</p>
+              </div>
+            </article>
+          )}
+          <div class="product-groups">
+            {productGroupEntries.map(([label, groupItems], groupIndex) => (
+              <section class="product-group" data-filter-group={label} aria-labelledby={`product-group-${groupIndex}`}>
+                <div class="product-group-head"><h3 id={`product-group-${groupIndex}`}>{label}</h3><span>{String(groupIndex + 1).padStart(2, "0")} / {groupItems.length} {t("records")}</span></div>
+                {groupItems.map((item) => (
+                  <article class="product-row showcase-reveal" data-archive-card data-title={item.title.toLocaleLowerCase()} data-search={`${item.title} ${item.excerpt ?? ""} ${label}`.toLocaleLowerCase()} data-year={yearFor(item)} data-index={items.indexOf(item)} data-group={label}>
+                    <button class="product-row-media product-figure" type="button" data-open-figure data-figure-title={item.title} data-figure-href={item.href} disabled={!item.image} aria-label={`${t("viewFigure")}: ${item.title}`}>
+                      {item.image ? <Image image={item.image} loading="lazy" /> : <span class="showcase-image-missing">{t("imageUnavailable")}</span>}
+                      {item.image && <span class="product-figure-expand" data-entry-arrow aria-hidden="true">↗︎</span>}
+                    </button>
+                    <div class="product-row-copy"><span>{label} <i aria-hidden="true">·</i> {yearFor(item)}</span><h3><a href={item.href}>{item.title}</a></h3>{item.excerpt && <p>{item.excerpt}</p>}</div>
+                    <div class="product-row-facts"><strong>{frequencyFor(item)}</strong><span>{label}</span></div>
+                    <a class="product-row-arrow site-cta" href={item.href} aria-label={`${t("viewRecord")}: ${item.title}`}><span>{t("viewRecord")}</span><span aria-hidden="true">↗</span></a>
+                  </article>
+                ))}
+              </section>
+            ))}
+          </div>
+          <div class="product-empty" data-archive-empty hidden><p>{t("noMatchingProducts")}</p><button type="button" data-empty-reset>{t("clearFilters")} <span aria-hidden="true">↗</span></button></div>
+        </Container>
+      </section>
+    )}
+
+    {variant === "tutorials" && (
+      <section class="tutorial-library tutorial-reference-section" id="tutorial-library" aria-labelledby="tutorial-library-title">
+        <Container class="tutorial-reference-container">
+          <div class="tutorial-library-head"><div><span class="tutorial-eyebrow"><i aria-hidden="true"></i> {t("engineeringFieldNotes")}</span><h2 id="tutorial-library-title">{t("practicalGuides")}<span>.</span></h2></div><p>{tf("tutorialArchiveIntro", { count: totalItems })}</p></div>
+          <nav class="tutorial-chapters" aria-label={t("jumpTutorial")}>
+            {tutorialItems.map((item, index) => <a href={`#tutorial-${index + 1}`} data-tutorial-chapter><span>{String(index + 1).padStart(2, "0")}</span><strong>{tutorialChapterFor(item)}</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a>)}
+          </nav>
+          <div class="tutorial-rows">
+            {tutorialItems.map((item, index) => (
+              <article class:list={["tutorial-row", { "tutorial-row--mirrored": index % 2 === 1 }, "showcase-reveal"]} id={`tutorial-${index + 1}`} data-archive-card data-title={item.title.toLocaleLowerCase()} data-year={yearFor(item)} data-index={index}>
+                <div class="tutorial-copy">
+                  <div class="tutorial-topline"><span>{String(index + 1).padStart(2, "0")} / {t("fieldNote")}</span><time datetime={item.date}>{tutorialDateFor(item)}</time></div>
+                  <p class="tutorial-topic">{(item.terms?.[0]?.label ?? t("rfEngineering")).toLocaleUpperCase(locale)}</p>
+                  <h3>{item.title}</h3>
+                  {item.excerpt && <p class="tutorial-description">{item.excerpt}</p>}
+                  {item.terms && item.terms.length > 0 && <p class="tutorial-detail"><span aria-hidden="true"></span>{item.terms.slice(0, 2).map((term) => term.label).join(" · ")}</p>}
+                  <a class="tutorial-text-link site-cta" href={item.href}>{t("readOriginalTutorial")} <span aria-hidden="true">↗</span></a>
+                </div>
+                <figure class="tutorial-figure-wrap">
+                  <button class="tutorial-figure" type="button" data-open-figure data-figure-title={item.title} data-figure-href={item.href} disabled={!item.image} aria-label={`${t("viewFigure")}: ${item.title}`}>
+                    {item.image ? <Image image={item.image} loading="lazy" /> : <span class="showcase-image-missing">{t("imageUnavailable")}</span>}
+                    {item.image && <span class="tutorial-figure-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 7h10v10M17 7 7 17"></path></svg></span>}
+                  </button>
+                  <figcaption><span>{t("originalFigure")}</span> <i aria-hidden="true">·</i> {t("publishedFigureFrom")} {item.title}</figcaption>
+                </figure>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+    )}
+
+    {variant === "workshops" && (
+      <>
+        <section class="workshop-studio workshop-reference-section" id="workshop-studio" aria-labelledby="workshop-studio-title">
+          <Container class="workshop-reference-container">
+            <div class="workshop-section-top"><span class="workshop-index-label"><i aria-hidden="true"></i> {t("workshopLibrary")}</span><span>{String(totalItems).padStart(2, "0")} {t("originalSessions")}</span></div>
+            <div class="workshop-studio-head"><h2 id="workshop-studio-title">{t("exploreWorkshops")}<span>.</span></h2><p>{t("workshopArchiveIntro")}</p></div>
+            <div class="workshop-layout">
+              <aside class="workshop-session-panel">
+                <div class="workshop-session-panel-top"><span>{t("selectTopic")}</span><span>01 — {String(items.length).padStart(2, "0")}</span></div>
+                <div class="workshop-tabs" role="tablist" aria-label={t("workshopSessions")}>
+                  {items.map((item, index) => (
+                    <button type="button" role="tab" id={`workshop-tab-${index}`} aria-controls={`workshop-panel-${index}`} aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? 0 : -1} data-workshop-tab={index}>
+                      <span class="workshop-session-number">{String(index + 1).padStart(2, "0")}</span>
+                      <span class="workshop-tab-body"><strong>{item.title}</strong><small>{workshopTopicFor(item)}</small></span>
+                      <span class="workshop-tab-arrow" data-entry-arrow aria-hidden="true">↗︎</span>
+                    </button>
+                  ))}
+                </div>
+                <div class="workshop-session-panel-foot"><span aria-hidden="true"></span> {t("originalTechnicalMaterial")}</div>
+              </aside>
+              <div class="workshop-stage">
+                {items.map((item, index) => (
+                  <article role="tabpanel" id={`workshop-panel-${index}`} aria-labelledby={`workshop-tab-${index}`} hidden={index !== 0} data-workshop-panel={index}>
+                    <div class="workshop-stage-top"><span>{t("session")} {String(index + 1).padStart(2, "0")} <i>/</i> {workshopTopicFor(item)}</span><time datetime={item.date}>{dateLabelFor(item)}</time></div>
+                    <div class="workshop-stage-copy"><h3>{item.title}</h3>{item.excerpt && <p>{item.excerpt}</p>}</div>
+                    <button class="workshop-figure" type="button" data-open-figure data-figure-title={item.title} data-figure-href={item.href} disabled={!item.image} aria-label={`${t("viewFigure")}: ${item.title}`}>
+                      {item.image ? <Image image={item.image} loading="lazy" /> : <span class="showcase-image-missing">{t("imageUnavailable")}</span>}
+                    </button>
+                    <div class="workshop-figure-meta"><span>{t("technicalFigureFrom")} {item.title}</span><span>{t("unalteredSourceFigure")}</span></div>
+                    <div class="workshop-stage-actions">
+                      <span class="workshop-stage-author">Dr. Senad Bulja</span>
+                      <div class="workshop-stage-buttons">
+                        <button class="site-cta" type="button" data-open-figure data-figure-title={item.title} data-figure-href={item.href} disabled={!item.image}>{t("viewFigure")} <span aria-hidden="true">↗</span></button>
+                        <a class="site-cta" href={item.href}>{t("readOriginalWorkshop")} <span aria-hidden="true">↗</span></a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </section>
+        <section class="workshop-practice" aria-labelledby="workshop-practice-title">
+          <Container class="workshop-reference-container">
+            <div class="workshop-section-top"><span class="workshop-index-label"><i aria-hidden="true"></i> {t("engineeringPractice")}</span></div>
+            <div class="workshop-practice-head"><div><h2 id="workshop-practice-title">{t("designToMeasurement")}<span>.</span></h2><p>{t("practiceDescription")}</p></div>{firstItem && <a class="site-cta" href={firstItem.href}>{t("readOriginalWorkshop")} <span aria-hidden="true">↗</span></a>}</div>
+            <div class="workshop-practice-grid">
+              {items.slice(0, 3).map((item, index) => (
+                <figure class="workshop-practice-step showcase-reveal">
+                  <div class="workshop-practice-title"><span>{t("workshop")} {String(index + 1).padStart(2, "0")}</span><strong>{item.title}</strong></div>
+                  <button type="button" class="workshop-practice-image" data-open-figure data-figure-title={item.title} data-figure-href={item.href} disabled={!item.image} aria-label={`${t("viewFigure")}: ${item.title}`}>
+                    {item.image ? <Image image={item.image} loading="lazy" /> : <span class="showcase-image-missing">{t("imageUnavailable")}</span>}
+                    {item.image && <span>{t("expand")} ↗</span>}
+                  </button>
+                  <figcaption>{t("workshopFigureCaption")}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </Container>
+        </section>
+      </>
+    )}
+
+    {variant === "solutions" && (
+      <section class="solution-archive showcase-section" id="solution-archive" aria-labelledby="solution-archive-title">
+        <Container>
+          <header class="solution-archive-head">
+            <span class="solution-eyebrow"><i aria-hidden="true"></i> {t("appliedEngineering")}</span>
+            <h2 id="solution-archive-title">{tf("engineeringPerspectives", { count: totalItems })}</h2>
+            <p>{t("solutionArchiveIntro")}</p>
+          </header>
+          <div class="solution-rows">
+            {items.map((item, index) => (
+              <article class="solution-row showcase-reveal">
+                <span class="solution-index">{String(itemOffset + index + 1).padStart(2, "0")}</span>
+                <div class="solution-copy">
+                  <span>{yearFor(item)} / {t("engineeringSolution")}</span>
+                  <h3><a href={item.href}>{item.title}</a></h3>
+                  {item.excerpt && <p>{item.excerpt}</p>}
+                  <a class="solution-link site-cta" href={item.href}>{t("readSolution")} <span aria-hidden="true">↗</span></a>
+                </div>
+                <a class="solution-media" href={item.href} aria-label={`${t("viewRecord")}: ${item.title}`}>
+                  {item.image ? <Image image={item.image} loading="lazy" /> : <span class="showcase-image-missing">{t("imageUnavailable")}</span>}
+                </a>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+    )}
+
+    {pagination && variant !== "researches" && variant !== "patents" && (
+      <nav class="showcase-pagination" aria-label={t("pagination")}>
+        {pagination.items.map((item) => item.kind === "ellipsis" ? <span aria-hidden="true">…</span> : item.current ? <span class="is-current" aria-current="page">{item.page}</span> : <a href={item.href} aria-label={`${t("page")} ${item.page}`}>{item.page}</a>)}
+      </nav>
+    )}
+
+    <dialog class="showcase-figure-dialog" data-figure-dialog aria-label={t("originalTechnicalFigure")}>
+      <button class="dialog-close" type="button" data-close-dialog aria-label={t("closeFigureViewer")}>×</button>
+      <div class="dialog-content">
+        <figure class="dialog-image-wrap"><img data-dialog-image alt="" /></figure>
+        <div class="dialog-foot">
+          <div><span>{t("originalScientificFigure")}</span><strong data-dialog-title></strong></div>
+          <div class="dialog-tools"><button type="button" data-dialog-zoom-out aria-label={t("zoomOut")}>−</button><span data-dialog-zoom-amount>100%</span><button type="button" data-dialog-zoom-in aria-label={t("zoomIn")}>+</button><a data-dialog-source href={homeHref}>{t("openOriginal")} ↗</a></div>
+        </div>
+      </div>
+    </dialog>
+  </div>
+) : (
+  <Container class="archive-body archive-list-body">
+    <Rail width="lg" gap="md" align="stretch" class="research-rail">
+      <div>
+        {filters.length > 0 && <nav class="term-filters" aria-label={title}>{filters.map((filter) => <a href={filter.href}>{filter.label}</a>)}</nav>}
+        <Stack gap="none">{items.map((item) => <EntryRow {locale} item={item} />)}</Stack>
+        {items.length === 0 && <p>{t("noPublishedEntries")}</p>}
+      </div>
+      <Sticky slot="rail" class="profile-sticky" style="--sticky-offset: calc(var(--nav-height) + var(--spacing-4));"><ProfileSidebar {locale} profile={profile} /></Sticky>
+    </Rail>
+  </Container>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-archive-showcase]").forEach((root) => {
+    const cards = [...root.querySelectorAll<HTMLElement>("[data-archive-card]")];
+    const empty = root.querySelector<HTMLElement>("[data-archive-empty]");
+    const count = root.querySelector<HTMLElement>("[data-visible-count]");
+    const search = root.querySelector<HTMLInputElement>("[data-archive-search]");
+    const summary = root.querySelector<HTMLElement>("[data-archive-summary]");
+    const resetFilters = root.querySelector<HTMLButtonElement>("[data-reset-filters]");
+    const patentLoadMore = root.querySelector<HTMLButtonElement>("[data-patent-load-more]");
+    const sortControl = root.querySelector("[data-archive-sort]") as (Element & { value: string }) | null;
+    const isPatentArchive = root.classList.contains("patents-reference");
+    let activeFilter = "all";
+    let activeStatus = "all";
+    let patentLimit = 8;
+
+    const applyFilters = () => {
+      const query = search?.value.trim().toLocaleLowerCase() ?? "";
+      const matches = (card: HTMLElement) => {
+        const filterValue = card.dataset.group ?? card.dataset.year ?? "";
+        const topics = (card.dataset.topics ?? "").split("\u001f").filter(Boolean);
+        const matchesFilter = activeFilter === "all" || filterValue === activeFilter || topics.includes(activeFilter);
+        const matchesStatus = activeStatus === "all" || card.dataset.status === activeStatus;
+        const matchesSearch = (card.dataset.search ?? card.dataset.title ?? "").includes(query);
+        return matchesFilter && matchesStatus && matchesSearch;
+      };
+      const matchingCards = cards.filter(matches);
+      const hasActivePatentFilters = isPatentArchive && (activeFilter !== "all" || activeStatus !== "all" || Boolean(query));
+      const visibleCards = new Set(
+        isPatentArchive && !hasActivePatentFilters
+          ? matchingCards.slice(0, patentLimit)
+          : matchingCards,
+      );
+      cards.forEach((card) => {
+        card.hidden = !visibleCards.has(card);
+        if (card.hidden && card instanceof HTMLDetailsElement) card.open = false;
+      });
+      root.querySelectorAll<HTMLElement>("[data-filter-group]").forEach((group) => {
+        group.hidden = ![...group.querySelectorAll<HTMLElement>("[data-archive-card]")].some((card) => !card.hidden);
+      });
+      const visible = visibleCards.size;
+      if (empty) empty.hidden = matchingCards.length > 0;
+      if (count) count.textContent = String(visible);
+      if (summary) {
+        const template = activeFilter === "all" && !query
+          ? root.dataset.summaryDefault
+          : visible === 1
+            ? root.dataset.summaryOne
+            : root.dataset.summaryMany;
+        summary.textContent = (template ?? "{count}").replace("{count}", String(visible));
+      }
+      if (patentLoadMore) patentLoadMore.hidden = hasActivePatentFilters || visible >= matchingCards.length;
+      if (resetFilters && !resetFilters.hasAttribute("data-reset-always")) resetFilters.hidden = activeFilter === "all" && activeStatus === "all" && !query && (sortControl?.value ?? "newest") === "newest";
+    };
+    search?.addEventListener("input", () => {
+      if (isPatentArchive) patentLimit = 8;
+      applyFilters();
+    });
+
+    root.querySelectorAll<HTMLButtonElement>("[data-filter-value]").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filterValue ?? "all";
+        if (isPatentArchive) patentLimit = 8;
+        root.querySelectorAll<HTMLButtonElement>("[data-filter-value]").forEach((candidate) => {
+          const selected = candidate === button;
+          candidate.classList.toggle("is-active", selected);
+          candidate.setAttribute("aria-pressed", String(selected));
+        });
+        applyFilters();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>("[data-status-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeStatus = button.dataset.statusFilter ?? "all";
+        if (isPatentArchive) patentLimit = 8;
+        root.querySelectorAll<HTMLButtonElement>("[data-status-filter]").forEach((candidate) => {
+          const selected = candidate === button;
+          candidate.classList.toggle("is-active", selected);
+          candidate.setAttribute("aria-pressed", String(selected));
+        });
+        applyFilters();
+      });
+    });
+
+    const grid = root.querySelector<HTMLElement>("[data-archive-grid]");
+    root.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const list = button.dataset.view === "list";
+        grid?.classList.toggle("is-list", list);
+        grid?.classList.toggle("list-view", list);
+        root.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((candidate) => {
+          const selected = candidate === button;
+          candidate.classList.toggle("is-active", selected);
+          candidate.setAttribute("aria-pressed", String(selected));
+        });
+      });
+    });
+
+    sortControl?.addEventListener("change", () => {
+      if (!grid) return;
+      const value = sortControl.value;
+      const sorted = [...cards].sort((a, b) => {
+        if (value === "alpha") return (a.dataset.title ?? "").localeCompare(b.dataset.title ?? "");
+        if (value === "newest") return (b.dataset.year ?? "").localeCompare(a.dataset.year ?? "", undefined, { numeric: true });
+        if (value === "oldest") return (a.dataset.year ?? "").localeCompare(b.dataset.year ?? "", undefined, { numeric: true });
+        return Number(a.dataset.index ?? 0) - Number(b.dataset.index ?? 0);
+      });
+      sorted.forEach((card) => grid.appendChild(card));
+      applyFilters();
+    });
+
+    const resetArchiveFilters = () => {
+      activeFilter = "all";
+      activeStatus = "all";
+      patentLimit = 8;
+      if (search) search.value = "";
+      if (sortControl) sortControl.value = "newest";
+      root.querySelectorAll<HTMLButtonElement>("[data-filter-value]").forEach((button) => {
+        const selected = button.dataset.filterValue === "all";
+        button.classList.toggle("is-active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      root.querySelectorAll<HTMLButtonElement>("[data-status-filter]").forEach((button) => {
+        const selected = button.dataset.statusFilter === "all";
+        button.classList.toggle("is-active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      if (grid) [...cards].sort((a, b) => Number(a.dataset.index ?? 0) - Number(b.dataset.index ?? 0)).forEach((card) => grid.appendChild(card));
+      applyFilters();
+    };
+    resetFilters?.addEventListener("click", resetArchiveFilters);
+    root.querySelector<HTMLButtonElement>("[data-empty-reset]")?.addEventListener("click", resetArchiveFilters);
+    patentLoadMore?.addEventListener("click", () => {
+      patentLimit += 8;
+      applyFilters();
+    });
+
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-workshop-tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-workshop-panel]")];
+    const activateTab = (index: number) => {
+      tabs.forEach((tab, tabIndex) => {
+        const active = tabIndex === index;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel, panelIndex) => panel.hidden = panelIndex !== index);
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(index));
+      tab.addEventListener("keydown", (event) => {
+        if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : event.key === "ArrowDown" || event.key === "ArrowRight" ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
+        activateTab(next);
+        tabs[next]?.focus();
+      });
+    });
+
+    const patentRecords = [...root.querySelectorAll<HTMLDetailsElement>("[data-patent-record]")];
+    patentRecords.forEach((record) => record.addEventListener("toggle", () => {
+      if (!record.open) return;
+      patentRecords.forEach((candidate) => { if (candidate !== record) candidate.open = false; });
+    }));
+
+    const tutorialChapters = [...root.querySelectorAll<HTMLAnchorElement>("[data-tutorial-chapter]")];
+    const tutorialSections = tutorialChapters
+      .map((chapter) => root.querySelector<HTMLElement>(chapter.getAttribute("href") ?? ""))
+      .filter((section): section is HTMLElement => Boolean(section));
+    const activateTutorialChapter = (id: string) => {
+      tutorialChapters.forEach((chapter) => {
+        chapter.classList.toggle("is-current", chapter.getAttribute("href") === `#${id}`);
+      });
+    };
+    if (tutorialSections[0]) activateTutorialChapter(tutorialSections[0].id);
+    tutorialChapters.forEach((chapter) => chapter.addEventListener("click", () => {
+      const id = chapter.getAttribute("href")?.slice(1);
+      if (id) activateTutorialChapter(id);
+    }));
+    if (tutorialSections.length > 0 && "IntersectionObserver" in window) {
+      const chapterObserver = new IntersectionObserver((entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
+        if (current instanceof HTMLElement) activateTutorialChapter(current.id);
+      }, { threshold: [.12, .28, .45], rootMargin: "-12% 0px -50%" });
+      tutorialSections.forEach((section) => chapterObserver.observe(section));
+    }
+
+    const dialog = root.querySelector<HTMLDialogElement>("[data-figure-dialog]");
+    const dialogImage = dialog?.querySelector<HTMLImageElement>("[data-dialog-image]");
+    const dialogTitle = dialog?.querySelector<HTMLElement>("[data-dialog-title]");
+    const dialogSource = dialog?.querySelector<HTMLAnchorElement>("[data-dialog-source]");
+    const zoomAmount = dialog?.querySelector<HTMLElement>("[data-dialog-zoom-amount]");
+    let dialogZoom = 1;
+    const setDialogZoom = (value: number) => {
+      dialogZoom = Math.max(.6, Math.min(2.5, value));
+      if (dialogImage) dialogImage.style.transform = `scale(${dialogZoom})`;
+      if (zoomAmount) zoomAmount.textContent = `${Math.round(dialogZoom * 100)}%`;
+    };
+    root.querySelectorAll<HTMLButtonElement>("[data-open-figure]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const image = button.closest(".research-card")?.querySelector<HTMLImageElement>("img")
+          ?? button.closest("[data-workshop-panel]")?.querySelector<HTMLImageElement>(".workshop-figure img")
+          ?? button.closest("[data-archive-card]")?.querySelector<HTMLImageElement>("img")
+          ?? button.querySelector<HTMLImageElement>("img");
+        if (!dialog || !dialogImage || !image) return;
+        dialogImage.src = image.currentSrc || image.src;
+        dialogImage.alt = image.alt;
+        if (dialogTitle) dialogTitle.textContent = button.dataset.figureTitle ?? image.alt;
+        if (dialogSource && button.dataset.figureHref) dialogSource.href = button.dataset.figureHref;
+        setDialogZoom(1);
+        dialog.showModal();
+      });
+    });
+    dialog?.querySelector<HTMLButtonElement>("[data-dialog-zoom-in]")?.addEventListener("click", () => setDialogZoom(dialogZoom + .25));
+    dialog?.querySelector<HTMLButtonElement>("[data-dialog-zoom-out]")?.addEventListener("click", () => setDialogZoom(dialogZoom - .25));
+    dialog?.querySelector<HTMLButtonElement>("[data-close-dialog]")?.addEventListener("click", () => dialog.close());
+    dialog?.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+
+    const revealItems = [...root.querySelectorAll<HTMLElement>(".showcase-reveal")];
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    } else {
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }), { threshold: .08, rootMargin: "0px 0px -30px" });
+      revealItems.forEach((item) => observer.observe(item));
+    }
+  });
+</script>

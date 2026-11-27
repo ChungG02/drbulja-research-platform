@@ -1,0 +1,210 @@
+---
+import type { MediaValue } from "emdash";
+import { Image } from "emdash/ui";
+import { Container } from "@structure";
+import type { ArchiveItem } from "@site/config/research";
+import type { SiteLocale } from "@site/config/locale";
+import { editorialText } from "@site/config/editorial-copy";
+import ArchiveHeroBanner from "./ArchiveHeroBanner.astro";
+import "../../styles/services-reference.css";
+
+interface Props {
+  locale: SiteLocale;
+  title: string;
+  homeHref: string;
+  items: ArchiveItem[];
+  overview?: { title: string; text: string }[];
+  processImage?: MediaValue | string | null;
+}
+
+interface ServiceGroup {
+  id: string;
+  title: string;
+  aliases: readonly string[];
+  items: ArchiveItem[];
+}
+
+const { locale, title, homeHref, items, overview = [], processImage } = Astro.props;
+const t = (key: Parameters<typeof editorialText>[1]) => editorialText(locale, key);
+const groupDefinitions = [
+  { id: "antenna-systems", title: t("antennaSystems"), aliases: ["antenna", "antenne", "antena", "アンテナ", "안테나", "天线", "rectenna"] },
+  { id: "rf-mm-wave-filters", title: t("rfFilters"), aliases: ["filter", "filtre", "filtro", "フィルタ", "필터", "滤波器"] },
+  { id: "phase-shifters", title: t("phaseShifters"), aliases: ["phase shifter", "déphaseur", "phasenschieber", "desfasador", "移相器", "위상 천이기"] },
+  { id: "rf-attenuators", title: t("rfAttenuators"), aliases: ["attenuator", "atténuateur", "dämpfung", "atenuador", "アッテネータ", "감쇠기", "衰减器"] },
+  { id: "power-dividers-couplers", title: t("dividersCouplers"), aliases: ["power divider", "coupler", "diviseur", "koppler", "divisor", "acoplador", "分配器", "カプラ", "분배기", "커플러", "功分器", "耦合器"] },
+] as const;
+
+const searchTextFor = (item: ArchiveItem) =>
+  [item.title, ...(item.terms?.map((term) => term.label) ?? [])]
+    .join(" ")
+    .toLocaleLowerCase();
+
+const assigned = new Set<ArchiveItem>();
+const groups: ServiceGroup[] = groupDefinitions
+  .map((definition) => {
+    const groupItems = items.filter((item) => {
+      if (assigned.has(item)) return false;
+      const text = searchTextFor(item);
+      return definition.aliases.some((alias) => text.includes(alias));
+    });
+    groupItems.forEach((item) => assigned.add(item));
+    return { ...definition, items: groupItems };
+  })
+  .filter((group) => group.items.length > 0);
+
+const remaining = items.filter((item) => !assigned.has(item));
+if (remaining.length > 0) {
+  groups.push({
+    id: "additional-engineering",
+    title: t("additionalEngineering"),
+    aliases: [],
+    items: remaining,
+  });
+}
+
+const expertiseIcons = [
+  "M6 18V9l6-4 6 4v9M9 18v-5h6v5M4 18h16",
+  "M4 17h16M6 14l3-4 3 2 5-6 1 2M7 7h.01M17 12h.01",
+  "M5 16l4-4 3 3 7-8M14 7h5v5M5 19h14",
+];
+---
+
+<ArchiveHeroBanner {locale} {title} {homeHref} variant="services" totalItems={items.length} />
+
+<div class="service-reference" data-service-reference>
+  {overview.length > 0 && (
+    <section class="service-ref-expertise" id="service-overview" aria-labelledby="service-overview-title">
+      <Container class="service-ref-container">
+        <header class="service-ref-section-head">
+          <span class="service-ref-eyebrow"><i aria-hidden="true"></i> {t("overview")}</span>
+          <div>
+            <h2 id="service-overview-title">{t("ourExpertiseTitle")}<span>.</span></h2>
+            <i aria-hidden="true"></i>
+          </div>
+        </header>
+        <div class="service-ref-expertise-grid">
+          {overview.map((item, index) => (
+            <article data-service-reveal>
+              <div class="service-ref-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d={expertiseIcons[index % expertiseIcons.length]} />
+                </svg>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )}
+
+  <section class="service-ref-capabilities" id="service-capabilities" aria-labelledby="service-capabilities-title">
+    <Container class="service-ref-container">
+      <header class="service-ref-capabilities-head">
+        <div>
+          <span class="service-ref-eyebrow"><i aria-hidden="true"></i> {t("engineeringCapabilitiesTitle")}</span>
+          <p><b>{String(items.length).padStart(2, "0")}</b> {t("servicesLabel")} <em>/</em> <b>{String(groups.length).padStart(2, "0")}</b> {t("fieldsLabel")}</p>
+          <h2 id="service-capabilities-title">{t("specialization")}<span>.</span></h2>
+        </div>
+        <p>{t("serviceCapabilitiesDescription")}</p>
+      </header>
+
+      <div class="service-ref-capability-layout">
+        <aside aria-label={t("engineeringSpecializationAria")}>
+          <div>
+            <span>{t("specialization")}</span>
+            <nav>
+              {groups.map((group, index) => (
+                <a href={`#service-group-${group.id}`} data-service-group-link={group.id} class:list={{ "is-active": index === 0 }}>
+                  <b>{String(index + 1).padStart(2, "0")}</b>
+                  <span>{group.title}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+        </aside>
+
+        <div class="service-ref-groups">
+          {groups.map((group, groupIndex) => (
+            <section id={`service-group-${group.id}`} class="service-ref-group" data-service-group={group.id} aria-labelledby={`service-group-title-${group.id}`}>
+              <header>
+                <span>{String(groupIndex + 1).padStart(2, "0")}</span>
+                <h3 id={`service-group-title-${group.id}`}>{group.title}</h3>
+              </header>
+              <div>
+                {group.items.map((item) => (
+                  <article class="service-ref-row" data-service-reveal>
+                    <a class="service-ref-media" href={item.href} aria-label={`${t("viewRecord")}: ${item.title}`}>
+                      {item.image ? <Image image={item.image} loading="lazy" /> : <span>{t("technicalImageUnavailable")}</span>}
+                    </a>
+                    <div class="service-ref-copy">
+                      <h4><a href={item.href}>{item.title}</a></h4>
+                      {item.excerpt && <p>{item.excerpt}</p>}
+                    </div>
+                    <a class="service-ref-arrow site-cta site-cta-icon" href={item.href} aria-label={`${t("viewRecord")}: ${item.title}`}>↗</a>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  {processImage && (
+    <section class="service-ref-process" aria-labelledby="service-process-title">
+      <Container class="service-ref-container">
+        <div class="service-ref-process-panel">
+          <header>
+            <span class="service-ref-eyebrow"><i aria-hidden="true"></i> {t("engineeringProcess")}</span>
+            <h2 id="service-process-title">{t("conceptToProduction")}<span>.</span></h2>
+            <p>{t("serviceProcessDescription")}</p>
+          </header>
+          <div class="service-ref-process-art" data-service-reveal>
+            <Image image={processImage} loading="lazy" />
+          </div>
+        </div>
+      </Container>
+    </section>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-service-reference]").forEach((root) => {
+    const groups = [...root.querySelectorAll<HTMLElement>("[data-service-group]")];
+    const links = [...root.querySelectorAll<HTMLAnchorElement>("[data-service-group-link]")];
+
+    if ("IntersectionObserver" in window) {
+      const activeObserver = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
+        const id = (visible?.target as HTMLElement | undefined)?.dataset.serviceGroup;
+        if (!id) return;
+        links.forEach((link) => {
+          const active = link.dataset.serviceGroupLink === id;
+          link.classList.toggle("is-active", active);
+          if (active) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+      }, { rootMargin: "-16% 0px -62%", threshold: [0.02, 0.2, 0.5] });
+      groups.forEach((group) => activeObserver.observe(group));
+    }
+
+    const reveals = [...root.querySelectorAll<HTMLElement>("[data-service-reveal]")];
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      reveals.forEach((item) => item.classList.add("is-visible"));
+    } else {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -8%", threshold: 0.08 });
+      reveals.forEach((item) => revealObserver.observe(item));
+    }
+  });
+</script>

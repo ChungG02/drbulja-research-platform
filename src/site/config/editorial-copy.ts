@@ -1,0 +1,323 @@
+import type { SiteLocale } from "./locale";
+
+type EditorialLocale = Exclude<SiteLocale, "vi">;
+type LocalizedText = Record<EditorialLocale, string>;
+
+/**
+ * DrBulja-specific presentation copy.
+ *
+ * Unlike Platform UI vocabulary in messages.ts, these strings belong to the
+ * site's editorial art direction (archive heroes, homepage showcase and
+ * reference archive controls). CMS titles and excerpts still come from
+ * EmDash and are never replaced by this catalogue.
+ */
+const TEXT = {
+  home: { en: "Home", fr: "Accueil", de: "Startseite", es: "Inicio", ja: "ホーム", ko: "홈", zh: "首页" },
+  breadcrumb: { en: "Breadcrumb", fr: "Fil d’Ariane", de: "Brotkrümelnavigation", es: "Ruta de navegación", ja: "パンくずリスト", ko: "이동 경로", zh: "面包屑导航" },
+  archive: { en: "Archive", fr: "Archives", de: "Archiv", es: "Archivo", ja: "アーカイブ", ko: "아카이브", zh: "档案" },
+  personalExpertise: { en: "Personal engineering expertise", fr: "Expertise personnelle en ingénierie", de: "Persönliche Engineering-Expertise", es: "Experiencia personal en ingeniería", ja: "個人のエンジニアリング専門分野", ko: "개인 엔지니어링 전문성", zh: "个人工程专长" },
+  rfMicrowave: { en: "RF / Microwave", fr: "RF / micro-ondes", de: "HF / Mikrowelle", es: "RF / microondas", ja: "RF / マイクロ波", ko: "RF / 마이크로파", zh: "射频 / 微波" },
+  rfMicrowaveWireless: { en: "RF / Microwave / Wireless", fr: "RF / micro-ondes / sans fil", de: "HF / Mikrowelle / Funk", es: "RF / microondas / inalámbrico", ja: "RF / マイクロ波 / 無線", ko: "RF / 마이크로파 / 무선", zh: "射频 / 微波 / 无线" },
+  originalTitles: { en: "original titles", fr: "titres originaux", de: "Originaltitel", es: "títulos originales", ja: "原著タイトル", ko: "원본 제목", zh: "篇原始标题" },
+  browseArchive: { en: "Browse archive", fr: "Parcourir les archives", de: "Archiv durchsuchen", es: "Explorar el archivo", ja: "アーカイブを見る", ko: "아카이브 보기", zh: "浏览档案" },
+  exploreCapabilities: { en: "Explore capabilities", fr: "Explorer les compétences", de: "Leistungen entdecken", es: "Explorar capacidades", ja: "対応分野を見る", ko: "역량 살펴보기", zh: "探索专业能力" },
+  aboutResearcher: { en: "About the researcher", fr: "À propos du chercheur", de: "Über den Forscher", es: "Sobre el investigador", ja: "研究者について", ko: "연구자 소개", zh: "关于研究者" },
+
+  heroResearchesTitle: { en: "Researches", fr: "Recherches", de: "Forschung", es: "Investigaciones", ja: "研究", ko: "연구", zh: "研究" },
+  heroResearchesDescription: { en: "Explore research in RF, microwave technologies and wireless engineering, with titles preserved from Dr Bulja’s scientific journal.", fr: "Explorez les recherches en RF, technologies micro-ondes et ingénierie sans fil, issues du journal scientifique du Dr Bulja.", de: "Entdecken Sie Forschung zu HF-, Mikrowellen- und Funktechnik aus dem wissenschaftlichen Journal von Dr. Bulja.", es: "Explore investigaciones sobre RF, microondas e ingeniería inalámbrica procedentes del diario científico del Dr. Bulja.", ja: "Bulja博士の科学技術ジャーナルから、RF・マイクロ波・無線工学の研究をご覧ください。", ko: "불랴 박사의 과학 저널에 수록된 RF, 마이크로파 및 무선 공학 연구를 살펴보세요.", zh: "探索 Bulja 博士科学期刊中的射频、微波技术与无线工程研究。" },
+  heroPatentsTitle: { en: "Patents", fr: "Brevets", de: "Patente", es: "Patentes", ja: "特許", ko: "특허", zh: "专利" },
+  heroPatentsDescription: { en: "Explore original patent records and technical inventions associated with Dr Bulja’s published research.", fr: "Explorez les dossiers de brevets originaux et les inventions techniques liés aux recherches publiées du Dr Bulja.", de: "Entdecken Sie Original-Patentakten und technische Erfindungen aus der veröffentlichten Forschung von Dr. Bulja.", es: "Explore los registros de patentes originales y las invenciones técnicas vinculadas a las investigaciones del Dr. Bulja.", ja: "Bulja博士の公表研究に関連する特許原簿と技術発明をご覧ください。", ko: "불랴 박사의 발표 연구와 관련된 원본 특허 기록 및 기술 발명을 살펴보세요.", zh: "探索与 Bulja 博士已发表研究相关的原始专利记录和技术发明。" },
+  heroProductsTitle: { en: "Products", fr: "Produits", de: "Produkte", es: "Productos", ja: "製品", ko: "제품", zh: "产品" },
+  heroProductsDescription: { en: "RF hardware and microwave design work — original products, prototypes and technical developments.", fr: "Matériel RF et conception micro-ondes : produits originaux, prototypes et développements techniques.", de: "HF-Hardware und Mikrowellendesign – Originalprodukte, Prototypen und technische Entwicklungen.", es: "Hardware de RF y diseño de microondas: productos originales, prototipos y desarrollos técnicos.", ja: "RFハードウェアとマイクロ波設計による、独自製品・試作機・技術開発をご紹介します。", ko: "RF 하드웨어와 마이크로파 설계 분야의 원본 제품, 시제품 및 기술 개발을 소개합니다.", zh: "射频硬件与微波设计成果，包括原创产品、原型和技术开发。" },
+  heroTutorialsTitle: { en: "Tutorials", fr: "Tutoriels", de: "Anleitungen", es: "Tutoriales", ja: "チュートリアル", ko: "튜토리얼", zh: "教程" },
+  heroTutorialsDescription: { en: "Practical RF and microwave engineering tutorials from the original personal research journal.", fr: "Des tutoriels pratiques d’ingénierie RF et micro-ondes issus du journal de recherche original.", de: "Praxisnahe Tutorials zur HF- und Mikrowellentechnik aus dem ursprünglichen Forschungsjournal.", es: "Tutoriales prácticos de ingeniería de RF y microondas del diario de investigación original.", ja: "オリジナル研究記録から、実践的なRF・マイクロ波工学の解説を紹介します。", ko: "원본 개인 연구 저널의 실용적인 RF 및 마이크로파 공학 튜토리얼입니다.", zh: "来自原创个人研究期刊的实用射频与微波工程教程。" },
+  heroWorkshopsTitle: { en: "Workshops", fr: "Ateliers", de: "Workshops", es: "Talleres", ja: "ワークショップ", ko: "워크숍", zh: "研讨课" },
+  heroWorkshopsDescription: { en: "Hands-on RF and microwave engineering workshops focused on practical design, measurement and technical problem-solving.", fr: "Ateliers pratiques d’ingénierie RF et micro-ondes consacrés à la conception, à la mesure et à la résolution de problèmes.", de: "Praxisworkshops zur HF- und Mikrowellentechnik mit Fokus auf Entwurf, Messung und technische Problemlösung.", es: "Talleres prácticos de RF y microondas centrados en diseño, medición y resolución de problemas técnicos.", ja: "設計・測定・技術課題の解決に焦点を当てた、実践的なRF・マイクロ波工学ワークショップです。", ko: "실무 설계, 측정 및 기술 문제 해결에 중점을 둔 RF 및 마이크로파 공학 워크숍입니다.", zh: "聚焦实际设计、测量和技术问题解决的射频与微波工程实践研讨课。" },
+  heroSolutionsTitle: { en: "Solutions", fr: "Solutions", de: "Lösungen", es: "Soluciones", ja: "ソリューション", ko: "솔루션", zh: "解决方案" },
+  heroSolutionsDescription: { en: "Applied RF and microwave solutions that translate research concepts into practical engineering outcomes.", fr: "Solutions RF et micro-ondes appliquées qui transforment les concepts de recherche en résultats d’ingénierie concrets.", de: "Angewandte HF- und Mikrowellenlösungen, die Forschungskonzepte in praktische Engineering-Ergebnisse übertragen.", es: "Soluciones aplicadas de RF y microondas que convierten conceptos de investigación en resultados de ingeniería.", ja: "研究概念を実用的な工学成果へつなげるRF・マイクロ波ソリューションです。", ko: "연구 개념을 실용적인 공학 성과로 전환하는 RF 및 마이크로파 솔루션입니다.", zh: "将研究概念转化为实际工程成果的射频与微波解决方案。" },
+  heroServicesTitle: { en: "Services", fr: "Services", de: "Dienstleistungen", es: "Servicios", ja: "サービス", ko: "서비스", zh: "服务" },
+  heroServicesDescription: { en: "Explore Dr Bulja’s published service areas, supported by original technical material from each service page.", fr: "Découvrez les domaines de services publiés du Dr Bulja, accompagnés des documents techniques originaux de chaque page.", de: "Entdecken Sie die veröffentlichten Leistungen von Dr. Bulja mit technischem Originalmaterial aus den jeweiligen Leistungsseiten.", es: "Explore las áreas de servicio publicadas del Dr. Bulja, respaldadas por material técnico original.", ja: "各サービスページの技術資料とともに、Bulja博士が公開しているサービス分野をご覧ください。", ko: "각 서비스 페이지의 원본 기술 자료와 함께 불랴 박사의 서비스 분야를 살펴보세요.", zh: "探索 Bulja 博士公开的服务领域及各服务页面中的原始技术资料。" },
+
+  profileHighlights: { en: "Professional profile highlights", fr: "Points forts du profil professionnel", de: "Höhepunkte des beruflichen Profils", es: "Aspectos destacados del perfil profesional", ja: "職務プロフィールの主な実績", ko: "전문 경력 주요 성과", zh: "职业履历亮点" },
+  ourExpertise: { en: "Our Expertise", fr: "Notre expertise", de: "Unsere Expertise", es: "Nuestra experiencia", ja: "専門分野", ko: "전문 분야", zh: "我们的专长" },
+  frequencyReference: { en: "Frequency reference", fr: "Fréquence de référence", de: "Referenzfrequenz", es: "Frecuencia de referencia", ja: "基準周波数", ko: "기준 주파수", zh: "参考频率" },
+  configuration: { en: "Configuration", fr: "Configuration", de: "Konfiguration", es: "Configuración", ja: "構成", ko: "구성", zh: "配置" },
+  published: { en: "Published", fr: "Publié", de: "Veröffentlicht", es: "Publicado", ja: "公開", ko: "게시", zh: "已发布" },
+  collection: { en: "Collection", fr: "Collection", de: "Sammlung", es: "Colección", ja: "コレクション", ko: "컬렉션", zh: "内容集" },
+  products: { en: "Products", fr: "Produits", de: "Produkte", es: "Productos", ja: "製品", ko: "제품", zh: "产品" },
+  patents: { en: "Patents", fr: "Brevets", de: "Patente", es: "Patentes", ja: "特許", ko: "특허", zh: "专利" },
+  originalResearchKicker: { en: "01 / Original research", fr: "01 / Recherche originale", de: "01 / Originalforschung", es: "01 / Investigación original", ja: "01 / 独自研究", ko: "01 / 독창적 연구", zh: "01 / 原创研究" },
+  ourResearchLead: { en: "Our", fr: "Nos", de: "Unsere", es: "Nuestras", ja: "私たちの", ko: "우리의", zh: "我们的" },
+  ourResearchAccent: { en: "Research", fr: "recherches", de: "Forschung", es: "investigaciones", ja: "研究", ko: "연구", zh: "研究" },
+  browseAllResearch: { en: "Browse all research", fr: "Voir toutes les recherches", de: "Alle Forschungen ansehen", es: "Ver todas las investigaciones", ja: "すべての研究を見る", ko: "모든 연구 보기", zh: "浏览全部研究" },
+  featuredResearchAria: { en: "Featured original scientific research", fr: "Recherches scientifiques originales à la une", de: "Ausgewählte wissenschaftliche Originalforschung", es: "Investigación científica original destacada", ja: "注目の独自科学研究", ko: "주요 독창적 과학 연구", zh: "精选原创科学研究" },
+  originalScientificFigure: { en: "Original scientific figure", fr: "Figure scientifique originale", de: "Wissenschaftliche Originalabbildung", es: "Figura científica original", ja: "科学原図", ko: "원본 과학 도판", zh: "原始科学图" },
+  originalFigureUnavailable: { en: "Original figure unavailable", fr: "Figure originale indisponible", de: "Originalabbildung nicht verfügbar", es: "Figura original no disponible", ja: "原図を利用できません", ko: "원본 도판을 사용할 수 없습니다", zh: "原始图暂不可用" },
+  exploreOriginalFigures: { en: "Explore original figures", fr: "Explorer les figures originales", de: "Originalabbildungen entdecken", es: "Explorar las figuras originales", ja: "原図を見る", ko: "원본 도판 살펴보기", zh: "探索原始图" },
+  previousResearch: { en: "Previous research", fr: "Recherche précédente", de: "Vorherige Forschung", es: "Investigación anterior", ja: "前の研究", ko: "이전 연구", zh: "上一项研究" },
+  nextResearch: { en: "Next research", fr: "Recherche suivante", de: "Nächste Forschung", es: "Investigación siguiente", ja: "次の研究", ko: "다음 연구", zh: "下一项研究" },
+  capabilityKicker: { en: "02 / The capability", fr: "02 / Les compétences", de: "02 / Die Kompetenz", es: "02 / La capacidad", ja: "02 / 専門能力", ko: "02 / 핵심 역량", zh: "02 / 专业能力" },
+  productsKicker: { en: "03 / RF & Microwave products", fr: "03 / Produits RF et micro-ondes", de: "03 / HF- & Mikrowellenprodukte", es: "03 / Productos RF y microondas", ja: "03 / RF・マイクロ波製品", ko: "03 / RF 및 마이크로파 제품", zh: "03 / 射频与微波产品" },
+  ourProductsLead: { en: "Our", fr: "Nos", de: "Unsere", es: "Nuestros", ja: "私たちの", ko: "우리의", zh: "我们的" },
+  ourProductsAccent: { en: "Products", fr: "produits", de: "Produkte", es: "productos", ja: "製品", ko: "제품", zh: "产品" },
+  originalProductUnavailable: { en: "Original product image unavailable", fr: "Image originale du produit indisponible", de: "Originales Produktbild nicht verfügbar", es: "Imagen original del producto no disponible", ja: "製品の原画像を利用できません", ko: "원본 제품 이미지를 사용할 수 없습니다", zh: "产品原图暂不可用" },
+  originalDocumentation: { en: "Dr Bulja / Original documentation", fr: "Dr Bulja / Documentation originale", de: "Dr. Bulja / Originaldokumentation", es: "Dr. Bulja / Documentación original", ja: "Bulja博士 / 原資料", ko: "불랴 박사 / 원본 문서", zh: "Bulja 博士 / 原始资料" },
+  productLabel: { en: "Product", fr: "Produit", de: "Produkt", es: "Producto", ja: "製品", ko: "제품", zh: "产品" },
+  publishedRfDevice: { en: "Published RF device", fr: "Dispositif RF publié", de: "Veröffentlichtes HF-Gerät", es: "Dispositivo RF publicado", ja: "公開RFデバイス", ko: "공개된 RF 장치", zh: "已发布射频器件" },
+  examineOriginalProduct: { en: "Examine the original product", fr: "Examiner le produit original", de: "Originalprodukt untersuchen", es: "Examinar el producto original", ja: "元の製品を見る", ko: "원본 제품 살펴보기", zh: "查看原始产品" },
+  selectOriginalHardware: { en: "Select original RF hardware", fr: "Sélectionner un matériel RF original", de: "Originale HF-Hardware auswählen", es: "Seleccionar hardware RF original", ja: "RFハードウェアを選択", ko: "원본 RF 하드웨어 선택", zh: "选择原始射频硬件" },
+  engineeringServices: { en: "Engineering services", fr: "Services d’ingénierie", de: "Engineering-Dienstleistungen", es: "Servicios de ingeniería", ja: "エンジニアリングサービス", ko: "엔지니어링 서비스", zh: "工程服务" },
+  relatedCapabilities: { en: "Related engineering capabilities", fr: "Compétences d’ingénierie associées", de: "Verwandte Engineering-Kompetenzen", es: "Capacidades de ingeniería relacionadas", ja: "関連する技術サービス", ko: "관련 엔지니어링 역량", zh: "相关工程能力" },
+  viewServices: { en: "View services", fr: "Voir les services", de: "Dienstleistungen ansehen", es: "Ver servicios", ja: "サービスを見る", ko: "서비스 보기", zh: "查看服务" },
+  patentsKicker: { en: "04 / Inventions & patent filings", fr: "04 / Inventions et dépôts de brevets", de: "04 / Erfindungen & Patentanmeldungen", es: "04 / Invenciones y solicitudes de patente", ja: "04 / 発明・特許出願", ko: "04 / 발명 및 특허 출원", zh: "04 / 发明与专利申请" },
+  ourPatentsLead: { en: "Our", fr: "Nos", de: "Unsere", es: "Nuestras", ja: "私たちの", ko: "우리의", zh: "我们的" },
+  ourPatentsAccent: { en: "Patents", fr: "brevets", de: "Patente", es: "patentes", ja: "特許", ko: "특허", zh: "专利" },
+  publishedPatentRecord: { en: "Published patent record", fr: "Dossier de brevet publié", de: "Veröffentlichte Patentakte", es: "Registro de patente publicado", ja: "公開特許記録", ko: "공개 특허 기록", zh: "已发布专利记录" },
+  type: { en: "Type", fr: "Type", de: "Typ", es: "Tipo", ja: "種類", ko: "유형", zh: "类型" },
+  archiveEntry: { en: "Archive entry", fr: "Entrée d’archive", de: "Archiveintrag", es: "Entrada de archivo", ja: "アーカイブ項目", ko: "아카이브 항목", zh: "档案条目" },
+  readOriginalPatent: { en: "Read original patent record", fr: "Lire le dossier de brevet original", de: "Originale Patentakte lesen", es: "Leer el registro de patente original", ja: "特許原簿を読む", ko: "원본 특허 기록 읽기", zh: "阅读原始专利记录" },
+  originalPatentFigure: { en: "Original patent figure", fr: "Figure originale du brevet", de: "Originale Patentabbildung", es: "Figura original de la patente", ja: "特許原図", ko: "원본 특허 도판", zh: "专利原图" },
+  viewFigure: { en: "View figure", fr: "Voir la figure", de: "Abbildung ansehen", es: "Ver figura", ja: "図を見る", ko: "도판 보기", zh: "查看图示" },
+  originalPatentUnavailable: { en: "Original patent figure unavailable", fr: "Figure originale du brevet indisponible", de: "Originale Patentabbildung nicht verfügbar", es: "Figura original de la patente no disponible", ja: "特許原図を利用できません", ko: "원본 특허 도판을 사용할 수 없습니다", zh: "专利原图暂不可用" },
+  selectedPatentFigureCaption: { en: "Published figure from the selected patent record.", fr: "Figure publiée issue du dossier de brevet sélectionné.", de: "Veröffentlichte Abbildung aus der ausgewählten Patentakte.", es: "Figura publicada del registro de patente seleccionado.", ja: "選択した特許記録に掲載された図です。", ko: "선택한 특허 기록에 게시된 도판입니다.", zh: "所选专利记录中的已发布图示。" },
+  explorePatentArchive: { en: "Explore Dr Bulja’s patent archive", fr: "Explorer les archives de brevets du Dr Bulja", de: "Patentarchiv von Dr. Bulja entdecken", es: "Explorar el archivo de patentes del Dr. Bulja", ja: "Bulja博士の特許アーカイブを見る", ko: "불랴 박사의 특허 아카이브 살펴보기", zh: "探索 Bulja 博士的专利档案" },
+  knowledgeKicker: { en: "05 / Technical knowledge", fr: "05 / Connaissances techniques", de: "05 / Technisches Wissen", es: "05 / Conocimiento técnico", ja: "05 / 技術知識", ko: "05 / 기술 지식", zh: "05 / 技术知识" },
+  knowledgeTitleLead: { en: "Workshops, Tutorials", fr: "Ateliers, tutoriels", de: "Workshops, Anleitungen", es: "Talleres, tutoriales", ja: "ワークショップ、解説", ko: "워크숍, 튜토리얼", zh: "研讨课、教程" },
+  knowledgeTitleAccent: { en: "& Solutions", fr: "et solutions", de: "& Lösungen", es: "y soluciones", ja: "・ソリューション", ko: "및 솔루션", zh: "与解决方案" },
+  knowledgeDescription: { en: "From RF and mm-wave filter workshops to practical design tutorials and 5G engineering studies, explore the original technical illustrations, key questions and complete articles behind each topic.", fr: "Des ateliers sur les filtres RF et millimétriques aux tutoriels de conception et aux études 5G, explorez les illustrations, les questions clés et les articles complets.", de: "Von Workshops zu HF- und mmWave-Filtern bis zu Design-Tutorials und 5G-Studien: Entdecken Sie Originalabbildungen, Schlüsselfragen und vollständige Beiträge.", es: "Desde talleres de filtros RF y mmWave hasta tutoriales de diseño y estudios 5G, explore ilustraciones originales, preguntas clave y artículos completos.", ja: "RF・ミリ波フィルタのワークショップから実践的な設計解説、5G工学研究まで、原図・重要課題・記事全文をご覧ください。", ko: "RF 및 밀리미터파 필터 워크숍부터 실용 설계 튜토리얼과 5G 공학 연구까지, 원본 기술 도판과 핵심 질문 및 전체 글을 살펴보세요.", zh: "从射频与毫米波滤波器研讨课到实用设计教程和 5G 工程研究，探索原始技术图示、关键问题和完整文章。" },
+  exploreEntry: { en: "Explore entry", fr: "Explorer l’entrée", de: "Eintrag entdecken", es: "Explorar entrada", ja: "記事を見る", ko: "항목 살펴보기", zh: "浏览条目" },
+  closeFigure: { en: "Close figure", fr: "Fermer la figure", de: "Abbildung schließen", es: "Cerrar figura", ja: "図を閉じる", ko: "도판 닫기", zh: "关闭图示" },
+  imageUnavailable: { en: "Image unavailable", fr: "Image indisponible", de: "Bild nicht verfügbar", es: "Imagen no disponible", ja: "画像を利用できません", ko: "이미지를 사용할 수 없습니다", zh: "图片暂不可用" },
+  archiveValue: { en: "Archive", fr: "Archives", de: "Archiv", es: "Archivo", ja: "アーカイブ", ko: "아카이브", zh: "档案" },
+  rfEngineering: { en: "RF engineering", fr: "Ingénierie RF", de: "HF-Technik", es: "Ingeniería RF", ja: "RF工学", ko: "RF 공학", zh: "射频工程" },
+  editorSelection: { en: "01 / Editor’s selection", fr: "01 / Sélection de la rédaction", de: "01 / Auswahl der Redaktion", es: "01 / Selección editorial", ja: "01 / 編集部選", ko: "01 / 편집자 선정", zh: "01 / 编辑精选" },
+  viewFullArchive: { en: "View full archive", fr: "Voir toutes les archives", de: "Vollständiges Archiv", es: "Ver el archivo completo", ja: "全アーカイブを見る", ko: "전체 아카이브 보기", zh: "查看完整档案" },
+  originalFigure: { en: "Original figure", fr: "Figure originale", de: "Originalabbildung", es: "Figura original", ja: "原図", ko: "원본 도판", zh: "原始图" },
+  featuredResearch: { en: "Featured research", fr: "Recherche à la une", de: "Ausgewählte Forschung", es: "Investigación destacada", ja: "注目の研究", ko: "주요 연구", zh: "精选研究" },
+  readResearch: { en: "Read the research", fr: "Lire la recherche", de: "Forschung lesen", es: "Leer la investigación", ja: "研究を読む", ko: "연구 읽기", zh: "阅读研究" },
+  completeJournal: { en: "02 / Complete journal", fr: "02 / Journal complet", de: "02 / Vollständiges Journal", es: "02 / Diario completo", ja: "02 / 全研究記録", ko: "02 / 전체 연구 기록", zh: "02 / 完整期刊" },
+  exploreResearch: { en: "Explore the research", fr: "Explorer les recherches", de: "Forschung entdecken", es: "Explorar la investigación", ja: "研究を探る", ko: "연구 살펴보기", zh: "探索研究" },
+  researchArchiveIntro: { en: "Find the right study. Browse by discipline, explore the original figures, and open the full research at its source.", fr: "Trouvez l’étude pertinente, parcourez les disciplines, examinez les figures originales et ouvrez la recherche complète.", de: "Finden Sie die passende Studie, durchsuchen Sie Fachgebiete, betrachten Sie Originalabbildungen und öffnen Sie die vollständige Quelle.", es: "Encuentre el estudio adecuado, explore por disciplina, vea las figuras originales y abra la investigación completa.", ja: "分野から研究を探し、原図を確認して、出典の研究全文を開くことができます。", ko: "분야별로 적절한 연구를 찾고 원본 도판을 살펴본 뒤 전체 연구 원문을 열어보세요.", zh: "按学科查找研究、浏览原始图示并打开完整原文。" },
+  originalResearchTitles: { en: "Original research titles", fr: "Titres de recherche originaux", de: "Originale Forschungstitel", es: "Títulos de investigación originales", ja: "原著研究タイトル", ko: "원본 연구 제목", zh: "原创研究标题" },
+  researchSearchFilters: { en: "Research archive search and filters", fr: "Recherche et filtres des archives", de: "Archivsuche und Filter", es: "Búsqueda y filtros del archivo", ja: "研究アーカイブの検索と絞り込み", ko: "연구 아카이브 검색 및 필터", zh: "研究档案搜索与筛选" },
+  filterResearchTopics: { en: "Filter research topics", fr: "Filtrer les thèmes de recherche", de: "Forschungsthemen filtern", es: "Filtrar temas de investigación", ja: "研究テーマを絞り込む", ko: "연구 주제 필터", zh: "筛选研究主题" },
+  allResearch: { en: "All research", fr: "Toutes les recherches", de: "Alle Forschungen", es: "Todas las investigaciones", ja: "すべての研究", ko: "전체 연구", zh: "全部研究" },
+  searchResearches: { en: "Search {count} researches…", fr: "Rechercher parmi {count} recherches…", de: "{count} Forschungen durchsuchen…", es: "Buscar entre {count} investigaciones…", ja: "{count}件の研究を検索…", ko: "연구 {count}건 검색…", zh: "搜索 {count} 项研究…" },
+  searchResearchArticles: { en: "Search research articles", fr: "Rechercher des articles de recherche", de: "Forschungsbeiträge durchsuchen", es: "Buscar artículos de investigación", ja: "研究記事を検索", ko: "연구 글 검색", zh: "搜索研究文章" },
+  sortArticles: { en: "Sort articles", fr: "Trier les articles", de: "Beiträge sortieren", es: "Ordenar artículos", ja: "記事を並べ替え", ko: "글 정렬", zh: "文章排序" },
+  newestFirst: { en: "Newest first", fr: "Plus récents d’abord", de: "Neueste zuerst", es: "Más recientes primero", ja: "新しい順", ko: "최신순", zh: "最新优先" },
+  oldestFirst: { en: "Oldest first", fr: "Plus anciens d’abord", de: "Älteste zuerst", es: "Más antiguos primero", ja: "古い順", ko: "오래된순", zh: "最早优先" },
+  titleAz: { en: "Title A–Z", fr: "Titre A–Z", de: "Titel A–Z", es: "Título A–Z", ja: "タイトル順", ko: "제목 가나다순", zh: "标题 A–Z" },
+  archiveOrder: { en: "Archive order", fr: "Ordre des archives", de: "Archivreihenfolge", es: "Orden del archivo", ja: "アーカイブ順", ko: "아카이브 순서", zh: "档案顺序" },
+  displayMode: { en: "Display mode", fr: "Mode d’affichage", de: "Anzeigemodus", es: "Modo de visualización", ja: "表示形式", ko: "표시 방식", zh: "显示方式" },
+  gridView: { en: "Grid view", fr: "Vue en grille", de: "Rasteransicht", es: "Vista de cuadrícula", ja: "グリッド表示", ko: "격자 보기", zh: "网格视图" },
+  listView: { en: "List view", fr: "Vue en liste", de: "Listenansicht", es: "Vista de lista", ja: "リスト表示", ko: "목록 보기", zh: "列表视图" },
+  showingArchiveEntries: { en: "Showing {count} entries on this archive page", fr: "{count} entrées affichées sur cette page", de: "{count} Einträge auf dieser Archivseite", es: "Mostrando {count} entradas en esta página", ja: "このページに{count}件を表示", ko: "이 아카이브 페이지에 {count}개 항목 표시", zh: "本页显示 {count} 个条目" },
+  matchingResearchOne: { en: "{count} research article matching your selection", fr: "{count} article correspondant à votre sélection", de: "{count} Forschungsbeitrag entspricht Ihrer Auswahl", es: "{count} artículo coincide con la selección", ja: "選択条件に一致する研究記事：{count}件", ko: "선택과 일치하는 연구 글 {count}건", zh: "{count} 篇研究文章符合筛选条件" },
+  matchingResearchMany: { en: "{count} research articles matching your selection", fr: "{count} articles correspondant à votre sélection", de: "{count} Forschungsbeiträge entsprechen Ihrer Auswahl", es: "{count} artículos coinciden con la selección", ja: "選択条件に一致する研究記事：{count}件", ko: "선택과 일치하는 연구 글 {count}건", zh: "{count} 篇研究文章符合筛选条件" },
+  clearFilters: { en: "Clear filters", fr: "Effacer les filtres", de: "Filter löschen", es: "Borrar filtros", ja: "絞り込みを解除", ko: "필터 지우기", zh: "清除筛选" },
+  readResearchAria: { en: "Read research", fr: "Lire la recherche", de: "Forschung lesen", es: "Leer investigación", ja: "研究を読む", ko: "연구 읽기", zh: "阅读研究" },
+  zoomScientificFigure: { en: "Zoom original scientific figure", fr: "Agrandir la figure scientifique originale", de: "Wissenschaftliche Originalabbildung vergrößern", es: "Ampliar la figura científica original", ja: "科学原図を拡大", ko: "원본 과학 도판 확대", zh: "放大原始科学图" },
+  readOriginalResearch: { en: "Read original research", fr: "Lire la recherche originale", de: "Originalforschung lesen", es: "Leer la investigación original", ja: "原著研究を読む", ko: "원본 연구 읽기", zh: "阅读原创研究" },
+  noMatchingResearch: { en: "No matching research", fr: "Aucune recherche correspondante", de: "Keine passende Forschung", es: "No hay investigaciones coincidentes", ja: "該当する研究がありません", ko: "일치하는 연구가 없습니다", zh: "没有匹配的研究" },
+  broadenResearchSearch: { en: "Try a broader keyword or choose a different topic.", fr: "Essayez un mot-clé plus large ou choisissez un autre sujet.", de: "Versuchen Sie einen allgemeineren Suchbegriff oder ein anderes Thema.", es: "Pruebe una palabra clave más amplia o elija otro tema.", ja: "より広いキーワードまたは別のテーマをお試しください。", ko: "더 넓은 검색어를 사용하거나 다른 주제를 선택해 보세요.", zh: "请尝试更宽泛的关键词或选择其他主题。" },
+  resetFilters: { en: "Reset filters", fr: "Réinitialiser les filtres", de: "Filter zurücksetzen", es: "Restablecer filtros", ja: "絞り込みをリセット", ko: "필터 초기화", zh: "重置筛选" },
+  studies: { en: "studies", fr: "études", de: "Studien", es: "estudios", ja: "件の研究", ko: "건의 연구", zh: "项研究" },
+  pagination: { en: "Pagination", fr: "Pagination", de: "Seitennavigation", es: "Paginación", ja: "ページ切り替え", ko: "페이지 탐색", zh: "分页" },
+  previousPage: { en: "Previous page", fr: "Page précédente", de: "Vorherige Seite", es: "Página anterior", ja: "前のページ", ko: "이전 페이지", zh: "上一页" },
+  nextPage: { en: "Next page", fr: "Page suivante", de: "Nächste Seite", es: "Página siguiente", ja: "次のページ", ko: "다음 페이지", zh: "下一页" },
+  page: { en: "Page", fr: "Page", de: "Seite", es: "Página", ja: "ページ", ko: "페이지", zh: "页" },
+  moreThanPublicationList: { en: "More than a publication list", fr: "Plus qu’une liste de publications", de: "Mehr als eine Publikationsliste", es: "Más que una lista de publicaciones", ja: "単なる発表一覧ではありません", ko: "출판물 목록 그 이상", zh: "不止是出版物列表" },
+  exploreThinkingLead: { en: "Explore the thinking", fr: "Explorer la réflexion", de: "Entdecken Sie die Ideen", es: "Explore el pensamiento", ja: "技術の背景にある", ko: "기술 이면의 사고를", zh: "探索技术背后的" },
+  exploreThinkingAccent: { en: "behind the technology.", fr: "derrière la technologie.", de: "hinter der Technologie.", es: "detrás de la tecnología.", ja: "発想を探る。", ko: "살펴보세요.", zh: "思考。" },
+  broaderResearchWork: { en: "Discover the broader work in RF engineering, inventions and applied research.", fr: "Découvrez l’ensemble des travaux en ingénierie RF, inventions et recherche appliquée.", de: "Entdecken Sie weitere Arbeiten zu HF-Technik, Erfindungen und angewandter Forschung.", es: "Descubra trabajos de ingeniería RF, invenciones e investigación aplicada.", ja: "RF工学、発明、応用研究にわたる幅広い活動をご覧ください。", ko: "RF 공학, 발명 및 응용 연구의 폭넓은 작업을 살펴보세요.", zh: "探索射频工程、发明与应用研究领域的更多成果。" },
+  meetDrBulja: { en: "Meet Dr Bulja", fr: "Découvrir le Dr Bulja", de: "Dr. Bulja kennenlernen", es: "Conocer al Dr. Bulja", ja: "Bulja博士について", ko: "불랴 박사 소개", zh: "认识 Bulja 博士" },
+  backHome: { en: "Back to home", fr: "Retour à l’accueil", de: "Zur Startseite", es: "Volver al inicio", ja: "ホームへ戻る", ko: "홈으로 돌아가기", zh: "返回首页" },
+
+  patentArchive: { en: "Patent archive", fr: "Archives de brevets", de: "Patentarchiv", es: "Archivo de patentes", ja: "特許アーカイブ", ko: "특허 아카이브", zh: "专利档案" },
+  inventionRegistry: { en: "The invention registry", fr: "Le registre des inventions", de: "Das Erfindungsregister", es: "El registro de invenciones", ja: "発明記録", ko: "발명 등록부", zh: "发明登记册" },
+  patentArchiveIntro: { en: "Browse documented filings, inspect original figures and open each complete source record from the archive.", fr: "Parcourez les dépôts documentés, examinez les figures originales et ouvrez chaque dossier complet.", de: "Durchsuchen Sie dokumentierte Anmeldungen, prüfen Sie Originalabbildungen und öffnen Sie vollständige Akten.", es: "Explore solicitudes documentadas, examine las figuras originales y abra cada registro completo.", ja: "記録された出願を検索し、原図を確認して、各原簿を開くことができます。", ko: "문서화된 출원을 살펴보고 원본 도판과 전체 기록을 확인하세요.", zh: "浏览已记录的申请、查看原始图示并打开完整档案。" },
+  patentSearchFilters: { en: "Search and filter patent records", fr: "Rechercher et filtrer les brevets", de: "Patentakten suchen und filtern", es: "Buscar y filtrar registros de patentes", ja: "特許記録の検索と絞り込み", ko: "특허 기록 검색 및 필터", zh: "搜索和筛选专利记录" },
+  searchPatentPlaceholder: { en: "Search title or patent number", fr: "Rechercher un titre ou un numéro", de: "Titel oder Patentnummer suchen", es: "Buscar título o número de patente", ja: "タイトルまたは特許番号を検索", ko: "제목 또는 특허 번호 검색", zh: "搜索标题或专利号" },
+  searchPatentRegistry: { en: "Search patent registry", fr: "Rechercher dans le registre", de: "Patentregister durchsuchen", es: "Buscar en el registro de patentes", ja: "特許記録を検索", ko: "특허 등록부 검색", zh: "搜索专利登记册" },
+  recordType: { en: "Record type", fr: "Type de dossier", de: "Aktenart", es: "Tipo de registro", ja: "記録種別", ko: "기록 유형", zh: "记录类型" },
+  all: { en: "All", fr: "Tous", de: "Alle", es: "Todos", ja: "すべて", ko: "전체", zh: "全部" },
+  grants: { en: "Grants", fr: "Brevets délivrés", de: "Erteilungen", es: "Concesiones", ja: "登録特許", ko: "등록 특허", zh: "授权" },
+  applications: { en: "Applications", fr: "Demandes", de: "Anmeldungen", es: "Solicitudes", ja: "出願", ko: "출원", zh: "申请" },
+  reset: { en: "Reset", fr: "Réinitialiser", de: "Zurücksetzen", es: "Restablecer", ja: "リセット", ko: "초기화", zh: "重置" },
+  filterFilingYear: { en: "Filter by filing year", fr: "Filtrer par année de dépôt", de: "Nach Anmeldejahr filtern", es: "Filtrar por año de solicitud", ja: "出願年で絞り込む", ko: "출원 연도별 필터", zh: "按申请年份筛选" },
+  filedIn: { en: "Filed in", fr: "Déposé en", de: "Angemeldet", es: "Presentado en", ja: "出願年", ko: "출원 연도", zh: "申请年份" },
+  allYears: { en: "All years", fr: "Toutes les années", de: "Alle Jahre", es: "Todos los años", ja: "すべての年", ko: "전체 연도", zh: "全部年份" },
+  showingPatentRecords: { en: "Showing {visible} of {total} patent records", fr: "{visible} dossiers sur {total} affichés", de: "{visible} von {total} Patentakten", es: "Mostrando {visible} de {total} registros", ja: "特許記録 {total}件中{visible}件を表示", ko: "특허 기록 {total}건 중 {visible}건 표시", zh: "显示 {visible}/{total} 条专利记录" },
+  clickDossier: { en: "Click a record to view the dossier", fr: "Cliquez sur un dossier pour l’ouvrir", de: "Akte anklicken, um das Dossier zu öffnen", es: "Haga clic en un registro para ver el expediente", ja: "記録を選択して詳細を表示", ko: "기록을 클릭하여 문서 보기", zh: "点击记录查看档案" },
+  dossiers: { en: "Dossiers", fr: "Dossiers", de: "Dossiers", es: "Expedientes", ja: "記録", ko: "문서", zh: "档案" },
+  grantRecord: { en: "Grant record", fr: "Brevet délivré", de: "Erteilungsakte", es: "Registro concedido", ja: "登録特許記録", ko: "등록 특허 기록", zh: "授权记录" },
+  applicationRecord: { en: "Application record", fr: "Dossier de demande", de: "Anmeldeakte", es: "Registro de solicitud", ja: "出願記録", ko: "출원 기록", zh: "申请记录" },
+  patentRecord: { en: "Patent record", fr: "Dossier de brevet", de: "Patentakte", es: "Registro de patente", ja: "特許記録", ko: "특허 기록", zh: "专利记录" },
+  filed: { en: "Filed", fr: "Déposé", de: "Angemeldet", es: "Presentado", ja: "出願", ko: "출원", zh: "申请" },
+  patent: { en: "Patent", fr: "Brevet", de: "Patent", es: "Patente", ja: "特許", ko: "특허", zh: "专利" },
+  publication: { en: "Publication", fr: "Publication", de: "Veröffentlichung", es: "Publicación", ja: "公開番号", ko: "공개", zh: "公开" },
+  publishedRecord: { en: "Published record", fr: "Dossier publié", de: "Veröffentlichte Akte", es: "Registro publicado", ja: "公開記録", ko: "공개 기록", zh: "已发布记录" },
+  originalPatentDossier: { en: "Original patent dossier", fr: "Dossier de brevet original", de: "Originales Patentdossier", es: "Expediente de patente original", ja: "特許原簿", ko: "원본 특허 문서", zh: "原始专利档案" },
+  publicationNumber: { en: "Publication no.", fr: "N° de publication", de: "Veröffentlichungsnr.", es: "N.º de publicación", ja: "公開番号", ko: "공개 번호", zh: "公开号" },
+  patentNumber: { en: "Patent no.", fr: "N° de brevet", de: "Patentnr.", es: "N.º de patente", ja: "特許番号", ko: "특허 번호", zh: "专利号" },
+  readOriginalPatentLong: { en: "Read the original patent record", fr: "Lire le dossier de brevet original", de: "Originale Patentakte lesen", es: "Leer el registro de patente original", ja: "特許原簿を読む", ko: "원본 특허 기록 읽기", zh: "阅读原始专利记录" },
+  patentFigureCaption: { en: "Original figure from the published patent record", fr: "Figure originale du dossier de brevet publié", de: "Originalabbildung aus der veröffentlichten Patentakte", es: "Figura original del registro de patente publicado", ja: "公開特許記録の原図", ko: "공개 특허 기록의 원본 도판", zh: "已发布专利记录中的原图" },
+  noMatchingFilings: { en: "No matching filings. Try a different title, number or record type.", fr: "Aucun dépôt correspondant. Essayez un autre titre, numéro ou type.", de: "Keine passenden Anmeldungen. Versuchen Sie einen anderen Titel, eine Nummer oder Aktenart.", es: "No hay solicitudes coincidentes. Pruebe otro título, número o tipo.", ja: "該当する出願がありません。別のタイトル、番号、種別をお試しください。", ko: "일치하는 출원이 없습니다. 다른 제목, 번호 또는 기록 유형을 사용해 보세요.", zh: "没有匹配的申请，请尝试其他标题、编号或记录类型。" },
+  showMorePatents: { en: "Show more patent records", fr: "Afficher plus de brevets", de: "Weitere Patentakten", es: "Mostrar más registros", ja: "さらに特許記録を表示", ko: "특허 기록 더 보기", zh: "显示更多专利记录" },
+
+  productPortfolio: { en: "Dr Bulja / Product portfolio", fr: "Dr Bulja / Portefeuille de produits", de: "Dr. Bulja / Produktportfolio", es: "Dr. Bulja / Cartera de productos", ja: "Bulja博士 / 製品ポートフォリオ", ko: "불랴 박사 / 제품 포트폴리오", zh: "Bulja 博士 / 产品组合" },
+  productRange: { en: "The product range", fr: "La gamme de produits", de: "Das Produktspektrum", es: "La gama de productos", ja: "製品ラインアップ", ko: "제품군", zh: "产品系列" },
+  productArchiveIntro: { en: "Published RF component designs and documented prototypes, presented with their original figures and technical records.", fr: "Conceptions de composants RF et prototypes documentés, présentés avec leurs figures et dossiers techniques originaux.", de: "Veröffentlichte HF-Komponentendesigns und dokumentierte Prototypen mit Originalabbildungen und technischen Akten.", es: "Diseños de componentes RF y prototipos documentados, con sus figuras y registros técnicos originales.", ja: "公開されたRF部品設計と試作機を、原図・技術記録とともに紹介します。", ko: "공개된 RF 부품 설계와 문서화된 시제품을 원본 도판 및 기술 기록과 함께 소개합니다.", zh: "展示已发布的射频器件设计和原型，并附原始图示与技术记录。" },
+  filterProducts: { en: "Filter products", fr: "Filtrer les produits", de: "Produkte filtern", es: "Filtrar productos", ja: "製品を絞り込む", ko: "제품 필터", zh: "筛选产品" },
+  searchFrequencyDevice: { en: "Search frequency or device", fr: "Rechercher une fréquence ou un dispositif", de: "Frequenz oder Gerät suchen", es: "Buscar frecuencia o dispositivo", ja: "周波数またはデバイスを検索", ko: "주파수 또는 장치 검색", zh: "搜索频率或器件" },
+  searchProductRecords: { en: "Search product records", fr: "Rechercher des produits", de: "Produktakten durchsuchen", es: "Buscar registros de productos", ja: "製品記録を検索", ko: "제품 기록 검색", zh: "搜索产品记录" },
+  showingProductRecords: { en: "Showing {visible} of {total} product records", fr: "{visible} produits sur {total} affichés", de: "{visible} von {total} Produktakten", es: "Mostrando {visible} de {total} productos", ja: "製品記録 {total}件中{visible}件を表示", ko: "제품 기록 {total}건 중 {visible}건 표시", zh: "显示 {visible}/{total} 条产品记录" },
+  filterDeviceFrequency: { en: "Filter by device or frequency", fr: "Filtrer par dispositif ou fréquence", de: "Nach Gerät oder Frequenz filtern", es: "Filtrar por dispositivo o frecuencia", ja: "デバイスまたは周波数で絞り込む", ko: "장치 또는 주파수별 필터", zh: "按器件或频率筛选" },
+  productSpotlight: { en: "Product spotlight", fr: "Produit à la une", de: "Produkt im Fokus", es: "Producto destacado", ja: "注目製品", ko: "주요 제품", zh: "精选产品" },
+  primaryFrequency: { en: "Primary frequency", fr: "Fréquence principale", de: "Hauptfrequenz", es: "Frecuencia principal", ja: "主要周波数", ko: "주요 주파수", zh: "主要频率" },
+  productType: { en: "Product type", fr: "Type de produit", de: "Produkttyp", es: "Tipo de producto", ja: "製品種別", ko: "제품 유형", zh: "产品类型" },
+  exploreTechnicalRecord: { en: "Explore technical record", fr: "Explorer le dossier technique", de: "Technische Akte öffnen", es: "Explorar registro técnico", ja: "技術記録を見る", ko: "기술 기록 살펴보기", zh: "查看技术记录" },
+  records: { en: "Records", fr: "Dossiers", de: "Akten", es: "Registros", ja: "記録", ko: "기록", zh: "记录" },
+  viewRecord: { en: "View record", fr: "Voir le dossier", de: "Akte ansehen", es: "Ver registro", ja: "記録を見る", ko: "기록 보기", zh: "查看记录" },
+  noMatchingProducts: { en: "No matching products.", fr: "Aucun produit correspondant.", de: "Keine passenden Produkte.", es: "No hay productos coincidentes.", ja: "該当する製品がありません。", ko: "일치하는 제품이 없습니다.", zh: "没有匹配的产品。" },
+
+  engineeringFieldNotes: { en: "Engineering field notes", fr: "Notes de terrain en ingénierie", de: "Engineering-Feldnotizen", es: "Notas de campo de ingeniería", ja: "エンジニアリング実践ノート", ko: "엔지니어링 현장 노트", zh: "工程实践笔记" },
+  practicalGuides: { en: "The practical guides", fr: "Les guides pratiques", de: "Die Praxisleitfäden", es: "Las guías prácticas", ja: "実践ガイド", ko: "실용 가이드", zh: "实用指南" },
+  tutorialArchiveIntro: { en: "{count} published articles on designing, analysing and tuning RF components. Choose a topic and open the complete work.", fr: "{count} articles publiés sur la conception, l’analyse et le réglage de composants RF. Choisissez un sujet pour ouvrir l’article complet.", de: "{count} veröffentlichte Beiträge zu Entwurf, Analyse und Abstimmung von HF-Komponenten. Wählen Sie ein Thema und öffnen Sie den vollständigen Beitrag.", es: "{count} artículos sobre diseño, análisis y ajuste de componentes RF. Elija un tema y abra el trabajo completo.", ja: "RF部品の設計・解析・調整に関する公開記事は{count}件です。テーマを選んで全文をご覧ください。", ko: "RF 부품 설계, 분석 및 튜닝에 관한 공개 글 {count}건입니다. 주제를 선택해 전체 글을 확인하세요.", zh: "共 {count} 篇关于射频器件设计、分析与调谐的文章。选择主题查看全文。" },
+  jumpTutorial: { en: "Jump to a tutorial", fr: "Accéder à un tutoriel", de: "Zu einer Anleitung springen", es: "Ir a un tutorial", ja: "チュートリアルへ移動", ko: "튜토리얼로 이동", zh: "跳转到教程" },
+  fieldNote: { en: "Field note", fr: "Note de terrain", de: "Feldnotiz", es: "Nota de campo", ja: "実践ノート", ko: "현장 노트", zh: "实践笔记" },
+  readOriginalTutorial: { en: "Read original tutorial", fr: "Lire le tutoriel original", de: "Originalanleitung lesen", es: "Leer el tutorial original", ja: "元のチュートリアルを読む", ko: "원본 튜토리얼 읽기", zh: "阅读原始教程" },
+  publishedFigureFrom: { en: "Published figure from", fr: "Figure publiée de", de: "Veröffentlichte Abbildung aus", es: "Figura publicada de", ja: "公開図：", ko: "게시된 도판:", zh: "已发布图示来自" },
+
+  workshopLibrary: { en: "Workshop library", fr: "Bibliothèque d’ateliers", de: "Workshop-Bibliothek", es: "Biblioteca de talleres", ja: "ワークショップライブラリ", ko: "워크숍 라이브러리", zh: "研讨课资料库" },
+  originalSessions: { en: "Original sessions", fr: "Sessions originales", de: "Originalsessions", es: "Sesiones originales", ja: "オリジナルセッション", ko: "원본 세션", zh: "原始课程" },
+  exploreWorkshops: { en: "Explore the workshops", fr: "Explorer les ateliers", de: "Workshops entdecken", es: "Explorar los talleres", ja: "ワークショップを見る", ko: "워크숍 살펴보기", zh: "探索研讨课" },
+  workshopArchiveIntro: { en: "Choose a topic to preview its original figure, read a short introduction and open the full workshop.", fr: "Choisissez un sujet pour voir sa figure originale, lire une introduction et ouvrir l’atelier complet.", de: "Wählen Sie ein Thema, sehen Sie die Originalabbildung und öffnen Sie den vollständigen Workshop.", es: "Elija un tema para ver su figura original, leer una introducción y abrir el taller completo.", ja: "テーマを選び、原図と概要を確認してワークショップ全文を開きます。", ko: "주제를 선택해 원본 도판과 소개를 보고 전체 워크숍을 열어보세요.", zh: "选择主题，预览原始图示和简介，并打开完整研讨内容。" },
+  selectTopic: { en: "Select a topic", fr: "Choisir un sujet", de: "Thema auswählen", es: "Seleccionar un tema", ja: "テーマを選択", ko: "주제 선택", zh: "选择主题" },
+  workshopSessions: { en: "Workshop sessions", fr: "Sessions d’atelier", de: "Workshop-Sessions", es: "Sesiones del taller", ja: "ワークショップセッション", ko: "워크숍 세션", zh: "研讨课场次" },
+  originalTechnicalMaterial: { en: "Original technical material", fr: "Documents techniques originaux", de: "Technisches Originalmaterial", es: "Material técnico original", ja: "技術原資料", ko: "원본 기술 자료", zh: "原始技术资料" },
+  session: { en: "Session", fr: "Session", de: "Session", es: "Sesión", ja: "セッション", ko: "세션", zh: "场次" },
+  technicalFigureFrom: { en: "Original technical figure from", fr: "Figure technique originale de", de: "Technische Originalabbildung aus", es: "Figura técnica original de", ja: "技術原図：", ko: "원본 기술 도판:", zh: "原始技术图来自" },
+  unalteredSourceFigure: { en: "Unaltered source figure", fr: "Figure source non modifiée", de: "Unveränderte Originalabbildung", es: "Figura original sin modificar", ja: "未改変の原図", ko: "수정되지 않은 원본 도판", zh: "未经修改的原图" },
+  readOriginalWorkshop: { en: "Read original workshop", fr: "Lire l’atelier original", de: "Original-Workshop lesen", es: "Leer el taller original", ja: "元のワークショップを読む", ko: "원본 워크숍 읽기", zh: "阅读原始研讨内容" },
+  engineeringPractice: { en: "Engineering in practice", fr: "L’ingénierie en pratique", de: "Engineering in der Praxis", es: "Ingeniería en la práctica", ja: "実践エンジニアリング", ko: "실무 엔지니어링", zh: "工程实践" },
+  designToMeasurement: { en: "From design to measurement", fr: "De la conception à la mesure", de: "Vom Entwurf zur Messung", es: "Del diseño a la medición", ja: "設計から測定まで", ko: "설계부터 측정까지", zh: "从设计到测量" },
+  practiceDescription: { en: "A real 3.5 GHz LTE Band 42 filter, documented through its original design, fabricated hardware and measured response.", fr: "Un filtre LTE bande 42 à 3,5 GHz documenté depuis sa conception jusqu’au matériel fabriqué et aux mesures.", de: "Ein realer 3,5-GHz-LTE-Band-42-Filter – dokumentiert von Entwurf und Hardware bis zur Messung.", es: "Un filtro LTE de 3,5 GHz para la banda 42, documentado desde el diseño hasta el hardware y las mediciones.", ja: "3.5 GHz LTE Band 42フィルタを、設計・製作ハードウェア・測定結果まで記録しています。", ko: "실제 3.5 GHz LTE Band 42 필터의 설계, 제작 하드웨어 및 측정 응답을 기록했습니다.", zh: "记录真实 3.5 GHz LTE Band 42 滤波器从设计、硬件制作到测量响应的全过程。" },
+  workshop: { en: "Workshop", fr: "Atelier", de: "Workshop", es: "Taller", ja: "ワークショップ", ko: "워크숍", zh: "研讨课" },
+  expand: { en: "Expand", fr: "Agrandir", de: "Vergrößern", es: "Ampliar", ja: "拡大", ko: "확대", zh: "放大" },
+  workshopFigureCaption: { en: "Published figure from the original workshop.", fr: "Figure publiée issue de l’atelier original.", de: "Veröffentlichte Abbildung aus dem Original-Workshop.", es: "Figura publicada del taller original.", ja: "元のワークショップに掲載された図です。", ko: "원본 워크숍에 게시된 도판입니다.", zh: "原始研讨内容中的已发布图示。" },
+
+  appliedEngineering: { en: "Applied engineering", fr: "Ingénierie appliquée", de: "Angewandtes Engineering", es: "Ingeniería aplicada", ja: "応用工学", ko: "응용 공학", zh: "应用工程" },
+  engineeringPerspectives: { en: "{count} engineering perspectives", fr: "{count} perspectives d’ingénierie", de: "{count} Engineering-Perspektiven", es: "{count} perspectivas de ingeniería", ja: "工学的視点 {count}件", ko: "엔지니어링 관점 {count}건", zh: "{count} 个工程视角" },
+  solutionArchiveIntro: { en: "Applied RF and microwave research developed into practical engineering solutions.", fr: "Recherche RF et micro-ondes appliquée, développée en solutions d’ingénierie concrètes.", de: "Angewandte HF- und Mikrowellenforschung, entwickelt zu praktischen Engineering-Lösungen.", es: "Investigación aplicada de RF y microondas convertida en soluciones prácticas de ingeniería.", ja: "RF・マイクロ波の応用研究を、実践的な工学ソリューションへ展開しています。", ko: "응용 RF 및 마이크로파 연구를 실용적인 엔지니어링 솔루션으로 발전시켰습니다.", zh: "将射频与微波应用研究发展为实际工程解决方案。" },
+  engineeringSolution: { en: "Engineering solution", fr: "Solution d’ingénierie", de: "Engineering-Lösung", es: "Solución de ingeniería", ja: "工学ソリューション", ko: "엔지니어링 솔루션", zh: "工程解决方案" },
+  readSolution: { en: "Read solution", fr: "Lire la solution", de: "Lösung lesen", es: "Leer solución", ja: "ソリューションを読む", ko: "솔루션 읽기", zh: "阅读解决方案" },
+
+  originalTechnicalFigure: { en: "Original technical figure", fr: "Figure technique originale", de: "Technische Originalabbildung", es: "Figura técnica original", ja: "技術原図", ko: "원본 기술 도판", zh: "原始技术图" },
+  closeFigureViewer: { en: "Close figure viewer", fr: "Fermer la visionneuse", de: "Bildanzeige schließen", es: "Cerrar visor de figuras", ja: "図ビューアを閉じる", ko: "도판 뷰어 닫기", zh: "关闭图示查看器" },
+  zoomOut: { en: "Zoom out", fr: "Réduire", de: "Verkleinern", es: "Alejar", ja: "縮小", ko: "축소", zh: "缩小" },
+  zoomIn: { en: "Zoom in", fr: "Agrandir", de: "Vergrößern", es: "Acercar", ja: "拡大", ko: "확대", zh: "放大" },
+  openOriginal: { en: "Open original", fr: "Ouvrir l’original", de: "Original öffnen", es: "Abrir original", ja: "原文を開く", ko: "원본 열기", zh: "打开原文" },
+  overview: { en: "Overview", fr: "Vue d’ensemble", de: "Überblick", es: "Resumen", ja: "概要", ko: "개요", zh: "概览" },
+  ourExpertiseTitle: { en: "Our expertise", fr: "Notre expertise", de: "Unsere Expertise", es: "Nuestra experiencia", ja: "専門分野", ko: "전문 분야", zh: "我们的专长" },
+  engineeringCapabilitiesTitle: { en: "Engineering capabilities", fr: "Compétences d’ingénierie", de: "Engineering-Kompetenzen", es: "Capacidades de ingeniería", ja: "エンジニアリング能力", ko: "엔지니어링 역량", zh: "工程能力" },
+  servicesLabel: { en: "Services", fr: "Services", de: "Dienstleistungen", es: "Servicios", ja: "サービス", ko: "서비스", zh: "服务" },
+  fieldsLabel: { en: "Fields", fr: "Domaines", de: "Fachgebiete", es: "Campos", ja: "分野", ko: "분야", zh: "领域" },
+  specialization: { en: "Specialization", fr: "Spécialisation", de: "Spezialisierung", es: "Especialización", ja: "専門領域", ko: "전문 분야", zh: "专业领域" },
+  serviceCapabilitiesDescription: { en: "Focused RF and microwave engineering services, organized by technical field and supported by original project material.", fr: "Services spécialisés en ingénierie RF et micro-ondes, organisés par domaine technique et illustrés par des documents de projet originaux.", de: "Spezialisierte HF- und Mikrowellenleistungen, nach Fachgebiet geordnet und durch originales Projektmaterial belegt.", es: "Servicios especializados de RF y microondas, organizados por campo técnico y respaldados por material original.", ja: "技術分野別に整理し、プロジェクト原資料で裏付けたRF・マイクロ波エンジニアリングサービスです。", ko: "기술 분야별로 구성되고 원본 프로젝트 자료로 뒷받침되는 RF 및 마이크로파 엔지니어링 서비스입니다.", zh: "按技术领域组织并以原始项目资料支持的射频与微波工程服务。" },
+  engineeringSpecializationAria: { en: "Engineering specialization", fr: "Spécialisation en ingénierie", de: "Engineering-Spezialisierung", es: "Especialización en ingeniería", ja: "エンジニアリング専門領域", ko: "엔지니어링 전문 분야", zh: "工程专业领域" },
+  technicalImageUnavailable: { en: "Technical image unavailable", fr: "Image technique indisponible", de: "Technisches Bild nicht verfügbar", es: "Imagen técnica no disponible", ja: "技術画像を利用できません", ko: "기술 이미지를 사용할 수 없습니다", zh: "技术图片暂不可用" },
+  engineeringProcess: { en: "Engineering process", fr: "Processus d’ingénierie", de: "Engineering-Prozess", es: "Proceso de ingeniería", ja: "エンジニアリングプロセス", ko: "엔지니어링 프로세스", zh: "工程流程" },
+  conceptToProduction: { en: "From concept to production", fr: "Du concept à la production", de: "Vom Konzept zur Produktion", es: "Del concepto a la producción", ja: "構想から製造まで", ko: "개념부터 생산까지", zh: "从概念到生产" },
+  serviceProcessDescription: { en: "The complete process illustration supplied by the published Services entry.", fr: "L’illustration complète du processus fournie par la page Services publiée.", de: "Die vollständige Prozessdarstellung aus dem veröffentlichten Service-Eintrag.", es: "La ilustración completa del proceso incluida en la página de Servicios publicada.", ja: "公開済みサービスページに掲載された工程全体の図です。", ko: "공개된 서비스 항목에서 제공한 전체 프로세스 도식입니다.", zh: "已发布服务条目提供的完整流程图。" },
+  antennaSystems: { en: "Antenna systems", fr: "Systèmes d’antennes", de: "Antennensysteme", es: "Sistemas de antenas", ja: "アンテナシステム", ko: "안테나 시스템", zh: "天线系统" },
+  rfFilters: { en: "RF / mm-wave filters", fr: "Filtres RF / ondes millimétriques", de: "HF- / mmWave-Filter", es: "Filtros RF / mmWave", ja: "RF・ミリ波フィルタ", ko: "RF / 밀리미터파 필터", zh: "射频 / 毫米波滤波器" },
+  phaseShifters: { en: "Phase shifters", fr: "Déphaseurs", de: "Phasenschieber", es: "Desfasadores", ja: "移相器", ko: "위상 천이기", zh: "移相器" },
+  rfAttenuators: { en: "RF attenuators", fr: "Atténuateurs RF", de: "HF-Dämpfungsglieder", es: "Atenuadores RF", ja: "RFアッテネータ", ko: "RF 감쇠기", zh: "射频衰减器" },
+  dividersCouplers: { en: "Power dividers & couplers", fr: "Diviseurs de puissance et coupleurs", de: "Leistungsteiler & Koppler", es: "Divisores de potencia y acopladores", ja: "電力分配器・カプラ", ko: "전력 분배기 및 커플러", zh: "功分器与耦合器" },
+  additionalEngineering: { en: "Additional engineering", fr: "Ingénierie complémentaire", de: "Weitere Engineering-Leistungen", es: "Ingeniería adicional", ja: "その他のエンジニアリング", ko: "추가 엔지니어링", zh: "其他工程服务" },
+  profileBio: { en: "Profile & biography", fr: "Profil et biographie", de: "Profil & Biografie", es: "Perfil y biografía", ja: "プロフィールと経歴", ko: "프로필 및 약력", zh: "个人简介与履历" },
+  viewEntry: { en: "View entry", fr: "Voir l’entrée", de: "Eintrag ansehen", es: "Ver entrada", ja: "項目を見る", ko: "항목 보기", zh: "查看条目" },
+  viewAll: { en: "View all", fr: "Tout voir", de: "Alle ansehen", es: "Ver todo", ja: "すべて見る", ko: "전체 보기", zh: "查看全部" },
+  postsLabel: { en: "Posts", fr: "Publications", de: "Beiträge", es: "Artículos", ja: "記事", ko: "게시글", zh: "文章" },
+  about: { en: "About", fr: "À propos", de: "Über", es: "Acerca de", ja: "概要", ko: "소개", zh: "关于" },
+  contact: { en: "Contact", fr: "Contact", de: "Kontakt", es: "Contacto", ja: "お問い合わせ", ko: "문의", zh: "联系" },
+  downloadHere: { en: "Download here", fr: "Télécharger ici", de: "Hier herunterladen", es: "Descargar aquí", ja: "ダウンロード", ko: "여기에서 다운로드", zh: "点击下载" },
+  noPublishedEntries: { en: "No published entries.", fr: "Aucune entrée publiée.", de: "Keine veröffentlichten Einträge.", es: "No hay entradas publicadas.", ja: "公開済みの項目はありません。", ko: "공개된 항목이 없습니다.", zh: "暂无已发布条目。" },
+  gallery: { en: "Gallery", fr: "Galerie", de: "Galerie", es: "Galería", ja: "ギャラリー", ko: "갤러리", zh: "图集" },
+  topics: { en: "Topics", fr: "Sujets", de: "Themen", es: "Temas", ja: "テーマ", ko: "주제", zh: "主题" },
+  author: { en: "Author", fr: "Auteur", de: "Autor", es: "Autor", ja: "著者", ko: "저자", zh: "作者" },
+  date: { en: "Date", fr: "Date", de: "Datum", es: "Fecha", ja: "日付", ko: "날짜", zh: "日期" },
+  leaveReply: { en: "Leave a reply", fr: "Laisser un commentaire", de: "Antwort hinterlassen", es: "Dejar una respuesta", ja: "コメントを投稿", ko: "답글 남기기", zh: "发表评论" },
+  otherEntries: { en: "Other entries", fr: "Autres entrées", de: "Weitere Einträge", es: "Otras entradas", ja: "その他の記事", ko: "다른 항목", zh: "其他条目" },
+  socialLinks: { en: "Social links", fr: "Réseaux sociaux", de: "Soziale Links", es: "Redes sociales", ja: "ソーシャルリンク", ko: "소셜 링크", zh: "社交链接" },
+  emailAddress: { en: "Your email address", fr: "Votre adresse e-mail", de: "Ihre E-Mail-Adresse", es: "Su correo electrónico", ja: "メールアドレス", ko: "이메일 주소", zh: "您的电子邮箱" },
+  signUp: { en: "Sign up", fr: "S’inscrire", de: "Anmelden", es: "Registrarse", ja: "登録", ko: "가입", zh: "订阅" },
+  searchFacebook: { en: "Find Dr Bulja on Facebook", fr: "Trouver le Dr Bulja sur Facebook", de: "Dr. Bulja auf Facebook finden", es: "Buscar al Dr. Bulja en Facebook", ja: "FacebookでBulja博士を探す", ko: "Facebook에서 불랴 박사 찾기", zh: "在 Facebook 上查找 Bulja 博士" },
+  searchX: { en: "Find Dr Bulja on X", fr: "Trouver le Dr Bulja sur X", de: "Dr. Bulja auf X finden", es: "Buscar al Dr. Bulja en X", ja: "XでBulja博士を探す", ko: "X에서 불랴 박사 찾기", zh: "在 X 上查找 Bulja 博士" },
+  linkedIn: { en: "Dr Bulja on LinkedIn", fr: "Dr Bulja sur LinkedIn", de: "Dr. Bulja auf LinkedIn", es: "Dr. Bulja en LinkedIn", ja: "LinkedInのBulja博士", ko: "LinkedIn의 불랴 박사", zh: "Bulja 博士的 LinkedIn" },
+  newsletterNotice: { en: "Your email app will open. Send the prepared request to ask about updates; this is not an automatic subscription.", fr: "Votre application de messagerie va s’ouvrir. Envoyez la demande préparée pour recevoir des informations ; il ne s’agit pas d’un abonnement automatique.", de: "Ihre E-Mail-App wird geöffnet. Senden Sie die vorbereitete Anfrage für Updates; dies ist kein automatisches Abonnement.", es: "Se abrirá su aplicación de correo. Envíe la solicitud preparada para pedir novedades; no es una suscripción automática.", ja: "メールアプリが開きます。更新情報を希望する旨の作成済みメールを送信してください。自動登録ではありません。", ko: "이메일 앱이 열립니다. 업데이트 요청을 위해 준비된 메일을 보내세요. 자동 구독은 아닙니다.", zh: "电子邮件应用将打开。请发送准备好的请求以咨询更新；这不是自动订阅。" },
+  newsletterSubject: { en: "Scientific journal email updates request", fr: "Demande d’actualités du journal scientifique", de: "Anfrage zu E-Mail-Updates des Wissenschaftsjournals", es: "Solicitud de novedades del diario científico", ja: "科学技術ジャーナル更新情報の希望", ko: "과학 저널 이메일 업데이트 요청", zh: "科学期刊邮件更新请求" },
+  newsletterBody: { en: "Please advise on email updates for this address: {address}", fr: "Merci de m’informer des actualités par e-mail à cette adresse : {address}", de: "Bitte informieren Sie mich über E-Mail-Updates für diese Adresse: {address}", es: "Deseo recibir información sobre novedades en esta dirección: {address}", ja: "次のアドレスへの更新情報についてご案内ください：{address}", ko: "다음 주소로 이메일 업데이트를 안내해 주세요: {address}", zh: "请告知此地址的邮件更新信息：{address}" },
+} as const satisfies Record<string, LocalizedText>;
+
+export type EditorialTextKey = keyof typeof TEXT;
+export const EDITORIAL_TEXT_KEYS = Object.freeze(
+  Object.keys(TEXT) as EditorialTextKey[],
+);
+
+function copyLocale(locale: SiteLocale): EditorialLocale {
+  return locale === "vi" ? "en" : locale;
+}
+
+export function editorialText(
+  locale: SiteLocale,
+  key: EditorialTextKey,
+): string {
+  return TEXT[key][copyLocale(locale)];
+}
+
+export function formatEditorialText(
+  locale: SiteLocale,
+  key: EditorialTextKey,
+  values: Record<string, string | number>,
+): string {
+  return editorialText(locale, key).replace(
+    /\{([a-zA-Z][a-zA-Z0-9]*)\}/g,
+    (match, name: string) => name in values ? String(values[name]) : match,
+  );
+}
+
+export type ArchiveHeroVariant =
+  | "researches"
+  | "patents"
+  | "products"
+  | "tutorials"
+  | "workshops"
+  | "solutions"
+  | "services";
+
+const HERO_KEYS: Record<
+  ArchiveHeroVariant,
+  { title: EditorialTextKey; description: EditorialTextKey }
+> = {
+  researches: { title: "heroResearchesTitle", description: "heroResearchesDescription" },
+  patents: { title: "heroPatentsTitle", description: "heroPatentsDescription" },
+  products: { title: "heroProductsTitle", description: "heroProductsDescription" },
+  tutorials: { title: "heroTutorialsTitle", description: "heroTutorialsDescription" },
+  workshops: { title: "heroWorkshopsTitle", description: "heroWorkshopsDescription" },
+  solutions: { title: "heroSolutionsTitle", description: "heroSolutionsDescription" },
+  services: { title: "heroServicesTitle", description: "heroServicesDescription" },
+};
+
+export function archiveHeroCopyFor(
+  locale: SiteLocale,
+  variant: ArchiveHeroVariant,
+): { headline: string; description: string } {
+  const keys = HERO_KEYS[variant];
+  return {
+    headline: editorialText(locale, keys.title),
+    description: editorialText(locale, keys.description),
+  };
+}

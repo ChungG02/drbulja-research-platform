@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/queries/chatbot/**/*.ts",
+    "src/pages/api/chatbot/**/*.ts",
+    "src/pages/api/internal/chatbot/**/*.ts",
+    ".astro/types.d.ts",
+    "emdash-env.d.ts",
+    "worker-configuration.d.ts"
+  ]
+}

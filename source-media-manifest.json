@@ -1,0 +1,3827 @@
+{
+  "6b4fed928312-phase-shifters-1.jpg": {
+    "provider": "external",
+    "id": "source-6b4fed928312-phase-shifters-1.jpg",
+    "src": "/source-media/6b4fed928312-phase-shifters-1.jpg",
+    "width": 555,
+    "height": 555,
+    "filename": "6b4fed928312-phase-shifters-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "eb197a32d27f-icon1.png": {
+    "provider": "external",
+    "id": "source-eb197a32d27f-icon1.png",
+    "src": "/source-media/eb197a32d27f-icon1.png",
+    "width": 192,
+    "height": 192,
+    "filename": "eb197a32d27f-icon1.png",
+    "mimeType": "image/png"
+  },
+  "9b6985a5223e-icon3.png": {
+    "provider": "external",
+    "id": "source-9b6985a5223e-icon3.png",
+    "src": "/source-media/9b6985a5223e-icon3.png",
+    "width": 192,
+    "height": 192,
+    "filename": "9b6985a5223e-icon3.png",
+    "mimeType": "image/png"
+  },
+  "ddd3672292d0-icon2.png": {
+    "provider": "external",
+    "id": "source-ddd3672292d0-icon2.png",
+    "src": "/source-media/ddd3672292d0-icon2.png",
+    "width": 192,
+    "height": 192,
+    "filename": "ddd3672292d0-icon2.png",
+    "mimeType": "image/png"
+  },
+  "4c4e033f5458-rf-filter-1.jpg": {
+    "provider": "external",
+    "id": "source-4c4e033f5458-rf-filter-1.jpg",
+    "src": "/source-media/4c4e033f5458-rf-filter-1.jpg",
+    "width": 555,
+    "height": 555,
+    "filename": "4c4e033f5458-rf-filter-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "0c48cb725035-avatar.jpg": {
+    "provider": "external",
+    "id": "source-0c48cb725035-avatar.jpg",
+    "src": "/source-media/0c48cb725035-avatar.jpg",
+    "width": 555,
+    "height": 684,
+    "filename": "0c48cb725035-avatar.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f788c99e1eb6-amplifiers-1.jpg": {
+    "provider": "external",
+    "id": "source-f788c99e1eb6-amplifiers-1.jpg",
+    "src": "/source-media/f788c99e1eb6-amplifiers-1.jpg",
+    "width": 555,
+    "height": 555,
+    "filename": "f788c99e1eb6-amplifiers-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "a806f0894a2b-rf-attenuators-1.jpg": {
+    "provider": "external",
+    "id": "source-a806f0894a2b-rf-attenuators-1.jpg",
+    "src": "/source-media/a806f0894a2b-rf-attenuators-1.jpg",
+    "width": 555,
+    "height": 555,
+    "filename": "a806f0894a2b-rf-attenuators-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "1c29a6a70644-reflect-array.jpg": {
+    "provider": "external",
+    "id": "source-1c29a6a70644-reflect-array.jpg",
+    "src": "/source-media/1c29a6a70644-reflect-array.jpg",
+    "width": 555,
+    "height": 555,
+    "filename": "1c29a6a70644-reflect-array.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "6733e6d18d1c-rf-transceivers.jpg": {
+    "provider": "external",
+    "id": "source-6733e6d18d1c-rf-transceivers.jpg",
+    "src": "/source-media/6733e6d18d1c-rf-transceivers.jpg",
+    "width": 555,
+    "height": 555,
+    "filename": "6733e6d18d1c-rf-transceivers.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c6c1e216e4f0-figure-2.jpg": {
+    "provider": "external",
+    "id": "source-c6c1e216e4f0-figure-2.jpg",
+    "src": "/source-media/c6c1e216e4f0-figure-2.jpg",
+    "width": 685,
+    "height": 554,
+    "filename": "c6c1e216e4f0-figure-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "83d48202d508-14.jpg": {
+    "provider": "external",
+    "id": "source-83d48202d508-14.jpg",
+    "src": "/source-media/83d48202d508-14.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "83d48202d508-14.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "8eddcad98f57-fig-1-cross-section-of-tfml.jpg": {
+    "provider": "external",
+    "id": "source-8eddcad98f57-fig-1-cross-section-of-tfml.jpg",
+    "src": "/source-media/8eddcad98f57-fig-1-cross-section-of-tfml.jpg",
+    "width": 400,
+    "height": 322,
+    "filename": "8eddcad98f57-fig-1-cross-section-of-tfml.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "dbb1b7802eed-13.jpg": {
+    "provider": "external",
+    "id": "source-dbb1b7802eed-13.jpg",
+    "src": "/source-media/dbb1b7802eed-13.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "dbb1b7802eed-13.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "dd3e2eebfb57-fig-1-1.jpg": {
+    "provider": "external",
+    "id": "source-dd3e2eebfb57-fig-1-1.jpg",
+    "src": "/source-media/dd3e2eebfb57-fig-1-1.jpg",
+    "width": 700,
+    "height": 443,
+    "filename": "dd3e2eebfb57-fig-1-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "da7ad855f578-12-2.jpg": {
+    "provider": "external",
+    "id": "source-da7ad855f578-12-2.jpg",
+    "src": "/source-media/da7ad855f578-12-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "da7ad855f578-12-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "62e7baa828ff-fig-1.png": {
+    "provider": "external",
+    "id": "source-62e7baa828ff-fig-1.png",
+    "src": "/source-media/62e7baa828ff-fig-1.png",
+    "width": 389,
+    "height": 500,
+    "filename": "62e7baa828ff-fig-1.png",
+    "mimeType": "image/png"
+  },
+  "227ebfd2db89-fig-2-1.png": {
+    "provider": "external",
+    "id": "source-227ebfd2db89-fig-2-1.png",
+    "src": "/source-media/227ebfd2db89-fig-2-1.png",
+    "width": 500,
+    "height": 442,
+    "filename": "227ebfd2db89-fig-2-1.png",
+    "mimeType": "image/png"
+  },
+  "800e1b43e089-11-1.jpg": {
+    "provider": "external",
+    "id": "source-800e1b43e089-11-1.jpg",
+    "src": "/source-media/800e1b43e089-11-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "800e1b43e089-11-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "eb9dac71974e-fig-11.jpg": {
+    "provider": "external",
+    "id": "source-eb9dac71974e-fig-11.jpg",
+    "src": "/source-media/eb9dac71974e-fig-11.jpg",
+    "width": 969,
+    "height": 333,
+    "filename": "eb9dac71974e-fig-11.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b9e10c0d7c36-10.jpg": {
+    "provider": "external",
+    "id": "source-b9e10c0d7c36-10.jpg",
+    "src": "/source-media/b9e10c0d7c36-10.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "b9e10c0d7c36-10.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "956b50ccc7bf-fig-1-manufactured-series-rtps-left-and-parallel-rtps-right.jpg": {
+    "provider": "external",
+    "id": "source-956b50ccc7bf-fig-1-manufactured-series-rtps-left-and-parallel-rtps-right.jpg",
+    "src": "/source-media/956b50ccc7bf-fig-1-manufactured-series-rtps-left-and-parallel-rtps-right.jpg",
+    "width": 738,
+    "height": 304,
+    "filename": "956b50ccc7bf-fig-1-manufactured-series-rtps-left-and-parallel-rtps-right.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "534616c45dfc-9.jpg": {
+    "provider": "external",
+    "id": "source-534616c45dfc-9.jpg",
+    "src": "/source-media/534616c45dfc-9.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "534616c45dfc-9.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "6a352b7cb08b-11.jpg": {
+    "provider": "external",
+    "id": "source-6a352b7cb08b-11.jpg",
+    "src": "/source-media/6a352b7cb08b-11.jpg",
+    "width": 540,
+    "height": 387,
+    "filename": "6a352b7cb08b-11.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "a4dc8ec5c183-fig-1-structure-of-new-high-dielectric-tunability-ec-cell.jpg": {
+    "provider": "external",
+    "id": "source-a4dc8ec5c183-fig-1-structure-of-new-high-dielectric-tunability-ec-cell.jpg",
+    "src": "/source-media/a4dc8ec5c183-fig-1-structure-of-new-high-dielectric-tunability-ec-cell.jpg",
+    "width": 685,
+    "height": 654,
+    "filename": "a4dc8ec5c183-fig-1-structure-of-new-high-dielectric-tunability-ec-cell.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "fafc67898e08-8.jpg": {
+    "provider": "external",
+    "id": "source-fafc67898e08-8.jpg",
+    "src": "/source-media/fafc67898e08-8.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "fafc67898e08-8.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "15e064beee23-12.jpg": {
+    "provider": "external",
+    "id": "source-15e064beee23-12.jpg",
+    "src": "/source-media/15e064beee23-12.jpg",
+    "width": 502,
+    "height": 382,
+    "filename": "15e064beee23-12.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "856f99131d17-ab.jpg": {
+    "provider": "external",
+    "id": "source-856f99131d17-ab.jpg",
+    "src": "/source-media/856f99131d17-ab.jpg",
+    "width": 1350,
+    "height": 1016,
+    "filename": "856f99131d17-ab.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "3056c8da4ff6-1.jpg": {
+    "provider": "external",
+    "id": "source-3056c8da4ff6-1.jpg",
+    "src": "/source-media/3056c8da4ff6-1.jpg",
+    "width": 1650,
+    "height": 977,
+    "filename": "3056c8da4ff6-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "2ef5659c3cd6-7.jpg": {
+    "provider": "external",
+    "id": "source-2ef5659c3cd6-7.jpg",
+    "src": "/source-media/2ef5659c3cd6-7.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "2ef5659c3cd6-7.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "af5a4ddafcea-fig-1-structure-of-standard-ec-cell.jpg": {
+    "provider": "external",
+    "id": "source-af5a4ddafcea-fig-1-structure-of-standard-ec-cell.jpg",
+    "src": "/source-media/af5a4ddafcea-fig-1-structure-of-standard-ec-cell.jpg",
+    "width": 1050,
+    "height": 470,
+    "filename": "af5a4ddafcea-fig-1-structure-of-standard-ec-cell.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "e5ea86257590-6.jpg": {
+    "provider": "external",
+    "id": "source-e5ea86257590-6.jpg",
+    "src": "/source-media/e5ea86257590-6.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "e5ea86257590-6.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "ef4f17bd18dd-15-2.jpg": {
+    "provider": "external",
+    "id": "source-ef4f17bd18dd-15-2.jpg",
+    "src": "/source-media/ef4f17bd18dd-15-2.jpg",
+    "width": 468,
+    "height": 243,
+    "filename": "ef4f17bd18dd-15-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b37af441bc6e-5.jpg": {
+    "provider": "external",
+    "id": "source-b37af441bc6e-5.jpg",
+    "src": "/source-media/b37af441bc6e-5.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "b37af441bc6e-5.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "52fb912dcc55-16.jpg": {
+    "provider": "external",
+    "id": "source-52fb912dcc55-16.jpg",
+    "src": "/source-media/52fb912dcc55-16.jpg",
+    "width": 610,
+    "height": 280,
+    "filename": "52fb912dcc55-16.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "1cf4a25e3238-4.jpg": {
+    "provider": "external",
+    "id": "source-1cf4a25e3238-4.jpg",
+    "src": "/source-media/1cf4a25e3238-4.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "1cf4a25e3238-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "50ed02489aa8-fig-1-circuit-for-proposed-a-second-order-reflective-type-absorptive-filter-and-b-third-order-reflective-type-absorptive-filter.jpg": {
+    "provider": "external",
+    "id": "source-50ed02489aa8-fig-1-circuit-for-proposed-a-second-order-reflective-type-absorptive-filter-and-b-third-order-reflective-type-absorptive-filter.jpg",
+    "src": "/source-media/50ed02489aa8-fig-1-circuit-for-proposed-a-second-order-reflective-type-absorptive-filter-and-b-third-order-reflective-type-absorptive-filter.jpg",
+    "width": 1800,
+    "height": 1271,
+    "filename": "50ed02489aa8-fig-1-circuit-for-proposed-a-second-order-reflective-type-absorptive-filter-and-b-third-order-reflective-type-absorptive-filter.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "784de6fac7ca-3.jpg": {
+    "provider": "external",
+    "id": "source-784de6fac7ca-3.jpg",
+    "src": "/source-media/784de6fac7ca-3.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "784de6fac7ca-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "7e5a8feb690b-18.jpg": {
+    "provider": "external",
+    "id": "source-7e5a8feb690b-18.jpg",
+    "src": "/source-media/7e5a8feb690b-18.jpg",
+    "width": 609,
+    "height": 379,
+    "filename": "7e5a8feb690b-18.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f863b62efa76-2.jpg": {
+    "provider": "external",
+    "id": "source-f863b62efa76-2.jpg",
+    "src": "/source-media/f863b62efa76-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "f863b62efa76-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "5fb9f3e6d85a-123.jpg": {
+    "provider": "external",
+    "id": "source-5fb9f3e6d85a-123.jpg",
+    "src": "/source-media/5fb9f3e6d85a-123.jpg",
+    "width": 927,
+    "height": 397,
+    "filename": "5fb9f3e6d85a-123.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "adb47e895692-123-1.jpg": {
+    "provider": "external",
+    "id": "source-adb47e895692-123-1.jpg",
+    "src": "/source-media/adb47e895692-123-1.jpg",
+    "width": 927,
+    "height": 397,
+    "filename": "adb47e895692-123-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "fb9da87321ba-13.jpg": {
+    "provider": "external",
+    "id": "source-fb9da87321ba-13.jpg",
+    "src": "/source-media/fb9da87321ba-13.jpg",
+    "width": 595,
+    "height": 312,
+    "filename": "fb9da87321ba-13.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "6b4a55e3cb51-19.jpg": {
+    "provider": "external",
+    "id": "source-6b4a55e3cb51-19.jpg",
+    "src": "/source-media/6b4a55e3cb51-19.jpg",
+    "width": 544,
+    "height": 447,
+    "filename": "6b4a55e3cb51-19.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d5fd6425daed-30.jpg": {
+    "provider": "external",
+    "id": "source-d5fd6425daed-30.jpg",
+    "src": "/source-media/d5fd6425daed-30.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "d5fd6425daed-30.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "6504d9520b27-15.jpg": {
+    "provider": "external",
+    "id": "source-6504d9520b27-15.jpg",
+    "src": "/source-media/6504d9520b27-15.jpg",
+    "width": 624,
+    "height": 460,
+    "filename": "6504d9520b27-15.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "761311332031-111.jpg": {
+    "provider": "external",
+    "id": "source-761311332031-111.jpg",
+    "src": "/source-media/761311332031-111.jpg",
+    "width": 318,
+    "height": 295,
+    "filename": "761311332031-111.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "263ba80abf47-29.jpg": {
+    "provider": "external",
+    "id": "source-263ba80abf47-29.jpg",
+    "src": "/source-media/263ba80abf47-29.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "263ba80abf47-29.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "dfd593e2a10b-112.jpg": {
+    "provider": "external",
+    "id": "source-dfd593e2a10b-112.jpg",
+    "src": "/source-media/dfd593e2a10b-112.jpg",
+    "width": 589,
+    "height": 547,
+    "filename": "dfd593e2a10b-112.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "4998841a13d3-28.jpg": {
+    "provider": "external",
+    "id": "source-4998841a13d3-28.jpg",
+    "src": "/source-media/4998841a13d3-28.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "4998841a13d3-28.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "27f632083e39-fig-1-2.jpg": {
+    "provider": "external",
+    "id": "source-27f632083e39-fig-1-2.jpg",
+    "src": "/source-media/27f632083e39-fig-1-2.jpg",
+    "width": 973,
+    "height": 451,
+    "filename": "27f632083e39-fig-1-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "1e40f376b91e-26.jpg": {
+    "provider": "external",
+    "id": "source-1e40f376b91e-26.jpg",
+    "src": "/source-media/1e40f376b91e-26.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "1e40f376b91e-26.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "bc78551cac22-fig-11-1.jpg": {
+    "provider": "external",
+    "id": "source-bc78551cac22-fig-11-1.jpg",
+    "src": "/source-media/bc78551cac22-fig-11-1.jpg",
+    "width": 508,
+    "height": 348,
+    "filename": "bc78551cac22-fig-11-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "453563743382-25.jpg": {
+    "provider": "external",
+    "id": "source-453563743382-25.jpg",
+    "src": "/source-media/453563743382-25.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "453563743382-25.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "226eda09a356-fig12.jpg": {
+    "provider": "external",
+    "id": "source-226eda09a356-fig12.jpg",
+    "src": "/source-media/226eda09a356-fig12.jpg",
+    "width": 694,
+    "height": 442,
+    "filename": "226eda09a356-fig12.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "1370ae67d85b-b-1.jpg": {
+    "provider": "external",
+    "id": "source-1370ae67d85b-b-1.jpg",
+    "src": "/source-media/1370ae67d85b-b-1.jpg",
+    "width": 748,
+    "height": 622,
+    "filename": "1370ae67d85b-b-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "5cfb7c688bcd-a-1.jpg": {
+    "provider": "external",
+    "id": "source-5cfb7c688bcd-a-1.jpg",
+    "src": "/source-media/5cfb7c688bcd-a-1.jpg",
+    "width": 714,
+    "height": 580,
+    "filename": "5cfb7c688bcd-a-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "623971f2021d-24.jpg": {
+    "provider": "external",
+    "id": "source-623971f2021d-24.jpg",
+    "src": "/source-media/623971f2021d-24.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "623971f2021d-24.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "2b1d1f465289-14-1.jpg": {
+    "provider": "external",
+    "id": "source-2b1d1f465289-14-1.jpg",
+    "src": "/source-media/2b1d1f465289-14-1.jpg",
+    "width": 993,
+    "height": 388,
+    "filename": "2b1d1f465289-14-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "fcfb83163c5b-23.jpg": {
+    "provider": "external",
+    "id": "source-fcfb83163c5b-23.jpg",
+    "src": "/source-media/fcfb83163c5b-23.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "fcfb83163c5b-23.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c361ac55c67a-15-1.jpg": {
+    "provider": "external",
+    "id": "source-c361ac55c67a-15-1.jpg",
+    "src": "/source-media/c361ac55c67a-15-1.jpg",
+    "width": 1090,
+    "height": 503,
+    "filename": "c361ac55c67a-15-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "332cee1eae7f-22.jpg": {
+    "provider": "external",
+    "id": "source-332cee1eae7f-22.jpg",
+    "src": "/source-media/332cee1eae7f-22.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "332cee1eae7f-22.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d4d958d11118-17.jpg": {
+    "provider": "external",
+    "id": "source-d4d958d11118-17.jpg",
+    "src": "/source-media/d4d958d11118-17.jpg",
+    "width": 639,
+    "height": 355,
+    "filename": "d4d958d11118-17.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "6af98bf19ffd-21.jpg": {
+    "provider": "external",
+    "id": "source-6af98bf19ffd-21.jpg",
+    "src": "/source-media/6af98bf19ffd-21.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "6af98bf19ffd-21.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d3669a582ef7-fig-1.jpg": {
+    "provider": "external",
+    "id": "source-d3669a582ef7-fig-1.jpg",
+    "src": "/source-media/d3669a582ef7-fig-1.jpg",
+    "width": 986,
+    "height": 323,
+    "filename": "d3669a582ef7-fig-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "32a27d6143ca-19-1.jpg": {
+    "provider": "external",
+    "id": "source-32a27d6143ca-19-1.jpg",
+    "src": "/source-media/32a27d6143ca-19-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "32a27d6143ca-19-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d0d8fef2e5a5-fig-12.jpg": {
+    "provider": "external",
+    "id": "source-d0d8fef2e5a5-fig-12.jpg",
+    "src": "/source-media/d0d8fef2e5a5-fig-12.jpg",
+    "width": 541,
+    "height": 559,
+    "filename": "d0d8fef2e5a5-fig-12.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "3d868e54b15a-18-1.jpg": {
+    "provider": "external",
+    "id": "source-3d868e54b15a-18-1.jpg",
+    "src": "/source-media/3d868e54b15a-18-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "3d868e54b15a-18-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "757968400839-12.jpg": {
+    "provider": "external",
+    "id": "source-757968400839-12.jpg",
+    "src": "/source-media/757968400839-12.jpg",
+    "width": 958,
+    "height": 323,
+    "filename": "757968400839-12.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "361611db5d79-17-2.jpg": {
+    "provider": "external",
+    "id": "source-361611db5d79-17-2.jpg",
+    "src": "/source-media/361611db5d79-17-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "361611db5d79-17-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "a1c3760d8569-133.jpg": {
+    "provider": "external",
+    "id": "source-a1c3760d8569-133.jpg",
+    "src": "/source-media/a1c3760d8569-133.jpg",
+    "width": 880,
+    "height": 358,
+    "filename": "a1c3760d8569-133.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c104ba849fa7-16-2.jpg": {
+    "provider": "external",
+    "id": "source-c104ba849fa7-16-2.jpg",
+    "src": "/source-media/c104ba849fa7-16-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "c104ba849fa7-16-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b7b7dad8ffa7-14.jpg": {
+    "provider": "external",
+    "id": "source-b7b7dad8ffa7-14.jpg",
+    "src": "/source-media/b7b7dad8ffa7-14.jpg",
+    "width": 940,
+    "height": 369,
+    "filename": "b7b7dad8ffa7-14.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "ae3d52913680-15-2.jpg": {
+    "provider": "external",
+    "id": "source-ae3d52913680-15-2.jpg",
+    "src": "/source-media/ae3d52913680-15-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "ae3d52913680-15-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "5eea505c3b4c-15.jpg": {
+    "provider": "external",
+    "id": "source-5eea505c3b4c-15.jpg",
+    "src": "/source-media/5eea505c3b4c-15.jpg",
+    "width": 438,
+    "height": 627,
+    "filename": "5eea505c3b4c-15.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "19862c6f4d8b-16.jpg": {
+    "provider": "external",
+    "id": "source-19862c6f4d8b-16.jpg",
+    "src": "/source-media/19862c6f4d8b-16.jpg",
+    "width": 505,
+    "height": 592,
+    "filename": "19862c6f4d8b-16.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "8585bfedee17-14-2.jpg": {
+    "provider": "external",
+    "id": "source-8585bfedee17-14-2.jpg",
+    "src": "/source-media/8585bfedee17-14-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "8585bfedee17-14-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "9786dba9c610-18.jpg": {
+    "provider": "external",
+    "id": "source-9786dba9c610-18.jpg",
+    "src": "/source-media/9786dba9c610-18.jpg",
+    "width": 553,
+    "height": 700,
+    "filename": "9786dba9c610-18.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d1f41b8c493b-17.jpg": {
+    "provider": "external",
+    "id": "source-d1f41b8c493b-17.jpg",
+    "src": "/source-media/d1f41b8c493b-17.jpg",
+    "width": 475,
+    "height": 589,
+    "filename": "d1f41b8c493b-17.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "bee741af3051-12-2.jpg": {
+    "provider": "external",
+    "id": "source-bee741af3051-12-2.jpg",
+    "src": "/source-media/bee741af3051-12-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "bee741af3051-12-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "048c404a21e2-19.jpg": {
+    "provider": "external",
+    "id": "source-048c404a21e2-19.jpg",
+    "src": "/source-media/048c404a21e2-19.jpg",
+    "width": 951,
+    "height": 363,
+    "filename": "048c404a21e2-19.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "15c1573b3726-21.jpg": {
+    "provider": "external",
+    "id": "source-15c1573b3726-21.jpg",
+    "src": "/source-media/15c1573b3726-21.jpg",
+    "width": 939,
+    "height": 310,
+    "filename": "15c1573b3726-21.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "241d28616f67-11.jpg": {
+    "provider": "external",
+    "id": "source-241d28616f67-11.jpg",
+    "src": "/source-media/241d28616f67-11.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "241d28616f67-11.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "80cc9f807bbc-fig-1-1.jpg": {
+    "provider": "external",
+    "id": "source-80cc9f807bbc-fig-1-1.jpg",
+    "src": "/source-media/80cc9f807bbc-fig-1-1.jpg",
+    "width": 981,
+    "height": 284,
+    "filename": "80cc9f807bbc-fig-1-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "fd85d3c0e5a1-9.jpg": {
+    "provider": "external",
+    "id": "source-fd85d3c0e5a1-9.jpg",
+    "src": "/source-media/fd85d3c0e5a1-9.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "fd85d3c0e5a1-9.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "1fe2f2abaa06-22.jpg": {
+    "provider": "external",
+    "id": "source-1fe2f2abaa06-22.jpg",
+    "src": "/source-media/1fe2f2abaa06-22.jpg",
+    "width": 948,
+    "height": 280,
+    "filename": "1fe2f2abaa06-22.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f3ed1f3db528-8-1.jpg": {
+    "provider": "external",
+    "id": "source-f3ed1f3db528-8-1.jpg",
+    "src": "/source-media/f3ed1f3db528-8-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "f3ed1f3db528-8-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c356c97fb4f6-23.jpg": {
+    "provider": "external",
+    "id": "source-c356c97fb4f6-23.jpg",
+    "src": "/source-media/c356c97fb4f6-23.jpg",
+    "width": 972,
+    "height": 300,
+    "filename": "c356c97fb4f6-23.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "726d498efc29-7.jpg": {
+    "provider": "external",
+    "id": "source-726d498efc29-7.jpg",
+    "src": "/source-media/726d498efc29-7.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "726d498efc29-7.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f47729b604c2-fig-12-1.jpg": {
+    "provider": "external",
+    "id": "source-f47729b604c2-fig-12-1.jpg",
+    "src": "/source-media/f47729b604c2-fig-12-1.jpg",
+    "width": 927,
+    "height": 286,
+    "filename": "f47729b604c2-fig-12-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "116e88c59ffa-6.jpg": {
+    "provider": "external",
+    "id": "source-116e88c59ffa-6.jpg",
+    "src": "/source-media/116e88c59ffa-6.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "116e88c59ffa-6.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "e476b80a21d3-fig-13.jpg": {
+    "provider": "external",
+    "id": "source-e476b80a21d3-fig-13.jpg",
+    "src": "/source-media/e476b80a21d3-fig-13.jpg",
+    "width": 981,
+    "height": 360,
+    "filename": "e476b80a21d3-fig-13.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "878753134a11-5.jpg": {
+    "provider": "external",
+    "id": "source-878753134a11-5.jpg",
+    "src": "/source-media/878753134a11-5.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "878753134a11-5.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f59ef31b7012-fig-1-2.jpg": {
+    "provider": "external",
+    "id": "source-f59ef31b7012-fig-1-2.jpg",
+    "src": "/source-media/f59ef31b7012-fig-1-2.jpg",
+    "width": 993,
+    "height": 255,
+    "filename": "f59ef31b7012-fig-1-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b2a563c384e5-4-1.jpg": {
+    "provider": "external",
+    "id": "source-b2a563c384e5-4-1.jpg",
+    "src": "/source-media/b2a563c384e5-4-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "b2a563c384e5-4-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "2b39a7fac90b-fig-12-2.jpg": {
+    "provider": "external",
+    "id": "source-2b39a7fac90b-fig-12-2.jpg",
+    "src": "/source-media/2b39a7fac90b-fig-12-2.jpg",
+    "width": 949,
+    "height": 417,
+    "filename": "2b39a7fac90b-fig-12-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "bb8accb0d5dc-3.jpg": {
+    "provider": "external",
+    "id": "source-bb8accb0d5dc-3.jpg",
+    "src": "/source-media/bb8accb0d5dc-3.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "bb8accb0d5dc-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "77c6cc4a1d68-fig13.jpg": {
+    "provider": "external",
+    "id": "source-77c6cc4a1d68-fig13.jpg",
+    "src": "/source-media/77c6cc4a1d68-fig13.jpg",
+    "width": 947,
+    "height": 312,
+    "filename": "77c6cc4a1d68-fig13.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "be0f35efc414-2.jpg": {
+    "provider": "external",
+    "id": "source-be0f35efc414-2.jpg",
+    "src": "/source-media/be0f35efc414-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "be0f35efc414-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "9ff126ee02a9-12-1.jpg": {
+    "provider": "external",
+    "id": "source-9ff126ee02a9-12-1.jpg",
+    "src": "/source-media/9ff126ee02a9-12-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "9ff126ee02a9-12-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c191141341a6-fig-16.jpg": {
+    "provider": "external",
+    "id": "source-c191141341a6-fig-16.jpg",
+    "src": "/source-media/c191141341a6-fig-16.jpg",
+    "width": 762,
+    "height": 472,
+    "filename": "c191141341a6-fig-16.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "464fbd006c8b-1-2.jpg": {
+    "provider": "external",
+    "id": "source-464fbd006c8b-1-2.jpg",
+    "src": "/source-media/464fbd006c8b-1-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "464fbd006c8b-1-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b6e8edbc3ebe-fig-17.jpg": {
+    "provider": "external",
+    "id": "source-b6e8edbc3ebe-fig-17.jpg",
+    "src": "/source-media/b6e8edbc3ebe-fig-17.jpg",
+    "width": 947,
+    "height": 312,
+    "filename": "b6e8edbc3ebe-fig-17.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b709f4a44d74-1-1.jpg": {
+    "provider": "external",
+    "id": "source-b709f4a44d74-1-1.jpg",
+    "src": "/source-media/b709f4a44d74-1-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "b709f4a44d74-1-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "04a100fb57fe-fig-1-3.jpg": {
+    "provider": "external",
+    "id": "source-04a100fb57fe-fig-1-3.jpg",
+    "src": "/source-media/04a100fb57fe-fig-1-3.jpg",
+    "width": 678,
+    "height": 709,
+    "filename": "04a100fb57fe-fig-1-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "ef243d34dc80-27.jpg": {
+    "provider": "external",
+    "id": "source-ef243d34dc80-27.jpg",
+    "src": "/source-media/ef243d34dc80-27.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "ef243d34dc80-27.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "a021684852a1-fig-2.jpg": {
+    "provider": "external",
+    "id": "source-a021684852a1-fig-2.jpg",
+    "src": "/source-media/a021684852a1-fig-2.jpg",
+    "width": 931,
+    "height": 660,
+    "filename": "a021684852a1-fig-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "8561eb85e515-26.jpg": {
+    "provider": "external",
+    "id": "source-8561eb85e515-26.jpg",
+    "src": "/source-media/8561eb85e515-26.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "8561eb85e515-26.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "a43f9a175880-fig-3.jpg": {
+    "provider": "external",
+    "id": "source-a43f9a175880-fig-3.jpg",
+    "src": "/source-media/a43f9a175880-fig-3.jpg",
+    "width": 600,
+    "height": 645,
+    "filename": "a43f9a175880-fig-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "025392919333-25.jpg": {
+    "provider": "external",
+    "id": "source-025392919333-25.jpg",
+    "src": "/source-media/025392919333-25.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "025392919333-25.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "5c3de721584c-fig-4.jpg": {
+    "provider": "external",
+    "id": "source-5c3de721584c-fig-4.jpg",
+    "src": "/source-media/5c3de721584c-fig-4.jpg",
+    "width": 757,
+    "height": 367,
+    "filename": "5c3de721584c-fig-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f98e48251285-24.jpg": {
+    "provider": "external",
+    "id": "source-f98e48251285-24.jpg",
+    "src": "/source-media/f98e48251285-24.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "f98e48251285-24.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "de37b65753dd-fig-3-1.jpg": {
+    "provider": "external",
+    "id": "source-de37b65753dd-fig-3-1.jpg",
+    "src": "/source-media/de37b65753dd-fig-3-1.jpg",
+    "width": 681,
+    "height": 703,
+    "filename": "de37b65753dd-fig-3-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "854b1d2413ae-22-1.jpg": {
+    "provider": "external",
+    "id": "source-854b1d2413ae-22-1.jpg",
+    "src": "/source-media/854b1d2413ae-22-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "854b1d2413ae-22-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "32b910a61899-fig-1-view-of-proposed-hourglass-resonator.jpg": {
+    "provider": "external",
+    "id": "source-32b910a61899-fig-1-view-of-proposed-hourglass-resonator.jpg",
+    "src": "/source-media/32b910a61899-fig-1-view-of-proposed-hourglass-resonator.jpg",
+    "width": 300,
+    "height": 388,
+    "filename": "32b910a61899-fig-1-view-of-proposed-hourglass-resonator.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "73e9223ec746-21.jpg": {
+    "provider": "external",
+    "id": "source-73e9223ec746-21.jpg",
+    "src": "/source-media/73e9223ec746-21.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "73e9223ec746-21.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b3a5401bb0d7-fig-1-one-realisation-of-feed-forward-filter.jpg": {
+    "provider": "external",
+    "id": "source-b3a5401bb0d7-fig-1-one-realisation-of-feed-forward-filter.jpg",
+    "src": "/source-media/b3a5401bb0d7-fig-1-one-realisation-of-feed-forward-filter.jpg",
+    "width": 673,
+    "height": 333,
+    "filename": "b3a5401bb0d7-fig-1-one-realisation-of-feed-forward-filter.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "1ac6fd4ce6c2-20.jpg": {
+    "provider": "external",
+    "id": "source-1ac6fd4ce6c2-20.jpg",
+    "src": "/source-media/1ac6fd4ce6c2-20.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "1ac6fd4ce6c2-20.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "ccf8769b32bb-fig-1-rf-measurement-ec-cell-a-perspective-view-and-b-top-view-not-to-scale.jpg": {
+    "provider": "external",
+    "id": "source-ccf8769b32bb-fig-1-rf-measurement-ec-cell-a-perspective-view-and-b-top-view-not-to-scale.jpg",
+    "src": "/source-media/ccf8769b32bb-fig-1-rf-measurement-ec-cell-a-perspective-view-and-b-top-view-not-to-scale.jpg",
+    "width": 979,
+    "height": 679,
+    "filename": "ccf8769b32bb-fig-1-rf-measurement-ec-cell-a-perspective-view-and-b-top-view-not-to-scale.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "4cdd28c75ac6-19.jpg": {
+    "provider": "external",
+    "id": "source-4cdd28c75ac6-19.jpg",
+    "src": "/source-media/4cdd28c75ac6-19.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "4cdd28c75ac6-19.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "80c6b6a233ec-fig-2-close-up-view-of-microstrip-line-substrate.jpg": {
+    "provider": "external",
+    "id": "source-80c6b6a233ec-fig-2-close-up-view-of-microstrip-line-substrate.jpg",
+    "src": "/source-media/80c6b6a233ec-fig-2-close-up-view-of-microstrip-line-substrate.jpg",
+    "width": 804,
+    "height": 717,
+    "filename": "80c6b6a233ec-fig-2-close-up-view-of-microstrip-line-substrate.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "feee540f3ff6-fig-2-close-up-view-of-microstrip-line-substrate-1.jpg": {
+    "provider": "external",
+    "id": "source-feee540f3ff6-fig-2-close-up-view-of-microstrip-line-substrate-1.jpg",
+    "src": "/source-media/feee540f3ff6-fig-2-close-up-view-of-microstrip-line-substrate-1.jpg",
+    "width": 546,
+    "height": 313,
+    "filename": "feee540f3ff6-fig-2-close-up-view-of-microstrip-line-substrate-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "cf754c036637-17.jpg": {
+    "provider": "external",
+    "id": "source-cf754c036637-17.jpg",
+    "src": "/source-media/cf754c036637-17.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "cf754c036637-17.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c3d839157ae6-figure-2-basic-structure-of-new-proposed-ec-cell.jpg": {
+    "provider": "external",
+    "id": "source-c3d839157ae6-figure-2-basic-structure-of-new-proposed-ec-cell.jpg",
+    "src": "/source-media/c3d839157ae6-figure-2-basic-structure-of-new-proposed-ec-cell.jpg",
+    "width": 726,
+    "height": 265,
+    "filename": "c3d839157ae6-figure-2-basic-structure-of-new-proposed-ec-cell.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "e31a3f9ea0bf-16.jpg": {
+    "provider": "external",
+    "id": "source-e31a3f9ea0bf-16.jpg",
+    "src": "/source-media/e31a3f9ea0bf-16.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "e31a3f9ea0bf-16.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "06436732bc7c-fig-1-illustration-of-a-circuit-created-by-2d-programmable-surface.jpg": {
+    "provider": "external",
+    "id": "source-06436732bc7c-fig-1-illustration-of-a-circuit-created-by-2d-programmable-surface.jpg",
+    "src": "/source-media/06436732bc7c-fig-1-illustration-of-a-circuit-created-by-2d-programmable-surface.jpg",
+    "width": 771,
+    "height": 394,
+    "filename": "06436732bc7c-fig-1-illustration-of-a-circuit-created-by-2d-programmable-surface.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "9c6cf515833b-fig-2-illustration-of-a-circuit-created-by-3d-programmable-volume.jpg": {
+    "provider": "external",
+    "id": "source-9c6cf515833b-fig-2-illustration-of-a-circuit-created-by-3d-programmable-volume.jpg",
+    "src": "/source-media/9c6cf515833b-fig-2-illustration-of-a-circuit-created-by-3d-programmable-volume.jpg",
+    "width": 856,
+    "height": 471,
+    "filename": "9c6cf515833b-fig-2-illustration-of-a-circuit-created-by-3d-programmable-volume.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f57253eafaa1-15.jpg": {
+    "provider": "external",
+    "id": "source-f57253eafaa1-15.jpg",
+    "src": "/source-media/f57253eafaa1-15.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "f57253eafaa1-15.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "8a55c227a4ef-fig-1-an-example-of-a-distributed-mini-coaxial-resonator-with-individual-resonator-elements-arranged-in-a-folded-fashion.jpg": {
+    "provider": "external",
+    "id": "source-8a55c227a4ef-fig-1-an-example-of-a-distributed-mini-coaxial-resonator-with-individual-resonator-elements-arranged-in-a-folded-fashion.jpg",
+    "src": "/source-media/8a55c227a4ef-fig-1-an-example-of-a-distributed-mini-coaxial-resonator-with-individual-resonator-elements-arranged-in-a-folded-fashion.jpg",
+    "width": 937,
+    "height": 397,
+    "filename": "8a55c227a4ef-fig-1-an-example-of-a-distributed-mini-coaxial-resonator-with-individual-resonator-elements-arranged-in-a-folded-fashion.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d0b17d4a1f93-14-1.jpg": {
+    "provider": "external",
+    "id": "source-d0b17d4a1f93-14-1.jpg",
+    "src": "/source-media/d0b17d4a1f93-14-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "d0b17d4a1f93-14-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b96523ad87c3-fig-1-a-cross-section-of-possible-realisation-of-a-transparent-3-pole-rf-filter-using-multi-layered-dielectrics-and-b-implementation-of-transparent-3-pole-filter-perspective-view.jpg": {
+    "provider": "external",
+    "id": "source-b96523ad87c3-fig-1-a-cross-section-of-possible-realisation-of-a-transparent-3-pole-rf-filter-using-multi-layered-dielectrics-and-b-implementation-of-transparent-3-pole-filter-perspective-view.jpg",
+    "src": "/source-media/b96523ad87c3-fig-1-a-cross-section-of-possible-realisation-of-a-transparent-3-pole-rf-filter-using-multi-layered-dielectrics-and-b-implementation-of-transparent-3-pole-filter-perspective-view.jpg",
+    "width": 1009,
+    "height": 730,
+    "filename": "b96523ad87c3-fig-1-a-cross-section-of-possible-realisation-of-a-transparent-3-pole-rf-filter-using-multi-layered-dielectrics-and-b-implementation-of-transparent-3-pole-filter-perspective-view.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "83f2b1e5359a-12.jpg": {
+    "provider": "external",
+    "id": "source-83f2b1e5359a-12.jpg",
+    "src": "/source-media/83f2b1e5359a-12.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "83f2b1e5359a-12.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "e097119b7a3e-fig-1-topology-of-the-ec-based-aperture-coupled-reflectarray-unit-cell-not-to-scale.jpg": {
+    "provider": "external",
+    "id": "source-e097119b7a3e-fig-1-topology-of-the-ec-based-aperture-coupled-reflectarray-unit-cell-not-to-scale.jpg",
+    "src": "/source-media/e097119b7a3e-fig-1-topology-of-the-ec-based-aperture-coupled-reflectarray-unit-cell-not-to-scale.jpg",
+    "width": 775,
+    "height": 706,
+    "filename": "e097119b7a3e-fig-1-topology-of-the-ec-based-aperture-coupled-reflectarray-unit-cell-not-to-scale.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d4ef738b3907-11.jpg": {
+    "provider": "external",
+    "id": "source-d4ef738b3907-11.jpg",
+    "src": "/source-media/d4ef738b3907-11.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "d4ef738b3907-11.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "8a3519ad22f5-figure-1-multi-layer-pcb-implementation.jpg": {
+    "provider": "external",
+    "id": "source-8a3519ad22f5-figure-1-multi-layer-pcb-implementation.jpg",
+    "src": "/source-media/8a3519ad22f5-figure-1-multi-layer-pcb-implementation.jpg",
+    "width": 678,
+    "height": 748,
+    "filename": "8a3519ad22f5-figure-1-multi-layer-pcb-implementation.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "843947469525-9-2.jpg": {
+    "provider": "external",
+    "id": "source-843947469525-9-2.jpg",
+    "src": "/source-media/843947469525-9-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "843947469525-9-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "02034b660b3f-fig-1-generic-high-frequency-phase-shifter-in-reflective-type-configuration-1.jpg": {
+    "provider": "external",
+    "id": "source-02034b660b3f-fig-1-generic-high-frequency-phase-shifter-in-reflective-type-configuration-1.jpg",
+    "src": "/source-media/02034b660b3f-fig-1-generic-high-frequency-phase-shifter-in-reflective-type-configuration-1.jpg",
+    "width": 613,
+    "height": 373,
+    "filename": "02034b660b3f-fig-1-generic-high-frequency-phase-shifter-in-reflective-type-configuration-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "da34da6144a9-8-1.jpg": {
+    "provider": "external",
+    "id": "source-da34da6144a9-8-1.jpg",
+    "src": "/source-media/da34da6144a9-8-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "da34da6144a9-8-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "318497553774-fig-1-multi-carrier-up-to-5-in-above-figure-and-single-baseband-signal-transceiver-chain.jpg": {
+    "provider": "external",
+    "id": "source-318497553774-fig-1-multi-carrier-up-to-5-in-above-figure-and-single-baseband-signal-transceiver-chain.jpg",
+    "src": "/source-media/318497553774-fig-1-multi-carrier-up-to-5-in-above-figure-and-single-baseband-signal-transceiver-chain.jpg",
+    "width": 937,
+    "height": 661,
+    "filename": "318497553774-fig-1-multi-carrier-up-to-5-in-above-figure-and-single-baseband-signal-transceiver-chain.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "6a4adaf10eb0-7-1.jpg": {
+    "provider": "external",
+    "id": "source-6a4adaf10eb0-7-1.jpg",
+    "src": "/source-media/6a4adaf10eb0-7-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "6a4adaf10eb0-7-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "dff8a0128db5-figure-1-pcb-waveguide-transitions.jpg": {
+    "provider": "external",
+    "id": "source-dff8a0128db5-figure-1-pcb-waveguide-transitions.jpg",
+    "src": "/source-media/dff8a0128db5-figure-1-pcb-waveguide-transitions.jpg",
+    "width": 906,
+    "height": 522,
+    "filename": "dff8a0128db5-figure-1-pcb-waveguide-transitions.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "300e78bbc3ae-6.jpg": {
+    "provider": "external",
+    "id": "source-300e78bbc3ae-6.jpg",
+    "src": "/source-media/300e78bbc3ae-6.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "300e78bbc3ae-6.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "af9f280a493f-fig-1-block-diagram-of-the-modified-bfn-with-reduced-number-of-feeding-elements.jpg": {
+    "provider": "external",
+    "id": "source-af9f280a493f-fig-1-block-diagram-of-the-modified-bfn-with-reduced-number-of-feeding-elements.jpg",
+    "src": "/source-media/af9f280a493f-fig-1-block-diagram-of-the-modified-bfn-with-reduced-number-of-feeding-elements.jpg",
+    "width": 733,
+    "height": 406,
+    "filename": "af9f280a493f-fig-1-block-diagram-of-the-modified-bfn-with-reduced-number-of-feeding-elements.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "eef1ff32ba8b-55.jpg": {
+    "provider": "external",
+    "id": "source-eef1ff32ba8b-55.jpg",
+    "src": "/source-media/eef1ff32ba8b-55.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "eef1ff32ba8b-55.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "943c55529193-fig-1-topology-of-the-ec-based-aperture-coupled-reflectarray-unit-cell.jpg": {
+    "provider": "external",
+    "id": "source-943c55529193-fig-1-topology-of-the-ec-based-aperture-coupled-reflectarray-unit-cell.jpg",
+    "src": "/source-media/943c55529193-fig-1-topology-of-the-ec-based-aperture-coupled-reflectarray-unit-cell.jpg",
+    "width": 840,
+    "height": 694,
+    "filename": "943c55529193-fig-1-topology-of-the-ec-based-aperture-coupled-reflectarray-unit-cell.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d7211db4f179-a.jpg": {
+    "provider": "external",
+    "id": "source-d7211db4f179-a.jpg",
+    "src": "/source-media/d7211db4f179-a.jpg",
+    "width": 612,
+    "height": 463,
+    "filename": "d7211db4f179-a.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "46ea3167ea4a-bc.jpg": {
+    "provider": "external",
+    "id": "source-46ea3167ea4a-bc.jpg",
+    "src": "/source-media/46ea3167ea4a-bc.jpg",
+    "width": 616,
+    "height": 813,
+    "filename": "46ea3167ea4a-bc.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "675f34dea5b5-4-1.jpg": {
+    "provider": "external",
+    "id": "source-675f34dea5b5-4-1.jpg",
+    "src": "/source-media/675f34dea5b5-4-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "675f34dea5b5-4-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "aff5378f89a7-fig-1.jpg": {
+    "provider": "external",
+    "id": "source-aff5378f89a7-fig-1.jpg",
+    "src": "/source-media/aff5378f89a7-fig-1.jpg",
+    "width": 604,
+    "height": 712,
+    "filename": "aff5378f89a7-fig-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "06f24ead8ad4-3-1.jpg": {
+    "provider": "external",
+    "id": "source-06f24ead8ad4-3-1.jpg",
+    "src": "/source-media/06f24ead8ad4-3-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "06f24ead8ad4-3-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "ae217d77a44b-fig-1-basic-concept-of-dielectric-constant-tuneable-rf-stub-filter.jpg": {
+    "provider": "external",
+    "id": "source-ae217d77a44b-fig-1-basic-concept-of-dielectric-constant-tuneable-rf-stub-filter.jpg",
+    "src": "/source-media/ae217d77a44b-fig-1-basic-concept-of-dielectric-constant-tuneable-rf-stub-filter.jpg",
+    "width": 964,
+    "height": 573,
+    "filename": "ae217d77a44b-fig-1-basic-concept-of-dielectric-constant-tuneable-rf-stub-filter.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "8b57fed83915-2-1.jpg": {
+    "provider": "external",
+    "id": "source-8b57fed83915-2-1.jpg",
+    "src": "/source-media/8b57fed83915-2-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "8b57fed83915-2-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "92f4e968f179-figure-1-exemplarily-embodiments-of-a-tunable-antenna-using-ea-polymer-material.jpg": {
+    "provider": "external",
+    "id": "source-92f4e968f179-figure-1-exemplarily-embodiments-of-a-tunable-antenna-using-ea-polymer-material.jpg",
+    "src": "/source-media/92f4e968f179-figure-1-exemplarily-embodiments-of-a-tunable-antenna-using-ea-polymer-material.jpg",
+    "width": 658,
+    "height": 813,
+    "filename": "92f4e968f179-figure-1-exemplarily-embodiments-of-a-tunable-antenna-using-ea-polymer-material.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c6f4fbeeb81d-1-1.jpg": {
+    "provider": "external",
+    "id": "source-c6f4fbeeb81d-1-1.jpg",
+    "src": "/source-media/c6f4fbeeb81d-1-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "c6f4fbeeb81d-1-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "fc7ab89a1c88-fig-1-an-example-of-a-distributed-mini-coaxial-resonator-with-individual-resonator-elements-arranged-in-a-folded-fashion-2.jpg": {
+    "provider": "external",
+    "id": "source-fc7ab89a1c88-fig-1-an-example-of-a-distributed-mini-coaxial-resonator-with-individual-resonator-elements-arranged-in-a-folded-fashion-2.jpg",
+    "src": "/source-media/fc7ab89a1c88-fig-1-an-example-of-a-distributed-mini-coaxial-resonator-with-individual-resonator-elements-arranged-in-a-folded-fashion-2.jpg",
+    "width": 948,
+    "height": 393,
+    "filename": "fc7ab89a1c88-fig-1-an-example-of-a-distributed-mini-coaxial-resonator-with-individual-resonator-elements-arranged-in-a-folded-fashion-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "ef9c8bb71b06-9-1.jpg": {
+    "provider": "external",
+    "id": "source-ef9c8bb71b06-9-1.jpg",
+    "src": "/source-media/ef9c8bb71b06-9-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "ef9c8bb71b06-9-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c5b111d0988b-fig-1-absorptive-switch-basic-principle.jpg": {
+    "provider": "external",
+    "id": "source-c5b111d0988b-fig-1-absorptive-switch-basic-principle.jpg",
+    "src": "/source-media/c5b111d0988b-fig-1-absorptive-switch-basic-principle.jpg",
+    "width": 427,
+    "height": 303,
+    "filename": "c5b111d0988b-fig-1-absorptive-switch-basic-principle.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "40663e24e40a-fig-2-proposed-inventive-basic-principle-of-single-load-absorptive-switch-with-active-tmo-layers.jpg": {
+    "provider": "external",
+    "id": "source-40663e24e40a-fig-2-proposed-inventive-basic-principle-of-single-load-absorptive-switch-with-active-tmo-layers.jpg",
+    "src": "/source-media/40663e24e40a-fig-2-proposed-inventive-basic-principle-of-single-load-absorptive-switch-with-active-tmo-layers.jpg",
+    "width": 919,
+    "height": 436,
+    "filename": "40663e24e40a-fig-2-proposed-inventive-basic-principle-of-single-load-absorptive-switch-with-active-tmo-layers.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "be0850bb0985-fig-1-exemplarily-embodiment-of-phase-tuneable-ec-based-rf-delay-line.jpg": {
+    "provider": "external",
+    "id": "source-be0850bb0985-fig-1-exemplarily-embodiment-of-phase-tuneable-ec-based-rf-delay-line.jpg",
+    "src": "/source-media/be0850bb0985-fig-1-exemplarily-embodiment-of-phase-tuneable-ec-based-rf-delay-line.jpg",
+    "width": 748,
+    "height": 282,
+    "filename": "be0850bb0985-fig-1-exemplarily-embodiment-of-phase-tuneable-ec-based-rf-delay-line.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f5fcc612279f-8.jpg": {
+    "provider": "external",
+    "id": "source-f5fcc612279f-8.jpg",
+    "src": "/source-media/f5fcc612279f-8.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "f5fcc612279f-8.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "0b62608c535b-fig-1-proposed-ea-based-smart-surface.jpg": {
+    "provider": "external",
+    "id": "source-0b62608c535b-fig-1-proposed-ea-based-smart-surface.jpg",
+    "src": "/source-media/0b62608c535b-fig-1-proposed-ea-based-smart-surface.jpg",
+    "width": 868,
+    "height": 742,
+    "filename": "0b62608c535b-fig-1-proposed-ea-based-smart-surface.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "5c86e57a4a91-7.jpg": {
+    "provider": "external",
+    "id": "source-5c86e57a4a91-7.jpg",
+    "src": "/source-media/5c86e57a4a91-7.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "5c86e57a4a91-7.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "6ea7fc9a5e5f-fig-1-absorptive-switch-basic-principle-1.jpg": {
+    "provider": "external",
+    "id": "source-6ea7fc9a5e5f-fig-1-absorptive-switch-basic-principle-1.jpg",
+    "src": "/source-media/6ea7fc9a5e5f-fig-1-absorptive-switch-basic-principle-1.jpg",
+    "width": 442,
+    "height": 310,
+    "filename": "6ea7fc9a5e5f-fig-1-absorptive-switch-basic-principle-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c349949ba4cf-figure-1-exemplarily-embodiments-of-a-tunable-antenna-using-ea-polymer-material-1.jpg": {
+    "provider": "external",
+    "id": "source-c349949ba4cf-figure-1-exemplarily-embodiments-of-a-tunable-antenna-using-ea-polymer-material-1.jpg",
+    "src": "/source-media/c349949ba4cf-figure-1-exemplarily-embodiments-of-a-tunable-antenna-using-ea-polymer-material-1.jpg",
+    "width": 625,
+    "height": 814,
+    "filename": "c349949ba4cf-figure-1-exemplarily-embodiments-of-a-tunable-antenna-using-ea-polymer-material-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "699adf7cf7a3-5.jpg": {
+    "provider": "external",
+    "id": "source-699adf7cf7a3-5.jpg",
+    "src": "/source-media/699adf7cf7a3-5.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "699adf7cf7a3-5.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "87ed6a86f751-figure-1-multi-layer-pcb-implementation-2.jpg": {
+    "provider": "external",
+    "id": "source-87ed6a86f751-figure-1-multi-layer-pcb-implementation-2.jpg",
+    "src": "/source-media/87ed6a86f751-figure-1-multi-layer-pcb-implementation-2.jpg",
+    "width": 706,
+    "height": 757,
+    "filename": "87ed6a86f751-figure-1-multi-layer-pcb-implementation-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "532916d8b5b5-4.jpg": {
+    "provider": "external",
+    "id": "source-532916d8b5b5-4.jpg",
+    "src": "/source-media/532916d8b5b5-4.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "532916d8b5b5-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "15546a5bcc35-figure-1-all-exemplary-wi-fi-operation-states.jpg": {
+    "provider": "external",
+    "id": "source-15546a5bcc35-figure-1-all-exemplary-wi-fi-operation-states.jpg",
+    "src": "/source-media/15546a5bcc35-figure-1-all-exemplary-wi-fi-operation-states.jpg",
+    "width": 949,
+    "height": 552,
+    "filename": "15546a5bcc35-figure-1-all-exemplary-wi-fi-operation-states.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "3b18c644180e-3.jpg": {
+    "provider": "external",
+    "id": "source-3b18c644180e-3.jpg",
+    "src": "/source-media/3b18c644180e-3.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "3b18c644180e-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "ce15988e2a5a-figure-1-resonator-replicator-circuit-basic-principle.jpg": {
+    "provider": "external",
+    "id": "source-ce15988e2a5a-figure-1-resonator-replicator-circuit-basic-principle.jpg",
+    "src": "/source-media/ce15988e2a5a-figure-1-resonator-replicator-circuit-basic-principle.jpg",
+    "width": 493,
+    "height": 759,
+    "filename": "ce15988e2a5a-figure-1-resonator-replicator-circuit-basic-principle.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d61c1ca2266e-2.jpg": {
+    "provider": "external",
+    "id": "source-d61c1ca2266e-2.jpg",
+    "src": "/source-media/d61c1ca2266e-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "d61c1ca2266e-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "20dd44778b7c-figure-1-exemplarily-embodiments-of-pmf-based-rf-splitting-switching-device.jpg": {
+    "provider": "external",
+    "id": "source-20dd44778b7c-figure-1-exemplarily-embodiments-of-pmf-based-rf-splitting-switching-device.jpg",
+    "src": "/source-media/20dd44778b7c-figure-1-exemplarily-embodiments-of-pmf-based-rf-splitting-switching-device.jpg",
+    "width": 720,
+    "height": 691,
+    "filename": "20dd44778b7c-figure-1-exemplarily-embodiments-of-pmf-based-rf-splitting-switching-device.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d552544cdfd3-1.jpg": {
+    "provider": "external",
+    "id": "source-d552544cdfd3-1.jpg",
+    "src": "/source-media/d552544cdfd3-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "d552544cdfd3-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "206aee056045-fig-1.jpg": {
+    "provider": "external",
+    "id": "source-206aee056045-fig-1.jpg",
+    "src": "/source-media/206aee056045-fig-1.jpg",
+    "width": 514,
+    "height": 298,
+    "filename": "206aee056045-fig-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c19167ba9862-fig-2.jpg": {
+    "provider": "external",
+    "id": "source-c19167ba9862-fig-2.jpg",
+    "src": "/source-media/c19167ba9862-fig-2.jpg",
+    "width": 541,
+    "height": 309,
+    "filename": "c19167ba9862-fig-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "a92daa48c462-anh-hien-thi-8.jpg": {
+    "provider": "external",
+    "id": "source-a92daa48c462-anh-hien-thi-8.jpg",
+    "src": "/source-media/a92daa48c462-anh-hien-thi-8.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "a92daa48c462-anh-hien-thi-8.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "74ec8c6939ed-rf-antenuators.jpg": {
+    "provider": "external",
+    "id": "source-74ec8c6939ed-rf-antenuators.jpg",
+    "src": "/source-media/74ec8c6939ed-rf-antenuators.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "74ec8c6939ed-rf-antenuators.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "62c4743901c0-senad1.jpg": {
+    "provider": "external",
+    "id": "source-62c4743901c0-senad1.jpg",
+    "src": "/source-media/62c4743901c0-senad1.jpg",
+    "width": 1156,
+    "height": 433,
+    "filename": "62c4743901c0-senad1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "09c3bbedf793-base_station_tech.png": {
+    "provider": "external",
+    "id": "source-09c3bbedf793-base_station_tech.png",
+    "src": "/source-media/09c3bbedf793-base_station_tech.png",
+    "width": 1870,
+    "height": 756,
+    "filename": "09c3bbedf793-base_station_tech.png",
+    "mimeType": "image/png"
+  },
+  "209f3816519f-split_distributed_resonator.png": {
+    "provider": "external",
+    "id": "source-209f3816519f-split_distributed_resonator.png",
+    "src": "/source-media/209f3816519f-split_distributed_resonator.png",
+    "width": 1234,
+    "height": 494,
+    "filename": "209f3816519f-split_distributed_resonator.png",
+    "mimeType": "image/png"
+  },
+  "dc5b7ce93bc8-phase-change-materials.png": {
+    "provider": "external",
+    "id": "source-dc5b7ce93bc8-phase-change-materials.png",
+    "src": "/source-media/dc5b7ce93bc8-phase-change-materials.png",
+    "width": 654,
+    "height": 590,
+    "filename": "dc5b7ce93bc8-phase-change-materials.png",
+    "mimeType": "image/png"
+  },
+  "4d399a17ffec-distributed_resonator_2-e1684745549939.png": {
+    "provider": "external",
+    "id": "source-4d399a17ffec-distributed_resonator_2-e1684745549939.png",
+    "src": "/source-media/4d399a17ffec-distributed_resonator_2-e1684745549939.png",
+    "width": 2018,
+    "height": 822,
+    "filename": "4d399a17ffec-distributed_resonator_2-e1684745549939.png",
+    "mimeType": "image/png"
+  },
+  "f94d721097a3-dp-meas-device.png": {
+    "provider": "external",
+    "id": "source-f94d721097a3-dp-meas-device.png",
+    "src": "/source-media/f94d721097a3-dp-meas-device.png",
+    "width": 1235,
+    "height": 765,
+    "filename": "f94d721097a3-dp-meas-device.png",
+    "mimeType": "image/png"
+  },
+  "0b87d057d908-split_distributed_resonator_2.png": {
+    "provider": "external",
+    "id": "source-0b87d057d908-split_distributed_resonator_2.png",
+    "src": "/source-media/0b87d057d908-split_distributed_resonator_2.png",
+    "width": 688,
+    "height": 590,
+    "filename": "0b87d057d908-split_distributed_resonator_2.png",
+    "mimeType": "image/png"
+  },
+  "b04d7a82c71c-new-ec-cell-structure-1.png": {
+    "provider": "external",
+    "id": "source-b04d7a82c71c-new-ec-cell-structure-1.png",
+    "src": "/source-media/b04d7a82c71c-new-ec-cell-structure-1.png",
+    "width": 1084,
+    "height": 486,
+    "filename": "b04d7a82c71c-new-ec-cell-structure-1.png",
+    "mimeType": "image/png"
+  },
+  "12af80d59902-pcb-distributed-resonator-measured-vs-simulated-results.png": {
+    "provider": "external",
+    "id": "source-12af80d59902-pcb-distributed-resonator-measured-vs-simulated-results.png",
+    "src": "/source-media/12af80d59902-pcb-distributed-resonator-measured-vs-simulated-results.png",
+    "width": 1996,
+    "height": 652,
+    "filename": "12af80d59902-pcb-distributed-resonator-measured-vs-simulated-results.png",
+    "mimeType": "image/png"
+  },
+  "9f7fe25dee14-ec-based-aperture-coupled-reflectarray-element.png": {
+    "provider": "external",
+    "id": "source-9f7fe25dee14-ec-based-aperture-coupled-reflectarray-element.png",
+    "src": "/source-media/9f7fe25dee14-ec-based-aperture-coupled-reflectarray-element.png",
+    "width": 1112,
+    "height": 766,
+    "filename": "9f7fe25dee14-ec-based-aperture-coupled-reflectarray-element.png",
+    "mimeType": "image/png"
+  },
+  "d9487b69c784-distributed_resonator_1.png": {
+    "provider": "external",
+    "id": "source-d9487b69c784-distributed_resonator_1.png",
+    "src": "/source-media/d9487b69c784-distributed_resonator_1.png",
+    "width": 1950,
+    "height": 950,
+    "filename": "d9487b69c784-distributed_resonator_1.png",
+    "mimeType": "image/png"
+  },
+  "e177bbc7c1e2-distributed_resonator_4.png": {
+    "provider": "external",
+    "id": "source-e177bbc7c1e2-distributed_resonator_4.png",
+    "src": "/source-media/e177bbc7c1e2-distributed_resonator_4.png",
+    "width": 1312,
+    "height": 822,
+    "filename": "e177bbc7c1e2-distributed_resonator_4.png",
+    "mimeType": "image/png"
+  },
+  "b1b81309540d-metal_draw.png": {
+    "provider": "external",
+    "id": "source-b1b81309540d-metal_draw.png",
+    "src": "/source-media/b1b81309540d-metal_draw.png",
+    "width": 2038,
+    "height": 638,
+    "filename": "b1b81309540d-metal_draw.png",
+    "mimeType": "image/png"
+  },
+  "c2ec339afe40-new-ec-cell-structure-2.png": {
+    "provider": "external",
+    "id": "source-c2ec339afe40-new-ec-cell-structure-2.png",
+    "src": "/source-media/c2ec339afe40-new-ec-cell-structure-2.png",
+    "width": 778,
+    "height": 896,
+    "filename": "c2ec339afe40-new-ec-cell-structure-2.png",
+    "mimeType": "image/png"
+  },
+  "0bd6bc5838bf-distributed_resonator_3.png": {
+    "provider": "external",
+    "id": "source-0bd6bc5838bf-distributed_resonator_3.png",
+    "src": "/source-media/0bd6bc5838bf-distributed_resonator_3.png",
+    "width": 2036,
+    "height": 774,
+    "filename": "0bd6bc5838bf-distributed_resonator_3.png",
+    "mimeType": "image/png"
+  },
+  "6e6db64ab684-initial-dielectric-tunability-results-for-2-cells.png": {
+    "provider": "external",
+    "id": "source-6e6db64ab684-initial-dielectric-tunability-results-for-2-cells.png",
+    "src": "/source-media/6e6db64ab684-initial-dielectric-tunability-results-for-2-cells.png",
+    "width": 1824,
+    "height": 896,
+    "filename": "6e6db64ab684-initial-dielectric-tunability-results-for-2-cells.png",
+    "mimeType": "image/png"
+  },
+  "22ec8ac83c75-tuneable-optical-properties-of-ec.png": {
+    "provider": "external",
+    "id": "source-22ec8ac83c75-tuneable-optical-properties-of-ec.png",
+    "src": "/source-media/22ec8ac83c75-tuneable-optical-properties-of-ec.png",
+    "width": 1780,
+    "height": 744,
+    "filename": "22ec8ac83c75-tuneable-optical-properties-of-ec.png",
+    "mimeType": "image/png"
+  },
+  "63b9b742da6c-electrochromism.png": {
+    "provider": "external",
+    "id": "source-63b9b742da6c-electrochromism.png",
+    "src": "/source-media/63b9b742da6c-electrochromism.png",
+    "width": 2002,
+    "height": 616,
+    "filename": "63b9b742da6c-electrochromism.png",
+    "mimeType": "image/png"
+  },
+  "9dd91745d266-ec-based-aperature-coupled-reflectarray-3.png": {
+    "provider": "external",
+    "id": "source-9dd91745d266-ec-based-aperature-coupled-reflectarray-3.png",
+    "src": "/source-media/9dd91745d266-ec-based-aperature-coupled-reflectarray-3.png",
+    "width": 1968,
+    "height": 1020,
+    "filename": "9dd91745d266-ec-based-aperature-coupled-reflectarray-3.png",
+    "mimeType": "image/png"
+  },
+  "982dc67f65e7-11-x-11-multilayered-pcb-distributed-filter-2.png": {
+    "provider": "external",
+    "id": "source-982dc67f65e7-11-x-11-multilayered-pcb-distributed-filter-2.png",
+    "src": "/source-media/982dc67f65e7-11-x-11-multilayered-pcb-distributed-filter-2.png",
+    "width": 1920,
+    "height": 518,
+    "filename": "982dc67f65e7-11-x-11-multilayered-pcb-distributed-filter-2.png",
+    "mimeType": "image/png"
+  },
+  "41881241b1b1-split-distributed-filter-5-pole.png": {
+    "provider": "external",
+    "id": "source-41881241b1b1-split-distributed-filter-5-pole.png",
+    "src": "/source-media/41881241b1b1-split-distributed-filter-5-pole.png",
+    "width": 1968,
+    "height": 448,
+    "filename": "41881241b1b1-split-distributed-filter-5-pole.png",
+    "mimeType": "image/png"
+  },
+  "ccf79e231b8b-11-x-11-multilayered-pcb-distributed-filter.png": {
+    "provider": "external",
+    "id": "source-ccf79e231b8b-11-x-11-multilayered-pcb-distributed-filter.png",
+    "src": "/source-media/ccf79e231b8b-11-x-11-multilayered-pcb-distributed-filter.png",
+    "width": 2024,
+    "height": 616,
+    "filename": "ccf79e231b8b-11-x-11-multilayered-pcb-distributed-filter.png",
+    "mimeType": "image/png"
+  },
+  "6d48dc7de449-ec-based-aperature-coupled-reflectarray-1.png": {
+    "provider": "external",
+    "id": "source-6d48dc7de449-ec-based-aperature-coupled-reflectarray-1.png",
+    "src": "/source-media/6d48dc7de449-ec-based-aperature-coupled-reflectarray-1.png",
+    "width": 902,
+    "height": 1056,
+    "filename": "6d48dc7de449-ec-based-aperature-coupled-reflectarray-1.png",
+    "mimeType": "image/png"
+  },
+  "1f3a10642f0f-rf-test-measurement-cell.png": {
+    "provider": "external",
+    "id": "source-1f3a10642f0f-rf-test-measurement-cell.png",
+    "src": "/source-media/1f3a10642f0f-rf-test-measurement-cell.png",
+    "width": 2012,
+    "height": 478,
+    "filename": "1f3a10642f0f-rf-test-measurement-cell.png",
+    "mimeType": "image/png"
+  },
+  "097587090e53-varieties-of-distributed-resonators.png": {
+    "provider": "external",
+    "id": "source-097587090e53-varieties-of-distributed-resonators.png",
+    "src": "/source-media/097587090e53-varieties-of-distributed-resonators.png",
+    "width": 2012,
+    "height": 928,
+    "filename": "097587090e53-varieties-of-distributed-resonators.png",
+    "mimeType": "image/png"
+  },
+  "52cc1a6f64f0-ec-based-aperature-coupled-reflectarray-2.png": {
+    "provider": "external",
+    "id": "source-52cc1a6f64f0-ec-based-aperature-coupled-reflectarray-2.png",
+    "src": "/source-media/52cc1a6f64f0-ec-based-aperature-coupled-reflectarray-2.png",
+    "width": 1046,
+    "height": 706,
+    "filename": "52cc1a6f64f0-ec-based-aperature-coupled-reflectarray-2.png",
+    "mimeType": "image/png"
+  },
+  "95ee3ad364b6-pcb-distributed-resonator-3-pole-prototype-i.png": {
+    "provider": "external",
+    "id": "source-95ee3ad364b6-pcb-distributed-resonator-3-pole-prototype-i.png",
+    "src": "/source-media/95ee3ad364b6-pcb-distributed-resonator-3-pole-prototype-i.png",
+    "width": 1864,
+    "height": 638,
+    "filename": "95ee3ad364b6-pcb-distributed-resonator-3-pole-prototype-i.png",
+    "mimeType": "image/png"
+  },
+  "43a16cd12260-12.jpg": {
+    "provider": "external",
+    "id": "source-43a16cd12260-12.jpg",
+    "src": "/source-media/43a16cd12260-12.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "43a16cd12260-12.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d2ec58891619-fig-1-monopole-antenna-750x534.png": {
+    "provider": "external",
+    "id": "source-d2ec58891619-fig-1-monopole-antenna-750x534.png",
+    "src": "/source-media/d2ec58891619-fig-1-monopole-antenna-750x534.png",
+    "width": 750,
+    "height": 534,
+    "filename": "d2ec58891619-fig-1-monopole-antenna-750x534.png",
+    "mimeType": "image/png"
+  },
+  "c9fa8c42aec4-fig-2-response-of-antenna-of-fig-1.png": {
+    "provider": "external",
+    "id": "source-c9fa8c42aec4-fig-2-response-of-antenna-of-fig-1.png",
+    "src": "/source-media/c9fa8c42aec4-fig-2-response-of-antenna-of-fig-1.png",
+    "width": 1720,
+    "height": 1086,
+    "filename": "c9fa8c42aec4-fig-2-response-of-antenna-of-fig-1.png",
+    "mimeType": "image/png"
+  },
+  "95b7f8da4a57-fig-3-lossless-matching-circuits.png": {
+    "provider": "external",
+    "id": "source-95b7f8da4a57-fig-3-lossless-matching-circuits.png",
+    "src": "/source-media/95b7f8da4a57-fig-3-lossless-matching-circuits.png",
+    "width": 1958,
+    "height": 1022,
+    "filename": "95b7f8da4a57-fig-3-lossless-matching-circuits.png",
+    "mimeType": "image/png"
+  },
+  "266c61b33d2b-fig-4-response-of-antenna-of-fig.png": {
+    "provider": "external",
+    "id": "source-266c61b33d2b-fig-4-response-of-antenna-of-fig.png",
+    "src": "/source-media/266c61b33d2b-fig-4-response-of-antenna-of-fig.png",
+    "width": 1466,
+    "height": 996,
+    "filename": "266c61b33d2b-fig-4-response-of-antenna-of-fig.png",
+    "mimeType": "image/png"
+  },
+  "cf6606f6f45e-fig-5-3d-radiation-of-monopole-antenna-of-fig-1.png": {
+    "provider": "external",
+    "id": "source-cf6606f6f45e-fig-5-3d-radiation-of-monopole-antenna-of-fig-1.png",
+    "src": "/source-media/cf6606f6f45e-fig-5-3d-radiation-of-monopole-antenna-of-fig-1.png",
+    "width": 1698,
+    "height": 1508,
+    "filename": "cf6606f6f45e-fig-5-3d-radiation-of-monopole-antenna-of-fig-1.png",
+    "mimeType": "image/png"
+  },
+  "12023b0e27bf-screen-shot-2023-06-12-at-16-10-17-750x528.png": {
+    "provider": "external",
+    "id": "source-12023b0e27bf-screen-shot-2023-06-12-at-16-10-17-750x528.png",
+    "src": "/source-media/12023b0e27bf-screen-shot-2023-06-12-at-16-10-17-750x528.png",
+    "width": 750,
+    "height": 528,
+    "filename": "12023b0e27bf-screen-shot-2023-06-12-at-16-10-17-750x528.png",
+    "mimeType": "image/png"
+  },
+  "f7dc4a0b2dde-fig1-1-750x560.png": {
+    "provider": "external",
+    "id": "source-f7dc4a0b2dde-fig1-1-750x560.png",
+    "src": "/source-media/f7dc4a0b2dde-fig1-1-750x560.png",
+    "width": 750,
+    "height": 560,
+    "filename": "f7dc4a0b2dde-fig1-1-750x560.png",
+    "mimeType": "image/png"
+  },
+  "225e576e4dc4-screen-shot-2023-06-12-at-16-08-39.png": {
+    "provider": "external",
+    "id": "source-225e576e4dc4-screen-shot-2023-06-12-at-16-08-39.png",
+    "src": "/source-media/225e576e4dc4-screen-shot-2023-06-12-at-16-08-39.png",
+    "width": 560,
+    "height": 452,
+    "filename": "225e576e4dc4-screen-shot-2023-06-12-at-16-08-39.png",
+    "mimeType": "image/png"
+  },
+  "76b8f326faa1-screen-shot-2023-06-12-at-16-09-28.png": {
+    "provider": "external",
+    "id": "source-76b8f326faa1-screen-shot-2023-06-12-at-16-09-28.png",
+    "src": "/source-media/76b8f326faa1-screen-shot-2023-06-12-at-16-09-28.png",
+    "width": 536,
+    "height": 412,
+    "filename": "76b8f326faa1-screen-shot-2023-06-12-at-16-09-28.png",
+    "mimeType": "image/png"
+  },
+  "458d9fbe1777-screen-shot-2023-06-13-at-08-28-57-750x560.png": {
+    "provider": "external",
+    "id": "source-458d9fbe1777-screen-shot-2023-06-13-at-08-28-57-750x560.png",
+    "src": "/source-media/458d9fbe1777-screen-shot-2023-06-13-at-08-28-57-750x560.png",
+    "width": 750,
+    "height": 560,
+    "filename": "458d9fbe1777-screen-shot-2023-06-13-at-08-28-57-750x560.png",
+    "mimeType": "image/png"
+  },
+  "6341804b06da-screen-shot-2023-06-13-at-08-37-14-750x560.png": {
+    "provider": "external",
+    "id": "source-6341804b06da-screen-shot-2023-06-13-at-08-37-14-750x560.png",
+    "src": "/source-media/6341804b06da-screen-shot-2023-06-13-at-08-37-14-750x560.png",
+    "width": 750,
+    "height": 560,
+    "filename": "6341804b06da-screen-shot-2023-06-13-at-08-37-14-750x560.png",
+    "mimeType": "image/png"
+  },
+  "2af75aa79448-screen-shot-2023-06-13-at-08-33-37-750x560.png": {
+    "provider": "external",
+    "id": "source-2af75aa79448-screen-shot-2023-06-13-at-08-33-37-750x560.png",
+    "src": "/source-media/2af75aa79448-screen-shot-2023-06-13-at-08-33-37-750x560.png",
+    "width": 750,
+    "height": 560,
+    "filename": "2af75aa79448-screen-shot-2023-06-13-at-08-33-37-750x560.png",
+    "mimeType": "image/png"
+  },
+  "a883bddcf61c-screen-shot-2023-06-13-at-08-23-42-2-750x560.png": {
+    "provider": "external",
+    "id": "source-a883bddcf61c-screen-shot-2023-06-13-at-08-23-42-2-750x560.png",
+    "src": "/source-media/a883bddcf61c-screen-shot-2023-06-13-at-08-23-42-2-750x560.png",
+    "width": 750,
+    "height": 560,
+    "filename": "a883bddcf61c-screen-shot-2023-06-13-at-08-23-42-2-750x560.png",
+    "mimeType": "image/png"
+  },
+  "648b3d1a130e-screen-shot-2023-06-13-at-08-45-28-750x560.png": {
+    "provider": "external",
+    "id": "source-648b3d1a130e-screen-shot-2023-06-13-at-08-45-28-750x560.png",
+    "src": "/source-media/648b3d1a130e-screen-shot-2023-06-13-at-08-45-28-750x560.png",
+    "width": 750,
+    "height": 560,
+    "filename": "648b3d1a130e-screen-shot-2023-06-13-at-08-45-28-750x560.png",
+    "mimeType": "image/png"
+  },
+  "6ced6968aeb9-screen-shot-2023-06-13-at-08-47-50-750x560.png": {
+    "provider": "external",
+    "id": "source-6ced6968aeb9-screen-shot-2023-06-13-at-08-47-50-750x560.png",
+    "src": "/source-media/6ced6968aeb9-screen-shot-2023-06-13-at-08-47-50-750x560.png",
+    "width": 750,
+    "height": 560,
+    "filename": "6ced6968aeb9-screen-shot-2023-06-13-at-08-47-50-750x560.png",
+    "mimeType": "image/png"
+  },
+  "44444e1e9f9a-screen-shot-2023-06-13-at-08-39-11-750x560.png": {
+    "provider": "external",
+    "id": "source-44444e1e9f9a-screen-shot-2023-06-13-at-08-39-11-750x560.png",
+    "src": "/source-media/44444e1e9f9a-screen-shot-2023-06-13-at-08-39-11-750x560.png",
+    "width": 750,
+    "height": 560,
+    "filename": "44444e1e9f9a-screen-shot-2023-06-13-at-08-39-11-750x560.png",
+    "mimeType": "image/png"
+  },
+  "1301e1716d5f-screen-shot-2023-06-13-at-08-30-54-750x560.png": {
+    "provider": "external",
+    "id": "source-1301e1716d5f-screen-shot-2023-06-13-at-08-30-54-750x560.png",
+    "src": "/source-media/1301e1716d5f-screen-shot-2023-06-13-at-08-30-54-750x560.png",
+    "width": 750,
+    "height": 560,
+    "filename": "1301e1716d5f-screen-shot-2023-06-13-at-08-30-54-750x560.png",
+    "mimeType": "image/png"
+  },
+  "20f8a711616e-recantena.jpg": {
+    "provider": "external",
+    "id": "source-20f8a711616e-recantena.jpg",
+    "src": "/source-media/20f8a711616e-recantena.jpg",
+    "width": 750,
+    "height": 560,
+    "filename": "20f8a711616e-recantena.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "6677ee954ef1-screen-shot-2023-07-21-at-09-28-48.png": {
+    "provider": "external",
+    "id": "source-6677ee954ef1-screen-shot-2023-07-21-at-09-28-48.png",
+    "src": "/source-media/6677ee954ef1-screen-shot-2023-07-21-at-09-28-48.png",
+    "width": 1830,
+    "height": 1006,
+    "filename": "6677ee954ef1-screen-shot-2023-07-21-at-09-28-48.png",
+    "mimeType": "image/png"
+  },
+  "53f5af599074-screen-shot-2023-07-21-at-09-29-23.png": {
+    "provider": "external",
+    "id": "source-53f5af599074-screen-shot-2023-07-21-at-09-29-23.png",
+    "src": "/source-media/53f5af599074-screen-shot-2023-07-21-at-09-29-23.png",
+    "width": 1538,
+    "height": 492,
+    "filename": "53f5af599074-screen-shot-2023-07-21-at-09-29-23.png",
+    "mimeType": "image/png"
+  },
+  "b03c455a1668-screen-shot-2023-07-21-at-09-32-30.png": {
+    "provider": "external",
+    "id": "source-b03c455a1668-screen-shot-2023-07-21-at-09-32-30.png",
+    "src": "/source-media/b03c455a1668-screen-shot-2023-07-21-at-09-32-30.png",
+    "width": 1406,
+    "height": 644,
+    "filename": "b03c455a1668-screen-shot-2023-07-21-at-09-32-30.png",
+    "mimeType": "image/png"
+  },
+  "ca0837f66d9e-screen-shot-2023-07-21-at-09-27-02.png": {
+    "provider": "external",
+    "id": "source-ca0837f66d9e-screen-shot-2023-07-21-at-09-27-02.png",
+    "src": "/source-media/ca0837f66d9e-screen-shot-2023-07-21-at-09-27-02.png",
+    "width": 1826,
+    "height": 1132,
+    "filename": "ca0837f66d9e-screen-shot-2023-07-21-at-09-27-02.png",
+    "mimeType": "image/png"
+  },
+  "840b386e4b44-fig-4.jpg": {
+    "provider": "external",
+    "id": "source-840b386e4b44-fig-4.jpg",
+    "src": "/source-media/840b386e4b44-fig-4.jpg",
+    "width": 750,
+    "height": 560,
+    "filename": "840b386e4b44-fig-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "ceabee6a916b-screen-shot-2023-08-09-at-09-32-10.png": {
+    "provider": "external",
+    "id": "source-ceabee6a916b-screen-shot-2023-08-09-at-09-32-10.png",
+    "src": "/source-media/ceabee6a916b-screen-shot-2023-08-09-at-09-32-10.png",
+    "width": 326,
+    "height": 242,
+    "filename": "ceabee6a916b-screen-shot-2023-08-09-at-09-32-10.png",
+    "mimeType": "image/png"
+  },
+  "6ab422c12057-screen-shot-2023-08-09-at-09-30-55.png": {
+    "provider": "external",
+    "id": "source-6ab422c12057-screen-shot-2023-08-09-at-09-30-55.png",
+    "src": "/source-media/6ab422c12057-screen-shot-2023-08-09-at-09-30-55.png",
+    "width": 1202,
+    "height": 110,
+    "filename": "6ab422c12057-screen-shot-2023-08-09-at-09-30-55.png",
+    "mimeType": "image/png"
+  },
+  "0a8fd474b0bf-screen-shot-2023-08-09-at-09-33-32.png": {
+    "provider": "external",
+    "id": "source-0a8fd474b0bf-screen-shot-2023-08-09-at-09-33-32.png",
+    "src": "/source-media/0a8fd474b0bf-screen-shot-2023-08-09-at-09-33-32.png",
+    "width": 486,
+    "height": 114,
+    "filename": "0a8fd474b0bf-screen-shot-2023-08-09-at-09-33-32.png",
+    "mimeType": "image/png"
+  },
+  "62ac86170946-screen-shot-2023-08-09-at-09-51-36.png": {
+    "provider": "external",
+    "id": "source-62ac86170946-screen-shot-2023-08-09-at-09-51-36.png",
+    "src": "/source-media/62ac86170946-screen-shot-2023-08-09-at-09-51-36.png",
+    "width": 492,
+    "height": 96,
+    "filename": "62ac86170946-screen-shot-2023-08-09-at-09-51-36.png",
+    "mimeType": "image/png"
+  },
+  "05a6c5723a61-analogue-phase-detector-e1691548397767.png": {
+    "provider": "external",
+    "id": "source-05a6c5723a61-analogue-phase-detector-e1691548397767.png",
+    "src": "/source-media/05a6c5723a61-analogue-phase-detector-e1691548397767.png",
+    "width": 895,
+    "height": 98,
+    "filename": "05a6c5723a61-analogue-phase-detector-e1691548397767.png",
+    "mimeType": "image/png"
+  },
+  "3cbe8d5fe34d-screen-shot-2023-08-09-at-09-44-45.png": {
+    "provider": "external",
+    "id": "source-3cbe8d5fe34d-screen-shot-2023-08-09-at-09-44-45.png",
+    "src": "/source-media/3cbe8d5fe34d-screen-shot-2023-08-09-at-09-44-45.png",
+    "width": 582,
+    "height": 84,
+    "filename": "3cbe8d5fe34d-screen-shot-2023-08-09-at-09-44-45.png",
+    "mimeType": "image/png"
+  },
+  "e2207726df8e-screen-shot-2023-08-09-at-09-52-37.png": {
+    "provider": "external",
+    "id": "source-e2207726df8e-screen-shot-2023-08-09-at-09-52-37.png",
+    "src": "/source-media/e2207726df8e-screen-shot-2023-08-09-at-09-52-37.png",
+    "width": 1386,
+    "height": 712,
+    "filename": "e2207726df8e-screen-shot-2023-08-09-at-09-52-37.png",
+    "mimeType": "image/png"
+  },
+  "dbd754d76ded-screen-shot-2023-08-09-at-09-45-52.png": {
+    "provider": "external",
+    "id": "source-dbd754d76ded-screen-shot-2023-08-09-at-09-45-52.png",
+    "src": "/source-media/dbd754d76ded-screen-shot-2023-08-09-at-09-45-52.png",
+    "width": 888,
+    "height": 86,
+    "filename": "dbd754d76ded-screen-shot-2023-08-09-at-09-45-52.png",
+    "mimeType": "image/png"
+  },
+  "9bdf90336ee1-screen-shot-2023-08-09-at-09-49-25.png": {
+    "provider": "external",
+    "id": "source-9bdf90336ee1-screen-shot-2023-08-09-at-09-49-25.png",
+    "src": "/source-media/9bdf90336ee1-screen-shot-2023-08-09-at-09-49-25.png",
+    "width": 638,
+    "height": 86,
+    "filename": "9bdf90336ee1-screen-shot-2023-08-09-at-09-49-25.png",
+    "mimeType": "image/png"
+  },
+  "943d05b2d32c-screen-shot-2023-08-09-at-09-48-49.png": {
+    "provider": "external",
+    "id": "source-943d05b2d32c-screen-shot-2023-08-09-at-09-48-49.png",
+    "src": "/source-media/943d05b2d32c-screen-shot-2023-08-09-at-09-48-49.png",
+    "width": 1186,
+    "height": 86,
+    "filename": "943d05b2d32c-screen-shot-2023-08-09-at-09-48-49.png",
+    "mimeType": "image/png"
+  },
+  "d17da37402b1-screen-shot-2023-08-09-at-09-50-56.png": {
+    "provider": "external",
+    "id": "source-d17da37402b1-screen-shot-2023-08-09-at-09-50-56.png",
+    "src": "/source-media/d17da37402b1-screen-shot-2023-08-09-at-09-50-56.png",
+    "width": 678,
+    "height": 104,
+    "filename": "d17da37402b1-screen-shot-2023-08-09-at-09-50-56.png",
+    "mimeType": "image/png"
+  },
+  "f5e4fff6887c-screen-shot-2023-08-09-at-09-38-33.png": {
+    "provider": "external",
+    "id": "source-f5e4fff6887c-screen-shot-2023-08-09-at-09-38-33.png",
+    "src": "/source-media/f5e4fff6887c-screen-shot-2023-08-09-at-09-38-33.png",
+    "width": 1006,
+    "height": 76,
+    "filename": "f5e4fff6887c-screen-shot-2023-08-09-at-09-38-33.png",
+    "mimeType": "image/png"
+  },
+  "1a47123aef29-fig-3.png": {
+    "provider": "external",
+    "id": "source-1a47123aef29-fig-3.png",
+    "src": "/source-media/1a47123aef29-fig-3.png",
+    "width": 699,
+    "height": 198,
+    "filename": "1a47123aef29-fig-3.png",
+    "mimeType": "image/png"
+  },
+  "f09dc2ba4371-fig-1.png": {
+    "provider": "external",
+    "id": "source-f09dc2ba4371-fig-1.png",
+    "src": "/source-media/f09dc2ba4371-fig-1.png",
+    "width": 645,
+    "height": 316,
+    "filename": "f09dc2ba4371-fig-1.png",
+    "mimeType": "image/png"
+  },
+  "ae12011c2ca2-fig-2.png": {
+    "provider": "external",
+    "id": "source-ae12011c2ca2-fig-2.png",
+    "src": "/source-media/ae12011c2ca2-fig-2.png",
+    "width": 588,
+    "height": 375,
+    "filename": "ae12011c2ca2-fig-2.png",
+    "mimeType": "image/png"
+  },
+  "c297d4e1c4bc-inductive-wireless-power-transfer.jpg": {
+    "provider": "external",
+    "id": "source-c297d4e1c4bc-inductive-wireless-power-transfer.jpg",
+    "src": "/source-media/c297d4e1c4bc-inductive-wireless-power-transfer.jpg",
+    "width": 750,
+    "height": 560,
+    "filename": "c297d4e1c4bc-inductive-wireless-power-transfer.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "66fb29b1e19e-fig-1.png": {
+    "provider": "external",
+    "id": "source-66fb29b1e19e-fig-1.png",
+    "src": "/source-media/66fb29b1e19e-fig-1.png",
+    "width": 631,
+    "height": 421,
+    "filename": "66fb29b1e19e-fig-1.png",
+    "mimeType": "image/png"
+  },
+  "0f4001d29f54-3.png": {
+    "provider": "external",
+    "id": "source-0f4001d29f54-3.png",
+    "src": "/source-media/0f4001d29f54-3.png",
+    "width": 1521,
+    "height": 502,
+    "filename": "0f4001d29f54-3.png",
+    "mimeType": "image/png"
+  },
+  "350f9920dd5d-1.png": {
+    "provider": "external",
+    "id": "source-350f9920dd5d-1.png",
+    "src": "/source-media/350f9920dd5d-1.png",
+    "width": 1488,
+    "height": 528,
+    "filename": "350f9920dd5d-1.png",
+    "mimeType": "image/png"
+  },
+  "31261553298e-22.png": {
+    "provider": "external",
+    "id": "source-31261553298e-22.png",
+    "src": "/source-media/31261553298e-22.png",
+    "width": 1495,
+    "height": 541,
+    "filename": "31261553298e-22.png",
+    "mimeType": "image/png"
+  },
+  "4c70f99818c4-fig-6.jpg": {
+    "provider": "external",
+    "id": "source-4c70f99818c4-fig-6.jpg",
+    "src": "/source-media/4c70f99818c4-fig-6.jpg",
+    "width": 750,
+    "height": 560,
+    "filename": "4c70f99818c4-fig-6.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "367ba320bb00-fig-3.png": {
+    "provider": "external",
+    "id": "source-367ba320bb00-fig-3.png",
+    "src": "/source-media/367ba320bb00-fig-3.png",
+    "width": 619,
+    "height": 235,
+    "filename": "367ba320bb00-fig-3.png",
+    "mimeType": "image/png"
+  },
+  "af287fcf0bda-3.png": {
+    "provider": "external",
+    "id": "source-af287fcf0bda-3.png",
+    "src": "/source-media/af287fcf0bda-3.png",
+    "width": 523,
+    "height": 261,
+    "filename": "af287fcf0bda-3.png",
+    "mimeType": "image/png"
+  },
+  "8ff643f4b203-5.png": {
+    "provider": "external",
+    "id": "source-8ff643f4b203-5.png",
+    "src": "/source-media/8ff643f4b203-5.png",
+    "width": 531,
+    "height": 309,
+    "filename": "8ff643f4b203-5.png",
+    "mimeType": "image/png"
+  },
+  "77e62e2ec3ad-10.png": {
+    "provider": "external",
+    "id": "source-77e62e2ec3ad-10.png",
+    "src": "/source-media/77e62e2ec3ad-10.png",
+    "width": 606,
+    "height": 355,
+    "filename": "77e62e2ec3ad-10.png",
+    "mimeType": "image/png"
+  },
+  "724e17d9929d-fig-9-initial-response-of-three-pole-filter-of-fig-8.png": {
+    "provider": "external",
+    "id": "source-724e17d9929d-fig-9-initial-response-of-three-pole-filter-of-fig-8.png",
+    "src": "/source-media/724e17d9929d-fig-9-initial-response-of-three-pole-filter-of-fig-8.png",
+    "width": 696,
+    "height": 421,
+    "filename": "724e17d9929d-fig-9-initial-response-of-three-pole-filter-of-fig-8.png",
+    "mimeType": "image/png"
+  },
+  "a1851e585f75-13.png": {
+    "provider": "external",
+    "id": "source-a1851e585f75-13.png",
+    "src": "/source-media/a1851e585f75-13.png",
+    "width": 673,
+    "height": 412,
+    "filename": "a1851e585f75-13.png",
+    "mimeType": "image/png"
+  },
+  "82ba64c5a1fb-fig-1.png": {
+    "provider": "external",
+    "id": "source-82ba64c5a1fb-fig-1.png",
+    "src": "/source-media/82ba64c5a1fb-fig-1.png",
+    "width": 826,
+    "height": 171,
+    "filename": "82ba64c5a1fb-fig-1.png",
+    "mimeType": "image/png"
+  },
+  "84a14111b0b4-15.png": {
+    "provider": "external",
+    "id": "source-84a14111b0b4-15.png",
+    "src": "/source-media/84a14111b0b4-15.png",
+    "width": 709,
+    "height": 420,
+    "filename": "84a14111b0b4-15.png",
+    "mimeType": "image/png"
+  },
+  "172ea6c59ae8-7.png": {
+    "provider": "external",
+    "id": "source-172ea6c59ae8-7.png",
+    "src": "/source-media/172ea6c59ae8-7.png",
+    "width": 580,
+    "height": 250,
+    "filename": "172ea6c59ae8-7.png",
+    "mimeType": "image/png"
+  },
+  "97c26f4c93af-9.png": {
+    "provider": "external",
+    "id": "source-97c26f4c93af-9.png",
+    "src": "/source-media/97c26f4c93af-9.png",
+    "width": 883,
+    "height": 546,
+    "filename": "97c26f4c93af-9.png",
+    "mimeType": "image/png"
+  },
+  "6d6be271bd7a-fig-8-designed-three-pole-filter.png": {
+    "provider": "external",
+    "id": "source-6d6be271bd7a-fig-8-designed-three-pole-filter.png",
+    "src": "/source-media/6d6be271bd7a-fig-8-designed-three-pole-filter.png",
+    "width": 703,
+    "height": 286,
+    "filename": "6d6be271bd7a-fig-8-designed-three-pole-filter.png",
+    "mimeType": "image/png"
+  },
+  "1a97ea2c9c7e-fig-7.png": {
+    "provider": "external",
+    "id": "source-1a97ea2c9c7e-fig-7.png",
+    "src": "/source-media/1a97ea2c9c7e-fig-7.png",
+    "width": 883,
+    "height": 268,
+    "filename": "1a97ea2c9c7e-fig-7.png",
+    "mimeType": "image/png"
+  },
+  "b8fd7dff73a6-14.png": {
+    "provider": "external",
+    "id": "source-b8fd7dff73a6-14.png",
+    "src": "/source-media/b8fd7dff73a6-14.png",
+    "width": 693,
+    "height": 436,
+    "filename": "b8fd7dff73a6-14.png",
+    "mimeType": "image/png"
+  },
+  "de49f4e1accd-fig-10-circuit-representation-of-design-filter-of-fig-8-with-dummy-ports.png": {
+    "provider": "external",
+    "id": "source-de49f4e1accd-fig-10-circuit-representation-of-design-filter-of-fig-8-with-dummy-ports.png",
+    "src": "/source-media/de49f4e1accd-fig-10-circuit-representation-of-design-filter-of-fig-8-with-dummy-ports.png",
+    "width": 799,
+    "height": 361,
+    "filename": "de49f4e1accd-fig-10-circuit-representation-of-design-filter-of-fig-8-with-dummy-ports.png",
+    "mimeType": "image/png"
+  },
+  "5c0e2db73dca-9-2-1.jpg": {
+    "provider": "external",
+    "id": "source-5c0e2db73dca-9-2-1.jpg",
+    "src": "/source-media/5c0e2db73dca-9-2-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "5c0e2db73dca-9-2-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "09a0563a70d8-10-1.png": {
+    "provider": "external",
+    "id": "source-09a0563a70d8-10-1.png",
+    "src": "/source-media/09a0563a70d8-10-1.png",
+    "width": 868,
+    "height": 652,
+    "filename": "09a0563a70d8-10-1.png",
+    "mimeType": "image/png"
+  },
+  "a36a951f7e6a-16.png": {
+    "provider": "external",
+    "id": "source-a36a951f7e6a-16.png",
+    "src": "/source-media/a36a951f7e6a-16.png",
+    "width": 682,
+    "height": 411,
+    "filename": "a36a951f7e6a-16.png",
+    "mimeType": "image/png"
+  },
+  "85b502ccacd7-11.png": {
+    "provider": "external",
+    "id": "source-85b502ccacd7-11.png",
+    "src": "/source-media/85b502ccacd7-11.png",
+    "width": 637,
+    "height": 415,
+    "filename": "85b502ccacd7-11.png",
+    "mimeType": "image/png"
+  },
+  "eb02bf03ddf1-fig-2-first-antenna-patch-used-in-determination-of-external-coupling-qext.png": {
+    "provider": "external",
+    "id": "source-eb02bf03ddf1-fig-2-first-antenna-patch-used-in-determination-of-external-coupling-qext.png",
+    "src": "/source-media/eb02bf03ddf1-fig-2-first-antenna-patch-used-in-determination-of-external-coupling-qext.png",
+    "width": 720,
+    "height": 333,
+    "filename": "eb02bf03ddf1-fig-2-first-antenna-patch-used-in-determination-of-external-coupling-qext.png",
+    "mimeType": "image/png"
+  },
+  "621b09100a09-3-1.png": {
+    "provider": "external",
+    "id": "source-621b09100a09-3-1.png",
+    "src": "/source-media/621b09100a09-3-1.png",
+    "width": 949,
+    "height": 283,
+    "filename": "621b09100a09-3-1.png",
+    "mimeType": "image/png"
+  },
+  "9313e7907df2-7-1.png": {
+    "provider": "external",
+    "id": "source-9313e7907df2-7-1.png",
+    "src": "/source-media/9313e7907df2-7-1.png",
+    "width": 733,
+    "height": 319,
+    "filename": "9313e7907df2-7-1.png",
+    "mimeType": "image/png"
+  },
+  "a98ffbd10a3c-13-1.png": {
+    "provider": "external",
+    "id": "source-a98ffbd10a3c-13-1.png",
+    "src": "/source-media/a98ffbd10a3c-13-1.png",
+    "width": 642,
+    "height": 424,
+    "filename": "a98ffbd10a3c-13-1.png",
+    "mimeType": "image/png"
+  },
+  "246a3e5db45d-15-1.png": {
+    "provider": "external",
+    "id": "source-246a3e5db45d-15-1.png",
+    "src": "/source-media/246a3e5db45d-15-1.png",
+    "width": 904,
+    "height": 193,
+    "filename": "246a3e5db45d-15-1.png",
+    "mimeType": "image/png"
+  },
+  "0cafa73d9d20-14-1.png": {
+    "provider": "external",
+    "id": "source-0cafa73d9d20-14-1.png",
+    "src": "/source-media/0cafa73d9d20-14-1.png",
+    "width": 654,
+    "height": 418,
+    "filename": "0cafa73d9d20-14-1.png",
+    "mimeType": "image/png"
+  },
+  "369e2e0913df-fig-8-initial-response-of-two-patch-antenna-of-fig-7.png": {
+    "provider": "external",
+    "id": "source-369e2e0913df-fig-8-initial-response-of-two-patch-antenna-of-fig-7.png",
+    "src": "/source-media/369e2e0913df-fig-8-initial-response-of-two-patch-antenna-of-fig-7.png",
+    "width": 672,
+    "height": 424,
+    "filename": "369e2e0913df-fig-8-initial-response-of-two-patch-antenna-of-fig-7.png",
+    "mimeType": "image/png"
+  },
+  "60514c73e06b-9-1.png": {
+    "provider": "external",
+    "id": "source-60514c73e06b-9-1.png",
+    "src": "/source-media/60514c73e06b-9-1.png",
+    "width": 948,
+    "height": 237,
+    "filename": "60514c73e06b-9-1.png",
+    "mimeType": "image/png"
+  },
+  "46128614f112-fig-7-designed-stacked-2-patch-antenna.png": {
+    "provider": "external",
+    "id": "source-46128614f112-fig-7-designed-stacked-2-patch-antenna.png",
+    "src": "/source-media/46128614f112-fig-7-designed-stacked-2-patch-antenna.png",
+    "width": 726,
+    "height": 397,
+    "filename": "46128614f112-fig-7-designed-stacked-2-patch-antenna.png",
+    "mimeType": "image/png"
+  },
+  "f61165beb495-4-1.png": {
+    "provider": "external",
+    "id": "source-f61165beb495-4-1.png",
+    "src": "/source-media/f61165beb495-4-1.png",
+    "width": 739,
+    "height": 387,
+    "filename": "f61165beb495-4-1.png",
+    "mimeType": "image/png"
+  },
+  "55d5bb2f5178-fig-9-circuit-representation-of-designed-antenna-of-fig-7-with-dummy-ports.png": {
+    "provider": "external",
+    "id": "source-55d5bb2f5178-fig-9-circuit-representation-of-designed-antenna-of-fig-7-with-dummy-ports.png",
+    "src": "/source-media/55d5bb2f5178-fig-9-circuit-representation-of-designed-antenna-of-fig-7-with-dummy-ports.png",
+    "width": 778,
+    "height": 529,
+    "filename": "55d5bb2f5178-fig-9-circuit-representation-of-designed-antenna-of-fig-7-with-dummy-ports.png",
+    "mimeType": "image/png"
+  },
+  "e1650ed12de0-fig7-1-1.jpg": {
+    "provider": "external",
+    "id": "source-e1650ed12de0-fig7-1-1.jpg",
+    "src": "/source-media/e1650ed12de0-fig7-1-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "e1650ed12de0-fig7-1-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "2bcf20a54e16-25.png": {
+    "provider": "external",
+    "id": "source-2bcf20a54e16-25.png",
+    "src": "/source-media/2bcf20a54e16-25.png",
+    "width": 960,
+    "height": 318,
+    "filename": "2bcf20a54e16-25.png",
+    "mimeType": "image/png"
+  },
+  "325f55f25a5c-22.png": {
+    "provider": "external",
+    "id": "source-325f55f25a5c-22.png",
+    "src": "/source-media/325f55f25a5c-22.png",
+    "width": 961,
+    "height": 295,
+    "filename": "325f55f25a5c-22.png",
+    "mimeType": "image/png"
+  },
+  "2f0373256b59-5-2.png": {
+    "provider": "external",
+    "id": "source-2f0373256b59-5-2.png",
+    "src": "/source-media/2f0373256b59-5-2.png",
+    "width": 904,
+    "height": 244,
+    "filename": "2f0373256b59-5-2.png",
+    "mimeType": "image/png"
+  },
+  "d52bdfd7a77a-15-2.png": {
+    "provider": "external",
+    "id": "source-d52bdfd7a77a-15-2.png",
+    "src": "/source-media/d52bdfd7a77a-15-2.png",
+    "width": 987,
+    "height": 361,
+    "filename": "d52bdfd7a77a-15-2.png",
+    "mimeType": "image/png"
+  },
+  "f9fc9d5c5fad-1-1.png": {
+    "provider": "external",
+    "id": "source-f9fc9d5c5fad-1-1.png",
+    "src": "/source-media/f9fc9d5c5fad-1-1.png",
+    "width": 385,
+    "height": 390,
+    "filename": "f9fc9d5c5fad-1-1.png",
+    "mimeType": "image/png"
+  },
+  "46607fbc9c46-11-1.png": {
+    "provider": "external",
+    "id": "source-46607fbc9c46-11-1.png",
+    "src": "/source-media/46607fbc9c46-11-1.png",
+    "width": 936,
+    "height": 430,
+    "filename": "46607fbc9c46-11-1.png",
+    "mimeType": "image/png"
+  },
+  "b46e3120890f-26.png": {
+    "provider": "external",
+    "id": "source-b46e3120890f-26.png",
+    "src": "/source-media/b46e3120890f-26.png",
+    "width": 970,
+    "height": 309,
+    "filename": "b46e3120890f-26.png",
+    "mimeType": "image/png"
+  },
+  "611be771c10b-24.png": {
+    "provider": "external",
+    "id": "source-611be771c10b-24.png",
+    "src": "/source-media/611be771c10b-24.png",
+    "width": 486,
+    "height": 310,
+    "filename": "611be771c10b-24.png",
+    "mimeType": "image/png"
+  },
+  "9b908339a151-fig-2-generic-circuit-of-phase-shifter.png": {
+    "provider": "external",
+    "id": "source-9b908339a151-fig-2-generic-circuit-of-phase-shifter.png",
+    "src": "/source-media/9b908339a151-fig-2-generic-circuit-of-phase-shifter.png",
+    "width": 573,
+    "height": 246,
+    "filename": "9b908339a151-fig-2-generic-circuit-of-phase-shifter.png",
+    "mimeType": "image/png"
+  },
+  "f765063ff289-19.png": {
+    "provider": "external",
+    "id": "source-f765063ff289-19.png",
+    "src": "/source-media/f765063ff289-19.png",
+    "width": 973,
+    "height": 358,
+    "filename": "f765063ff289-19.png",
+    "mimeType": "image/png"
+  },
+  "653b30ec3302-phase-shifter.jpg": {
+    "provider": "external",
+    "id": "source-653b30ec3302-phase-shifter.jpg",
+    "src": "/source-media/653b30ec3302-phase-shifter.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "653b30ec3302-phase-shifter.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "e63ee1de4642-pin-diode-zv.jpg": {
+    "provider": "external",
+    "id": "source-e63ee1de4642-pin-diode-zv.jpg",
+    "src": "/source-media/e63ee1de4642-pin-diode-zv.jpg",
+    "width": 394,
+    "height": 362,
+    "filename": "e63ee1de4642-pin-diode-zv.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "30d4b2cb89a0-reflective-loads-using-distributed-elements.jpg": {
+    "provider": "external",
+    "id": "source-30d4b2cb89a0-reflective-loads-using-distributed-elements.jpg",
+    "src": "/source-media/30d4b2cb89a0-reflective-loads-using-distributed-elements.jpg",
+    "width": 1009,
+    "height": 388,
+    "filename": "30d4b2cb89a0-reflective-loads-using-distributed-elements.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f612ed4c5e3c-reflective-loads-using-lumped-elements.jpg": {
+    "provider": "external",
+    "id": "source-f612ed4c5e3c-reflective-loads-using-lumped-elements.jpg",
+    "src": "/source-media/f612ed4c5e3c-reflective-loads-using-lumped-elements.jpg",
+    "width": 1009,
+    "height": 326,
+    "filename": "f612ed4c5e3c-reflective-loads-using-lumped-elements.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "2fd4e95c27df-variable-rta-and-reflective-load.jpg": {
+    "provider": "external",
+    "id": "source-2fd4e95c27df-variable-rta-and-reflective-load.jpg",
+    "src": "/source-media/2fd4e95c27df-variable-rta-and-reflective-load.jpg",
+    "width": 895,
+    "height": 317,
+    "filename": "2fd4e95c27df-variable-rta-and-reflective-load.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b5dce6ff018f-rta-terminated.jpg": {
+    "provider": "external",
+    "id": "source-b5dce6ff018f-rta-terminated.jpg",
+    "src": "/source-media/b5dce6ff018f-rta-terminated.jpg",
+    "width": 731,
+    "height": 574,
+    "filename": "b5dce6ff018f-rta-terminated.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "eba322804d2f-variation-of-transmission-coefficient-of-a-single-pin-diode-reflective-load-of-rta.jpg": {
+    "provider": "external",
+    "id": "source-eba322804d2f-variation-of-transmission-coefficient-of-a-single-pin-diode-reflective-load-of-rta.jpg",
+    "src": "/source-media/eba322804d2f-variation-of-transmission-coefficient-of-a-single-pin-diode-reflective-load-of-rta.jpg",
+    "width": 675,
+    "height": 432,
+    "filename": "eba322804d2f-variation-of-transmission-coefficient-of-a-single-pin-diode-reflective-load-of-rta.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "59551ecbde87-variation-of-transmission-coefficient-of-a-2-and-4-pin-diodes-per-reflective-load-of-rtas-as-a-function-of-diode-resistance.jpg": {
+    "provider": "external",
+    "id": "source-59551ecbde87-variation-of-transmission-coefficient-of-a-2-and-4-pin-diodes-per-reflective-load-of-rtas-as-a-function-of-diode-resistance.jpg",
+    "src": "/source-media/59551ecbde87-variation-of-transmission-coefficient-of-a-2-and-4-pin-diodes-per-reflective-load-of-rtas-as-a-function-of-diode-resistance.jpg",
+    "width": 675,
+    "height": 432,
+    "filename": "59551ecbde87-variation-of-transmission-coefficient-of-a-2-and-4-pin-diodes-per-reflective-load-of-rtas-as-a-function-of-diode-resistance.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "022728b598c6-rta-terminated-in-lumped-element-transmission-zero-duplicating-network.jpg": {
+    "provider": "external",
+    "id": "source-022728b598c6-rta-terminated-in-lumped-element-transmission-zero-duplicating-network.jpg",
+    "src": "/source-media/022728b598c6-rta-terminated-in-lumped-element-transmission-zero-duplicating-network.jpg",
+    "width": 1009,
+    "height": 388,
+    "filename": "022728b598c6-rta-terminated-in-lumped-element-transmission-zero-duplicating-network.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c8a2231bc4be-variation-of-transmission-coefficient-of-a-2-and-4-pin-diodes-per-reflective-load-of-rtas.jpg": {
+    "provider": "external",
+    "id": "source-c8a2231bc4be-variation-of-transmission-coefficient-of-a-2-and-4-pin-diodes-per-reflective-load-of-rtas.jpg",
+    "src": "/source-media/c8a2231bc4be-variation-of-transmission-coefficient-of-a-2-and-4-pin-diodes-per-reflective-load-of-rtas.jpg",
+    "width": 675,
+    "height": 432,
+    "filename": "c8a2231bc4be-variation-of-transmission-coefficient-of-a-2-and-4-pin-diodes-per-reflective-load-of-rtas.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "404747d85267-detailed-transparent-view-of-the-reflectarray-and-fabricated-reflect-array.jpg": {
+    "provider": "external",
+    "id": "source-404747d85267-detailed-transparent-view-of-the-reflectarray-and-fabricated-reflect-array.jpg",
+    "src": "/source-media/404747d85267-detailed-transparent-view-of-the-reflectarray-and-fabricated-reflect-array.jpg",
+    "width": 1082,
+    "height": 369,
+    "filename": "404747d85267-detailed-transparent-view-of-the-reflectarray-and-fabricated-reflect-array.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "20aa3d84c3f9-fig-3.jpg": {
+    "provider": "external",
+    "id": "source-20aa3d84c3f9-fig-3.jpg",
+    "src": "/source-media/20aa3d84c3f9-fig-3.jpg",
+    "width": 750,
+    "height": 560,
+    "filename": "20aa3d84c3f9-fig-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "7ef61a593801-in-vessel-resonant.jpg": {
+    "provider": "external",
+    "id": "source-7ef61a593801-in-vessel-resonant.jpg",
+    "src": "/source-media/7ef61a593801-in-vessel-resonant.jpg",
+    "width": 499,
+    "height": 515,
+    "filename": "7ef61a593801-in-vessel-resonant.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "1b98d97512f7-in-vessel-resonant-2.jpg": {
+    "provider": "external",
+    "id": "source-1b98d97512f7-in-vessel-resonant-2.jpg",
+    "src": "/source-media/1b98d97512f7-in-vessel-resonant-2.jpg",
+    "width": 750,
+    "height": 560,
+    "filename": "1b98d97512f7-in-vessel-resonant-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "17e792aa1638-cylindrical-resonant-cavity-with-two-sensors-placed-inside-it.png": {
+    "provider": "external",
+    "id": "source-17e792aa1638-cylindrical-resonant-cavity-with-two-sensors-placed-inside-it.png",
+    "src": "/source-media/17e792aa1638-cylindrical-resonant-cavity-with-two-sensors-placed-inside-it.png",
+    "width": 912,
+    "height": 621,
+    "filename": "17e792aa1638-cylindrical-resonant-cavity-with-two-sensors-placed-inside-it.png",
+    "mimeType": "image/png"
+  },
+  "ea94bd0bf30b-fig-1.jpg": {
+    "provider": "external",
+    "id": "source-ea94bd0bf30b-fig-1.jpg",
+    "src": "/source-media/ea94bd0bf30b-fig-1.jpg",
+    "width": 750,
+    "height": 560,
+    "filename": "ea94bd0bf30b-fig-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "91ce136a5c79-fig-1-a-typical-microwave-circuit.jpg": {
+    "provider": "external",
+    "id": "source-91ce136a5c79-fig-1-a-typical-microwave-circuit.jpg",
+    "src": "/source-media/91ce136a5c79-fig-1-a-typical-microwave-circuit.jpg",
+    "width": 406,
+    "height": 175,
+    "filename": "91ce136a5c79-fig-1-a-typical-microwave-circuit.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "8f93b1e29d85-fig-3.jpg": {
+    "provider": "external",
+    "id": "source-8f93b1e29d85-fig-3.jpg",
+    "src": "/source-media/8f93b1e29d85-fig-3.jpg",
+    "width": 952,
+    "height": 340,
+    "filename": "8f93b1e29d85-fig-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "8c0e8ff09ae7-fig-4.jpg": {
+    "provider": "external",
+    "id": "source-8c0e8ff09ae7-fig-4.jpg",
+    "src": "/source-media/8c0e8ff09ae7-fig-4.jpg",
+    "width": 940,
+    "height": 336,
+    "filename": "8c0e8ff09ae7-fig-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "533f46198816-fig-2.jpg": {
+    "provider": "external",
+    "id": "source-533f46198816-fig-2.jpg",
+    "src": "/source-media/533f46198816-fig-2.jpg",
+    "width": 633,
+    "height": 352,
+    "filename": "533f46198816-fig-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "9adac7febf58-fig-1.png": {
+    "provider": "external",
+    "id": "source-9adac7febf58-fig-1.png",
+    "src": "/source-media/9adac7febf58-fig-1.png",
+    "width": 595,
+    "height": 252,
+    "filename": "9adac7febf58-fig-1.png",
+    "mimeType": "image/png"
+  },
+  "0f674c27b9f8-designed-3-pole-distributed-filter.jpg": {
+    "provider": "external",
+    "id": "source-0f674c27b9f8-designed-3-pole-distributed-filter.jpg",
+    "src": "/source-media/0f674c27b9f8-designed-3-pole-distributed-filter.jpg",
+    "width": 637,
+    "height": 274,
+    "filename": "0f674c27b9f8-designed-3-pole-distributed-filter.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "88c260d04bcc-rf-amplifiers.jpg": {
+    "provider": "external",
+    "id": "source-88c260d04bcc-rf-amplifiers.jpg",
+    "src": "/source-media/88c260d04bcc-rf-amplifiers.jpg",
+    "width": 592,
+    "height": 376,
+    "filename": "88c260d04bcc-rf-amplifiers.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "197fc136c0c2-a.jpg": {
+    "provider": "external",
+    "id": "source-197fc136c0c2-a.jpg",
+    "src": "/source-media/197fc136c0c2-a.jpg",
+    "width": 699,
+    "height": 522,
+    "filename": "197fc136c0c2-a.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "bff5573c180c-b.jpg": {
+    "provider": "external",
+    "id": "source-bff5573c180c-b.jpg",
+    "src": "/source-media/bff5573c180c-b.jpg",
+    "width": 750,
+    "height": 571,
+    "filename": "bff5573c180c-b.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c45c67161960-schematic.jpg": {
+    "provider": "external",
+    "id": "source-c45c67161960-schematic.jpg",
+    "src": "/source-media/c45c67161960-schematic.jpg",
+    "width": 988,
+    "height": 499,
+    "filename": "c45c67161960-schematic.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "47fa26ae3ae0-proposed-concept-of-analogue-computation.jpg": {
+    "provider": "external",
+    "id": "source-47fa26ae3ae0-proposed-concept-of-analogue-computation.jpg",
+    "src": "/source-media/47fa26ae3ae0-proposed-concept-of-analogue-computation.jpg",
+    "width": 1027,
+    "height": 478,
+    "filename": "47fa26ae3ae0-proposed-concept-of-analogue-computation.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "4f981133f47d-ct1.jpg": {
+    "provider": "external",
+    "id": "source-4f981133f47d-ct1.jpg",
+    "src": "/source-media/4f981133f47d-ct1.jpg",
+    "width": 351,
+    "height": 54,
+    "filename": "4f981133f47d-ct1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "af7197577c6f-ct2.jpg": {
+    "provider": "external",
+    "id": "source-af7197577c6f-ct2.jpg",
+    "src": "/source-media/af7197577c6f-ct2.jpg",
+    "width": 964,
+    "height": 358,
+    "filename": "af7197577c6f-ct2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "949bcdb4413e-fig-4.png": {
+    "provider": "external",
+    "id": "source-949bcdb4413e-fig-4.png",
+    "src": "/source-media/949bcdb4413e-fig-4.png",
+    "width": 572,
+    "height": 371,
+    "filename": "949bcdb4413e-fig-4.png",
+    "mimeType": "image/png"
+  },
+  "e9b108c9459f-fig-5.png": {
+    "provider": "external",
+    "id": "source-e9b108c9459f-fig-5.png",
+    "src": "/source-media/e9b108c9459f-fig-5.png",
+    "width": 607,
+    "height": 251,
+    "filename": "e9b108c9459f-fig-5.png",
+    "mimeType": "image/png"
+  },
+  "185c19355c36-fig3.png": {
+    "provider": "external",
+    "id": "source-185c19355c36-fig3.png",
+    "src": "/source-media/185c19355c36-fig3.png",
+    "width": 466,
+    "height": 133,
+    "filename": "185c19355c36-fig3.png",
+    "mimeType": "image/png"
+  },
+  "8819fb8f5678-fig2.png": {
+    "provider": "external",
+    "id": "source-8819fb8f5678-fig2.png",
+    "src": "/source-media/8819fb8f5678-fig2.png",
+    "width": 845,
+    "height": 497,
+    "filename": "8819fb8f5678-fig2.png",
+    "mimeType": "image/png"
+  },
+  "3bc89aad315c-fig6.png": {
+    "provider": "external",
+    "id": "source-3bc89aad315c-fig6.png",
+    "src": "/source-media/3bc89aad315c-fig6.png",
+    "width": 891,
+    "height": 373,
+    "filename": "3bc89aad315c-fig6.png",
+    "mimeType": "image/png"
+  },
+  "a83f159ad0d9-fig-7.png": {
+    "provider": "external",
+    "id": "source-a83f159ad0d9-fig-7.png",
+    "src": "/source-media/a83f159ad0d9-fig-7.png",
+    "width": 674,
+    "height": 415,
+    "filename": "a83f159ad0d9-fig-7.png",
+    "mimeType": "image/png"
+  },
+  "963decbe238b-2-1.jpg": {
+    "provider": "external",
+    "id": "source-963decbe238b-2-1.jpg",
+    "src": "/source-media/963decbe238b-2-1.jpg",
+    "width": 583,
+    "height": 442,
+    "filename": "963decbe238b-2-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "905f870ac0f5-9-1.jpg": {
+    "provider": "external",
+    "id": "source-905f870ac0f5-9-1.jpg",
+    "src": "/source-media/905f870ac0f5-9-1.jpg",
+    "width": 460,
+    "height": 313,
+    "filename": "905f870ac0f5-9-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "0aae0268ee4c-5-1.jpg": {
+    "provider": "external",
+    "id": "source-0aae0268ee4c-5-1.jpg",
+    "src": "/source-media/0aae0268ee4c-5-1.jpg",
+    "width": 1224,
+    "height": 292,
+    "filename": "0aae0268ee4c-5-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "958a6c65e038-3-1.jpg": {
+    "provider": "external",
+    "id": "source-958a6c65e038-3-1.jpg",
+    "src": "/source-media/958a6c65e038-3-1.jpg",
+    "width": 601,
+    "height": 292,
+    "filename": "958a6c65e038-3-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f64efb8d14a6-filter-specifications-ii.jpg": {
+    "provider": "external",
+    "id": "source-f64efb8d14a6-filter-specifications-ii.jpg",
+    "src": "/source-media/f64efb8d14a6-filter-specifications-ii.jpg",
+    "width": 612,
+    "height": 432,
+    "filename": "f64efb8d14a6-filter-specifications-ii.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "530213d07c5c-1.jpg": {
+    "provider": "external",
+    "id": "source-530213d07c5c-1.jpg",
+    "src": "/source-media/530213d07c5c-1.jpg",
+    "width": 450,
+    "height": 502,
+    "filename": "530213d07c5c-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "deb1fbc2ce63-4-2.jpg": {
+    "provider": "external",
+    "id": "source-deb1fbc2ce63-4-2.jpg",
+    "src": "/source-media/deb1fbc2ce63-4-2.jpg",
+    "width": 1150,
+    "height": 349,
+    "filename": "deb1fbc2ce63-4-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f887271a1f71-11-1.jpg": {
+    "provider": "external",
+    "id": "source-f887271a1f71-11-1.jpg",
+    "src": "/source-media/f887271a1f71-11-1.jpg",
+    "width": 142,
+    "height": 103,
+    "filename": "f887271a1f71-11-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "bd731e6ccd6c-10-1.jpg": {
+    "provider": "external",
+    "id": "source-bd731e6ccd6c-10-1.jpg",
+    "src": "/source-media/bd731e6ccd6c-10-1.jpg",
+    "width": 982,
+    "height": 384,
+    "filename": "bd731e6ccd6c-10-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "4fe8f3d0fc58-7-1.jpg": {
+    "provider": "external",
+    "id": "source-4fe8f3d0fc58-7-1.jpg",
+    "src": "/source-media/4fe8f3d0fc58-7-1.jpg",
+    "width": 532,
+    "height": 91,
+    "filename": "4fe8f3d0fc58-7-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "8509243039fc-8-2.jpg": {
+    "provider": "external",
+    "id": "source-8509243039fc-8-2.jpg",
+    "src": "/source-media/8509243039fc-8-2.jpg",
+    "width": 1038,
+    "height": 355,
+    "filename": "8509243039fc-8-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c46bf8e875b3-6-1.jpg": {
+    "provider": "external",
+    "id": "source-c46bf8e875b3-6-1.jpg",
+    "src": "/source-media/c46bf8e875b3-6-1.jpg",
+    "width": 733,
+    "height": 439,
+    "filename": "c46bf8e875b3-6-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "2499ba3a0a00-anh-hien-thi-2.jpg": {
+    "provider": "external",
+    "id": "source-2499ba3a0a00-anh-hien-thi-2.jpg",
+    "src": "/source-media/2499ba3a0a00-anh-hien-thi-2.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "2499ba3a0a00-anh-hien-thi-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "63f868c97d93-1-1.jpg": {
+    "provider": "external",
+    "id": "source-63f868c97d93-1-1.jpg",
+    "src": "/source-media/63f868c97d93-1-1.jpg",
+    "width": 730,
+    "height": 402,
+    "filename": "63f868c97d93-1-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "a1286e4fe20e-3.jpg": {
+    "provider": "external",
+    "id": "source-a1286e4fe20e-3.jpg",
+    "src": "/source-media/a1286e4fe20e-3.jpg",
+    "width": 945,
+    "height": 451,
+    "filename": "a1286e4fe20e-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "4a1218b35022-4.jpg": {
+    "provider": "external",
+    "id": "source-4a1218b35022-4.jpg",
+    "src": "/source-media/4a1218b35022-4.jpg",
+    "width": 940,
+    "height": 192,
+    "filename": "4a1218b35022-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "aedf2105cc8a-5.jpg": {
+    "provider": "external",
+    "id": "source-aedf2105cc8a-5.jpg",
+    "src": "/source-media/aedf2105cc8a-5.jpg",
+    "width": 415,
+    "height": 330,
+    "filename": "aedf2105cc8a-5.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f1b0e0a2d88b-2-1.jpg": {
+    "provider": "external",
+    "id": "source-f1b0e0a2d88b-2-1.jpg",
+    "src": "/source-media/f1b0e0a2d88b-2-1.jpg",
+    "width": 751,
+    "height": 457,
+    "filename": "f1b0e0a2d88b-2-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c8f6739a6185-6.jpg": {
+    "provider": "external",
+    "id": "source-c8f6739a6185-6.jpg",
+    "src": "/source-media/c8f6739a6185-6.jpg",
+    "width": 589,
+    "height": 483,
+    "filename": "c8f6739a6185-6.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "df68ca06335c-7.jpg": {
+    "provider": "external",
+    "id": "source-df68ca06335c-7.jpg",
+    "src": "/source-media/df68ca06335c-7.jpg",
+    "width": 895,
+    "height": 289,
+    "filename": "df68ca06335c-7.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "1b81d5329adc-8.jpg": {
+    "provider": "external",
+    "id": "source-1b81d5329adc-8.jpg",
+    "src": "/source-media/1b81d5329adc-8.jpg",
+    "width": 979,
+    "height": 634,
+    "filename": "1b81d5329adc-8.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "7f77a1ab833a-anh-hien-thi-1.jpg": {
+    "provider": "external",
+    "id": "source-7f77a1ab833a-anh-hien-thi-1.jpg",
+    "src": "/source-media/7f77a1ab833a-anh-hien-thi-1.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "7f77a1ab833a-anh-hien-thi-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "97fb942f0d8c-3-1.jpg": {
+    "provider": "external",
+    "id": "source-97fb942f0d8c-3-1.jpg",
+    "src": "/source-media/97fb942f0d8c-3-1.jpg",
+    "width": 487,
+    "height": 285,
+    "filename": "97fb942f0d8c-3-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "a083669398e9-6-1.jpg": {
+    "provider": "external",
+    "id": "source-a083669398e9-6-1.jpg",
+    "src": "/source-media/a083669398e9-6-1.jpg",
+    "width": 768,
+    "height": 253,
+    "filename": "a083669398e9-6-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "c01faee354aa-7-1.jpg": {
+    "provider": "external",
+    "id": "source-c01faee354aa-7-1.jpg",
+    "src": "/source-media/c01faee354aa-7-1.jpg",
+    "width": 486,
+    "height": 463,
+    "filename": "c01faee354aa-7-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "61c6e6534c6b-5-1.jpg": {
+    "provider": "external",
+    "id": "source-61c6e6534c6b-5-1.jpg",
+    "src": "/source-media/61c6e6534c6b-5-1.jpg",
+    "width": 909,
+    "height": 351,
+    "filename": "61c6e6534c6b-5-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "4b39b353d0a2-1-2.jpg": {
+    "provider": "external",
+    "id": "source-4b39b353d0a2-1-2.jpg",
+    "src": "/source-media/4b39b353d0a2-1-2.jpg",
+    "width": 898,
+    "height": 396,
+    "filename": "4b39b353d0a2-1-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "50978fe41aca-2-2.jpg": {
+    "provider": "external",
+    "id": "source-50978fe41aca-2-2.jpg",
+    "src": "/source-media/50978fe41aca-2-2.jpg",
+    "width": 244,
+    "height": 123,
+    "filename": "50978fe41aca-2-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "bf43c45964f3-4-1.jpg": {
+    "provider": "external",
+    "id": "source-bf43c45964f3-4-1.jpg",
+    "src": "/source-media/bf43c45964f3-4-1.jpg",
+    "width": 954,
+    "height": 388,
+    "filename": "bf43c45964f3-4-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "f4d34b136ae4-anh-hien-thi.jpg": {
+    "provider": "external",
+    "id": "source-f4d34b136ae4-anh-hien-thi.jpg",
+    "src": "/source-media/f4d34b136ae4-anh-hien-thi.jpg",
+    "width": 750,
+    "height": 450,
+    "filename": "f4d34b136ae4-anh-hien-thi.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "2aa467a6deca-2-3.jpg": {
+    "provider": "external",
+    "id": "source-2aa467a6deca-2-3.jpg",
+    "src": "/source-media/2aa467a6deca-2-3.jpg",
+    "width": 250,
+    "height": 121,
+    "filename": "2aa467a6deca-2-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "02c7af332707-3-2.jpg": {
+    "provider": "external",
+    "id": "source-02c7af332707-3-2.jpg",
+    "src": "/source-media/02c7af332707-3-2.jpg",
+    "width": 459,
+    "height": 274,
+    "filename": "02c7af332707-3-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "e48d799a7efc-6-2.jpg": {
+    "provider": "external",
+    "id": "source-e48d799a7efc-6-2.jpg",
+    "src": "/source-media/e48d799a7efc-6-2.jpg",
+    "width": 873,
+    "height": 234,
+    "filename": "e48d799a7efc-6-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b58c01015628-1-3.jpg": {
+    "provider": "external",
+    "id": "source-b58c01015628-1-3.jpg",
+    "src": "/source-media/b58c01015628-1-3.jpg",
+    "width": 897,
+    "height": 403,
+    "filename": "b58c01015628-1-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "a88119e49816-4-2.jpg": {
+    "provider": "external",
+    "id": "source-a88119e49816-4-2.jpg",
+    "src": "/source-media/a88119e49816-4-2.jpg",
+    "width": 958,
+    "height": 499,
+    "filename": "a88119e49816-4-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "00732a588e91-7-2.jpg": {
+    "provider": "external",
+    "id": "source-00732a588e91-7-2.jpg",
+    "src": "/source-media/00732a588e91-7-2.jpg",
+    "width": 541,
+    "height": 460,
+    "filename": "00732a588e91-7-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "927553642034-5-2.jpg": {
+    "provider": "external",
+    "id": "source-927553642034-5-2.jpg",
+    "src": "/source-media/927553642034-5-2.jpg",
+    "width": 886,
+    "height": 394,
+    "filename": "927553642034-5-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "68c8e1193466-screenshot-2023-04-14-141656.jpg": {
+    "provider": "external",
+    "id": "source-68c8e1193466-screenshot-2023-04-14-141656.jpg",
+    "src": "/source-media/68c8e1193466-screenshot-2023-04-14-141656.jpg",
+    "width": 903,
+    "height": 402,
+    "filename": "68c8e1193466-screenshot-2023-04-14-141656.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "2ea67859805d-6-3.jpg": {
+    "provider": "external",
+    "id": "source-2ea67859805d-6-3.jpg",
+    "src": "/source-media/2ea67859805d-6-3.jpg",
+    "width": 814,
+    "height": 232,
+    "filename": "2ea67859805d-6-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "9e38e5624bf8-5-3.jpg": {
+    "provider": "external",
+    "id": "source-9e38e5624bf8-5-3.jpg",
+    "src": "/source-media/9e38e5624bf8-5-3.jpg",
+    "width": 892,
+    "height": 391,
+    "filename": "9e38e5624bf8-5-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b55b6edf0f9c-3-4.jpg": {
+    "provider": "external",
+    "id": "source-b55b6edf0f9c-3-4.jpg",
+    "src": "/source-media/b55b6edf0f9c-3-4.jpg",
+    "width": 520,
+    "height": 304,
+    "filename": "b55b6edf0f9c-3-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "758af3294956-4-3.jpg": {
+    "provider": "external",
+    "id": "source-758af3294956-4-3.jpg",
+    "src": "/source-media/758af3294956-4-3.jpg",
+    "width": 957,
+    "height": 544,
+    "filename": "758af3294956-4-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "6b784ca25cae-7-4.jpg": {
+    "provider": "external",
+    "id": "source-6b784ca25cae-7-4.jpg",
+    "src": "/source-media/6b784ca25cae-7-4.jpg",
+    "width": 555,
+    "height": 490,
+    "filename": "6b784ca25cae-7-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "8709dc98d047-2-4.jpg": {
+    "provider": "external",
+    "id": "source-8709dc98d047-2-4.jpg",
+    "src": "/source-media/8709dc98d047-2-4.jpg",
+    "width": 244,
+    "height": 121,
+    "filename": "8709dc98d047-2-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "9a34a2d6d883-1-4.jpg": {
+    "provider": "external",
+    "id": "source-9a34a2d6d883-1-4.jpg",
+    "src": "/source-media/9a34a2d6d883-1-4.jpg",
+    "width": 739,
+    "height": 373,
+    "filename": "9a34a2d6d883-1-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "37abe45b9f12-7-5.jpg": {
+    "provider": "external",
+    "id": "source-37abe45b9f12-7-5.jpg",
+    "src": "/source-media/37abe45b9f12-7-5.jpg",
+    "width": 519,
+    "height": 469,
+    "filename": "37abe45b9f12-7-5.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "dbd79747930f-4-4.jpg": {
+    "provider": "external",
+    "id": "source-dbd79747930f-4-4.jpg",
+    "src": "/source-media/dbd79747930f-4-4.jpg",
+    "width": 532,
+    "height": 670,
+    "filename": "dbd79747930f-4-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "5f59ef047f36-6-4.jpg": {
+    "provider": "external",
+    "id": "source-5f59ef047f36-6-4.jpg",
+    "src": "/source-media/5f59ef047f36-6-4.jpg",
+    "width": 519,
+    "height": 367,
+    "filename": "5f59ef047f36-6-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "1265d33083d5-5-4.jpg": {
+    "provider": "external",
+    "id": "source-1265d33083d5-5-4.jpg",
+    "src": "/source-media/1265d33083d5-5-4.jpg",
+    "width": 553,
+    "height": 370,
+    "filename": "1265d33083d5-5-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "925b10590199-8-1.jpg": {
+    "provider": "external",
+    "id": "source-925b10590199-8-1.jpg",
+    "src": "/source-media/925b10590199-8-1.jpg",
+    "width": 532,
+    "height": 466,
+    "filename": "925b10590199-8-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "3af644debb9a-9.jpg": {
+    "provider": "external",
+    "id": "source-3af644debb9a-9.jpg",
+    "src": "/source-media/3af644debb9a-9.jpg",
+    "width": 526,
+    "height": 474,
+    "filename": "3af644debb9a-9.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "de6663f9c86d-fig-1.png": {
+    "provider": "external",
+    "id": "source-de6663f9c86d-fig-1.png",
+    "src": "/source-media/de6663f9c86d-fig-1.png",
+    "width": 892,
+    "height": 505,
+    "filename": "de6663f9c86d-fig-1.png",
+    "mimeType": "image/png"
+  },
+  "139c8a00ec84-6-5.jpg": {
+    "provider": "external",
+    "id": "source-139c8a00ec84-6-5.jpg",
+    "src": "/source-media/139c8a00ec84-6-5.jpg",
+    "width": 415,
+    "height": 418,
+    "filename": "139c8a00ec84-6-5.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "e8fee8ae9f43-5-5.jpg": {
+    "provider": "external",
+    "id": "source-e8fee8ae9f43-5-5.jpg",
+    "src": "/source-media/e8fee8ae9f43-5-5.jpg",
+    "width": 424,
+    "height": 426,
+    "filename": "e8fee8ae9f43-5-5.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d1e91d159953-fig-3.png": {
+    "provider": "external",
+    "id": "source-d1e91d159953-fig-3.png",
+    "src": "/source-media/d1e91d159953-fig-3.png",
+    "width": 909,
+    "height": 649,
+    "filename": "d1e91d159953-fig-3.png",
+    "mimeType": "image/png"
+  },
+  "c75e701163ef-fig-7.png": {
+    "provider": "external",
+    "id": "source-c75e701163ef-fig-7.png",
+    "src": "/source-media/c75e701163ef-fig-7.png",
+    "width": 744,
+    "height": 531,
+    "filename": "c75e701163ef-fig-7.png",
+    "mimeType": "image/png"
+  },
+  "0235a6ea2d3a-8.png": {
+    "provider": "external",
+    "id": "source-0235a6ea2d3a-8.png",
+    "src": "/source-media/0235a6ea2d3a-8.png",
+    "width": 610,
+    "height": 490,
+    "filename": "0235a6ea2d3a-8.png",
+    "mimeType": "image/png"
+  },
+  "86032c69e73e-1-5.jpg": {
+    "provider": "external",
+    "id": "source-86032c69e73e-1-5.jpg",
+    "src": "/source-media/86032c69e73e-1-5.jpg",
+    "width": 736,
+    "height": 367,
+    "filename": "86032c69e73e-1-5.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "0ea18a0635bf-112.png": {
+    "provider": "external",
+    "id": "source-0ea18a0635bf-112.png",
+    "src": "/source-media/0ea18a0635bf-112.png",
+    "width": 919,
+    "height": 406,
+    "filename": "0ea18a0635bf-112.png",
+    "mimeType": "image/png"
+  },
+  "af245ee17ca5-fig-6.png": {
+    "provider": "external",
+    "id": "source-af245ee17ca5-fig-6.png",
+    "src": "/source-media/af245ee17ca5-fig-6.png",
+    "width": 592,
+    "height": 319,
+    "filename": "af245ee17ca5-fig-6.png",
+    "mimeType": "image/png"
+  },
+  "7fc533b6b2c5-10.png": {
+    "provider": "external",
+    "id": "source-7fc533b6b2c5-10.png",
+    "src": "/source-media/7fc533b6b2c5-10.png",
+    "width": 927,
+    "height": 381,
+    "filename": "7fc533b6b2c5-10.png",
+    "mimeType": "image/png"
+  },
+  "0dc24f3ee381-33.jpg": {
+    "provider": "external",
+    "id": "source-0dc24f3ee381-33.jpg",
+    "src": "/source-media/0dc24f3ee381-33.jpg",
+    "width": 893,
+    "height": 682,
+    "filename": "0dc24f3ee381-33.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "ca583a2b6cfd-fig-5-fabricated-1-to-16-power-divider.png": {
+    "provider": "external",
+    "id": "source-ca583a2b6cfd-fig-5-fabricated-1-to-16-power-divider.png",
+    "src": "/source-media/ca583a2b6cfd-fig-5-fabricated-1-to-16-power-divider.png",
+    "width": 874,
+    "height": 366,
+    "filename": "ca583a2b6cfd-fig-5-fabricated-1-to-16-power-divider.png",
+    "mimeType": "image/png"
+  },
+  "6f77a319913a-111.png": {
+    "provider": "external",
+    "id": "source-6f77a319913a-111.png",
+    "src": "/source-media/6f77a319913a-111.png",
+    "width": 883,
+    "height": 406,
+    "filename": "6f77a319913a-111.png",
+    "mimeType": "image/png"
+  },
+  "88fead33a170-11.png": {
+    "provider": "external",
+    "id": "source-88fead33a170-11.png",
+    "src": "/source-media/88fead33a170-11.png",
+    "width": 919,
+    "height": 370,
+    "filename": "88fead33a170-11.png",
+    "mimeType": "image/png"
+  },
+  "acef55b65b1b-9.png": {
+    "provider": "external",
+    "id": "source-acef55b65b1b-9.png",
+    "src": "/source-media/acef55b65b1b-9.png",
+    "width": 577,
+    "height": 400,
+    "filename": "acef55b65b1b-9.png",
+    "mimeType": "image/png"
+  },
+  "16927bde6a02-workshop.png": {
+    "provider": "external",
+    "id": "source-16927bde6a02-workshop.png",
+    "src": "/source-media/16927bde6a02-workshop.png",
+    "width": 363,
+    "height": 360,
+    "filename": "16927bde6a02-workshop.png",
+    "mimeType": "image/png"
+  },
+  "e6523cdb5eb3-design-process.png": {
+    "provider": "external",
+    "id": "source-e6523cdb5eb3-design-process.png",
+    "src": "/source-media/e6523cdb5eb3-design-process.png",
+    "width": 938,
+    "height": 523,
+    "filename": "e6523cdb5eb3-design-process.png",
+    "mimeType": "image/png"
+  },
+  "f0e319701a82-patent.png": {
+    "provider": "external",
+    "id": "source-f0e319701a82-patent.png",
+    "src": "/source-media/f0e319701a82-patent.png",
+    "width": 360,
+    "height": 360,
+    "filename": "f0e319701a82-patent.png",
+    "mimeType": "image/png"
+  },
+  "2ea90d079870-research.png": {
+    "provider": "external",
+    "id": "source-2ea90d079870-research.png",
+    "src": "/source-media/2ea90d079870-research.png",
+    "width": 360,
+    "height": 360,
+    "filename": "2ea90d079870-research.png",
+    "mimeType": "image/png"
+  },
+  "d99c4791dc30-cpu-1.png": {
+    "provider": "external",
+    "id": "source-d99c4791dc30-cpu-1.png",
+    "src": "/source-media/d99c4791dc30-cpu-1.png",
+    "width": 64,
+    "height": 64,
+    "filename": "d99c4791dc30-cpu-1.png",
+    "mimeType": "image/png"
+  },
+  "a4443fb50239-monopoleantenna.png": {
+    "provider": "external",
+    "id": "source-a4443fb50239-monopoleantenna.png",
+    "src": "/source-media/a4443fb50239-monopoleantenna.png",
+    "width": 400,
+    "height": 400,
+    "filename": "a4443fb50239-monopoleantenna.png",
+    "mimeType": "image/png"
+  },
+  "d3271dd37f8e-double-patch.png": {
+    "provider": "external",
+    "id": "source-d3271dd37f8e-double-patch.png",
+    "src": "/source-media/d3271dd37f8e-double-patch.png",
+    "width": 1345,
+    "height": 1081,
+    "filename": "d3271dd37f8e-double-patch.png",
+    "mimeType": "image/png"
+  },
+  "e2843ef4b84c-microstrip-patch-antenna.png": {
+    "provider": "external",
+    "id": "source-e2843ef4b84c-microstrip-patch-antenna.png",
+    "src": "/source-media/e2843ef4b84c-microstrip-patch-antenna.png",
+    "width": 400,
+    "height": 400,
+    "filename": "e2843ef4b84c-microstrip-patch-antenna.png",
+    "mimeType": "image/png"
+  },
+  "0426e418677a-screen-shot-2023-07-24-at-13-42-43.png": {
+    "provider": "external",
+    "id": "source-0426e418677a-screen-shot-2023-07-24-at-13-42-43.png",
+    "src": "/source-media/0426e418677a-screen-shot-2023-07-24-at-13-42-43.png",
+    "width": 1012,
+    "height": 544,
+    "filename": "0426e418677a-screen-shot-2023-07-24-at-13-42-43.png",
+    "mimeType": "image/png"
+  },
+  "dbe0f14445e4-screen-shot-2023-07-24-at-13-35-29.png": {
+    "provider": "external",
+    "id": "source-dbe0f14445e4-screen-shot-2023-07-24-at-13-35-29.png",
+    "src": "/source-media/dbe0f14445e4-screen-shot-2023-07-24-at-13-35-29.png",
+    "width": 1004,
+    "height": 772,
+    "filename": "dbe0f14445e4-screen-shot-2023-07-24-at-13-35-29.png",
+    "mimeType": "image/png"
+  },
+  "754fca4892b7-lens-antenna.png": {
+    "provider": "external",
+    "id": "source-754fca4892b7-lens-antenna.png",
+    "src": "/source-media/754fca4892b7-lens-antenna.png",
+    "width": 400,
+    "height": 400,
+    "filename": "754fca4892b7-lens-antenna.png",
+    "mimeType": "image/png"
+  },
+  "20a850ea76df-filter1.jpg": {
+    "provider": "external",
+    "id": "source-20a850ea76df-filter1.jpg",
+    "src": "/source-media/20a850ea76df-filter1.jpg",
+    "width": 949,
+    "height": 667,
+    "filename": "20a850ea76df-filter1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "90e34d15cf8f-filter3.jpg": {
+    "provider": "external",
+    "id": "source-90e34d15cf8f-filter3.jpg",
+    "src": "/source-media/90e34d15cf8f-filter3.jpg",
+    "width": 961,
+    "height": 379,
+    "filename": "90e34d15cf8f-filter3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "cec6f89e6c55-bulja_2-removebg-preview-1.png": {
+    "provider": "external",
+    "id": "source-cec6f89e6c55-bulja_2-removebg-preview-1.png",
+    "src": "/source-media/cec6f89e6c55-bulja_2-removebg-preview-1.png",
+    "width": 557,
+    "height": 448,
+    "filename": "cec6f89e6c55-bulja_2-removebg-preview-1.png",
+    "mimeType": "image/png"
+  },
+  "b9e515c65368-filter2.jpg": {
+    "provider": "external",
+    "id": "source-b9e515c65368-filter2.jpg",
+    "src": "/source-media/b9e515c65368-filter2.jpg",
+    "width": 951,
+    "height": 652,
+    "filename": "b9e515c65368-filter2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "002c5d1d8bf3-bulja-1-1.jpg": {
+    "provider": "external",
+    "id": "source-002c5d1d8bf3-bulja-1-1.jpg",
+    "src": "/source-media/002c5d1d8bf3-bulja-1-1.jpg",
+    "width": 526,
+    "height": 270,
+    "filename": "002c5d1d8bf3-bulja-1-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "656de16d644f-bul2208-removebg-preview.png": {
+    "provider": "external",
+    "id": "source-656de16d644f-bul2208-removebg-preview.png",
+    "src": "/source-media/656de16d644f-bul2208-removebg-preview.png",
+    "width": 478,
+    "height": 262,
+    "filename": "656de16d644f-bul2208-removebg-preview.png",
+    "mimeType": "image/png"
+  },
+  "5c81cea673cb-filter4.jpg": {
+    "provider": "external",
+    "id": "source-5c81cea673cb-filter4.jpg",
+    "src": "/source-media/5c81cea673cb-filter4.jpg",
+    "width": 919,
+    "height": 327,
+    "filename": "5c81cea673cb-filter4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "34c987777241-pcb2.jpg": {
+    "provider": "external",
+    "id": "source-34c987777241-pcb2.jpg",
+    "src": "/source-media/34c987777241-pcb2.jpg",
+    "width": 1054,
+    "height": 495,
+    "filename": "34c987777241-pcb2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "124d8f88710f-pcb23.jpg": {
+    "provider": "external",
+    "id": "source-124d8f88710f-pcb23.jpg",
+    "src": "/source-media/124d8f88710f-pcb23.jpg",
+    "width": 1054,
+    "height": 495,
+    "filename": "124d8f88710f-pcb23.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "99b27e936274-banpass-removebg-preview.png": {
+    "provider": "external",
+    "id": "source-99b27e936274-banpass-removebg-preview.png",
+    "src": "/source-media/99b27e936274-banpass-removebg-preview.png",
+    "width": 411,
+    "height": 301,
+    "filename": "99b27e936274-banpass-removebg-preview.png",
+    "mimeType": "image/png"
+  },
+  "790bba189ff6-pcb34.jpg": {
+    "provider": "external",
+    "id": "source-790bba189ff6-pcb34.jpg",
+    "src": "/source-media/790bba189ff6-pcb34.jpg",
+    "width": 1054,
+    "height": 495,
+    "filename": "790bba189ff6-pcb34.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "03ae76349946-fig-1.jpg": {
+    "provider": "external",
+    "id": "source-03ae76349946-fig-1.jpg",
+    "src": "/source-media/03ae76349946-fig-1.jpg",
+    "width": 886,
+    "height": 298,
+    "filename": "03ae76349946-fig-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "147f3a866863-fig-2.jpg": {
+    "provider": "external",
+    "id": "source-147f3a866863-fig-2.jpg",
+    "src": "/source-media/147f3a866863-fig-2.jpg",
+    "width": 586,
+    "height": 349,
+    "filename": "147f3a866863-fig-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "4027e98ac434-phase-shifter-2.jpg": {
+    "provider": "external",
+    "id": "source-4027e98ac434-phase-shifter-2.jpg",
+    "src": "/source-media/4027e98ac434-phase-shifter-2.jpg",
+    "width": 904,
+    "height": 355,
+    "filename": "4027e98ac434-phase-shifter-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "2b513ed5005b-phase-shifter-1.jpg": {
+    "provider": "external",
+    "id": "source-2b513ed5005b-phase-shifter-1.jpg",
+    "src": "/source-media/2b513ed5005b-phase-shifter-1.jpg",
+    "width": 861,
+    "height": 346,
+    "filename": "2b513ed5005b-phase-shifter-1.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b80c8e52ca15-phase-shifter.jpg": {
+    "provider": "external",
+    "id": "source-b80c8e52ca15-phase-shifter.jpg",
+    "src": "/source-media/b80c8e52ca15-phase-shifter.jpg",
+    "width": 400,
+    "height": 400,
+    "filename": "b80c8e52ca15-phase-shifter.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "04125bbad96e-variable-2.jpg": {
+    "provider": "external",
+    "id": "source-04125bbad96e-variable-2.jpg",
+    "src": "/source-media/04125bbad96e-variable-2.jpg",
+    "width": 933,
+    "height": 271,
+    "filename": "04125bbad96e-variable-2.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "90fd25e937bb-variable-4.jpg": {
+    "provider": "external",
+    "id": "source-90fd25e937bb-variable-4.jpg",
+    "src": "/source-media/90fd25e937bb-variable-4.jpg",
+    "width": 937,
+    "height": 277,
+    "filename": "90fd25e937bb-variable-4.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b1c534d4a86f-variable.jpg": {
+    "provider": "external",
+    "id": "source-b1c534d4a86f-variable.jpg",
+    "src": "/source-media/b1c534d4a86f-variable.jpg",
+    "width": 400,
+    "height": 400,
+    "filename": "b1c534d4a86f-variable.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d50207b9d0fe-variable-3.jpg": {
+    "provider": "external",
+    "id": "source-d50207b9d0fe-variable-3.jpg",
+    "src": "/source-media/d50207b9d0fe-variable-3.jpg",
+    "width": 918,
+    "height": 259,
+    "filename": "d50207b9d0fe-variable-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "d9e487300c56-antenuator-3.jpg": {
+    "provider": "external",
+    "id": "source-d9e487300c56-antenuator-3.jpg",
+    "src": "/source-media/d9e487300c56-antenuator-3.jpg",
+    "width": 396,
+    "height": 389,
+    "filename": "d9e487300c56-antenuator-3.jpg",
+    "mimeType": "image/jpeg"
+  },
+  "b4915f081506-antenuator-2.png": {
+    "provider": "external",
+    "id": "source-b4915f081506-antenuator-2.png",
+    "src": "/source-media/b4915f081506-antenuator-2.png",
+    "width": 618,
+    "height": 384,
+    "filename": "b4915f081506-antenuator-2.png",
+    "mimeType": "image/png"
+  },
+  "73e620d97e33-antenuator-1.png": {
+    "provider": "external",
+    "id": "source-73e620d97e33-antenuator-1.png",
+    "src": "/source-media/73e620d97e33-antenuator-1.png",
+    "width": 699,
+    "height": 328,
+    "filename": "73e620d97e33-antenuator-1.png",
+    "mimeType": "image/png"
+  },
+  "1b0e1d54c388-fig-4-equivalent-circuit-of-a-single-resonator-and-b-two-coupled-resonators.png": {
+    "provider": "external",
+    "id": "source-1b0e1d54c388-fig-4-equivalent-circuit-of-a-single-resonator-and-b-two-coupled-resonators.png",
+    "src": "/source-media/1b0e1d54c388-fig-4-equivalent-circuit-of-a-single-resonator-and-b-two-coupled-resonators.png",
+    "width": 424,
+    "height": 217,
+    "filename": "1b0e1d54c388-fig-4-equivalent-circuit-of-a-single-resonator-and-b-two-coupled-resonators.png",
+    "mimeType": "image/png"
+  }
+}

@@ -1,0 +1,106 @@
+/*
+ * Shared public-site CTA treatment.
+ * The visual and motion reference is the solid "About Dr Bulja" hero button.
+ */
+.public-site-root .site-cta {
+  display: inline-flex !important;
+  width: max-content;
+  max-width: 100%;
+  min-height: 3.15rem;
+  align-items: center;
+  justify-content: center !important;
+  gap: .55rem !important;
+  border: 1px solid #f5a43b !important;
+  border-bottom: 1px solid #f5a43b !important;
+  border-radius: 0;
+  padding: .9rem 1.4rem !important;
+  background: #f5a43b !important;
+  box-shadow: none;
+  color: #17110c !important;
+  font-family: inherit;
+  font-size: .75rem !important;
+  font-weight: 800 !important;
+  line-height: 1.2;
+  letter-spacing: .025em !important;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .25s, background .25s, border-color .25s, transform .25s, box-shadow .25s !important;
+}
+
+.public-site-root .site-cta:hover {
+  border-color: #ffc06f !important;
+  background: #ffc06f !important;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 18%);
+  color: #17110c !important;
+  transform: translateY(-3px) !important;
+}
+
+/* Keep the hero reference and every shared CTA on the same visible lift cycle. */
+.public-site-root :is(.site-cta, .academic-home .ah-button):hover {
+  animation-name: site-cta-bounce-up !important;
+  animation-duration: .42s !important;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1) !important;
+  animation-fill-mode: both !important;
+}
+
+.public-site-root .site-cta:focus-visible {
+  outline: 2px solid #ffc06f;
+  outline-offset: 4px;
+}
+
+.public-site-root .site-cta > span[aria-hidden="true"] {
+  color: currentcolor !important;
+  font-family: var(--font-body) !important;
+  font-size: 1rem !important;
+  font-variant-emoji: text;
+  line-height: 1;
+  transition: transform .25s;
+}
+
+.public-site-root .site-cta:hover > span[aria-hidden="true"] {
+  transform: translate(2px, -2px);
+}
+
+.public-site-root .site-cta-icon {
+  width: 3.15rem;
+  min-width: 3.15rem;
+  padding: .75rem !important;
+  font-family: var(--font-body) !important;
+  font-size: 1rem !important;
+  font-variant-emoji: text;
+}
+
+.public-site-root .site-cta:disabled {
+  box-shadow: none;
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.public-site-root .site-cta:disabled:hover {
+  animation: none !important;
+  transform: none !important;
+}
+
+@keyframes site-cta-bounce-up {
+  0% { transform: translateY(0); }
+  46% { transform: translateY(-7px); }
+  72% { transform: translateY(-2px); }
+  100% { transform: translateY(-3px); }
+}
+
+@media (max-width: 36rem) {
+  .public-site-root .site-cta {
+    min-height: 2.85rem;
+    padding: .75rem 1rem !important;
+    font-size: .6875rem !important;
+  }
+
+  .public-site-root .site-cta-icon {
+    width: 2.85rem;
+    min-width: 2.85rem;
+    padding: .65rem !important;
+  }
+}

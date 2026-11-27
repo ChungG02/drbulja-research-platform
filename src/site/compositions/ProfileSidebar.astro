@@ -1,0 +1,30 @@
+---
+import { Image } from "emdash/ui";
+import { Prose } from "@components/content";
+import type { ProfileData } from "@site/config/research";
+import type { SiteLocale } from "@site/config/locale";
+import { editorialText } from "@site/config/editorial-copy";
+interface Props {
+  locale: SiteLocale;
+  profile?: ProfileData | null;
+}
+const { locale, profile } = Astro.props;
+const t = (key: Parameters<typeof editorialText>[1]) => editorialText(locale, key);
+---
+
+{profile && (
+  <aside class="profile-sidebar" aria-label={t("profileBio")}>
+    <h2>{t("profileBio")}</h2>
+    {profile.image && (
+      <div class="profile-portrait">
+        <Image image={profile.image} />
+      </div>
+    )}
+    <div class="profile-scroll">
+      <Prose content={profile.content} />
+    </div>
+    <a class="text-link" href={profile.href}>
+      {t("about")} <span data-entry-arrow aria-hidden="true">↗︎</span>
+    </a>
+  </aside>
+)}

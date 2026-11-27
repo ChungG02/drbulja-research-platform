@@ -1,0 +1,95 @@
+---
+import { resolveMediaUrl } from "@components/media";
+import { getSeoMeta, getTermsForEntries } from "emdash";
+import Base from "@layouts/Base.astro";
+import { resolveSiteLocale } from "@site/config/locale";
+import { entryHref, homeHref, collectionIndexHref } from "@site/config/url-policy";
+import { loadSiteIdentity } from "@queries/site-identity";
+import { loadResearchLibrary } from "@queries/research-library";
+import { loadTranslationAnchor } from "@queries/translation-anchor";
+import { restoreSeedMedia } from "@queries/source-media";
+import { firstContentImage, type ArchiveItem } from "@site/config/research";
+import ServicesReference from "@site/compositions/ServicesReference.astro";
+const locale = resolveSiteLocale(Astro.currentLocale);
+const [result, identity, services] = await Promise.all([
+  loadTranslationAnchor("services", "services", locale),
+  loadSiteIdentity(),
+  loadResearchLibrary("services", locale),
+]);
+if (result.error || services.error)
+  return new Response("Unable to load services", { status: 500 });
+if (!result.entry || result.fallbackLocale)
+  return new Response(null, { status: 404 });
+if (Astro.cache?.enabled) {
+  Astro.cache.set(result.cacheHint);
+  Astro.cache.set(identity.cacheHint);
+  for (const hint of services.cacheHints) Astro.cache.set(hint);
+}
+const entry = restoreSeedMedia(
+  result.entry,
+  "services",
+  Astro.url.origin,
+  resolveMediaUrl,
+);
+const serviceEntries = services.entries.filter(
+  (service) => service.data.id !== entry.data.id,
+);
+const termsByEntry = await getTermsForEntries(
+  "services",
+  serviceEntries.map((service) => service.data.id),
+  "line",
+  { locale },
+);
+const items: ArchiveItem[] = serviceEntries
+  .map((service) =>
+    restoreSeedMedia(service, "services", Astro.url.origin, resolveMediaUrl),
+  )
+  .map((service) => ({
+    title: service.data.title,
+    excerpt: service.data.excerpt,
+    image:
+      service.data.featured_image ||
+      firstContentImage("content" in service.data ? service.data.content : []),
+    terms: (termsByEntry.get(service.data.id) ?? []).map((term) => ({
+      label: term.label,
+      href: "",
+    })),
+    href: entryHref("services", service, locale),
+  }));
+const contentBlocks = entry.data.content ?? [];
+const blockText = (index: number) => {
+  const block = contentBlocks[index];
+  return block?._type === "block"
+    ? ((block as { children?: { text?: string }[] }).children ?? [])
+        .map((child) => child.text ?? "")
+        .join("")
+    : "";
+};
+const overview = [
+  { title: blockText(0), text: blockText(6) },
+  { title: blockText(7), text: blockText(8) },
+  { title: blockText(9), text: blockText(10) },
+].filter((item) => item.title && item.text);
+const seo = getSeoMeta(entry, {
+  siteTitle: identity.identity.siteTitle,
+  siteUrl: Astro.url.origin,
+  path: collectionIndexHref("services", locale),
+});
+---
+
+<Base
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  robots={seo.robots}
+  content={{ collection: "services", id: entry.data.id, slug: entry.id }}
+>
+  <ServicesReference
+    {locale}
+    title={entry.data.title}
+    homeHref={homeHref(locale)}
+    {items}
+    {overview}
+    processImage={firstContentImage(contentBlocks)}
+  />
+</Base>

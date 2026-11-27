@@ -1,0 +1,361 @@
+---
+import type { MediaValue } from "emdash";
+import type { HTMLAttributes } from "astro/types";
+import { Image } from "emdash/ui";
+import { Container } from "@structure";
+import type { ArchiveItem, ProfileData } from "@site/config/research";
+import type { SiteLocale } from "@site/config/locale";
+import { getSiteMessages } from "@site/config/messages";
+import { editorialText } from "@site/config/editorial-copy";
+import "../../styles/home.css";
+import "../../styles/home-reference.css";
+
+type Item = ArchiveItem & { kind?: string; year?: string };
+
+interface Props {
+  locale: SiteLocale;
+  title: string;
+  intro?: string | null;
+  introEdit?: HTMLAttributes<"p">;
+  image?: MediaValue | string | null;
+  profile: ProfileData;
+  products: Item[];
+  services: ArchiveItem[];
+  groups: { slug: string; sourceSlug?: string | null; title: string; href: string; items: ArchiveItem[] }[];
+  latest: Item[];
+  focus: { title: string; description: string }[];
+  expertiseTitle?: string;
+  role?: string;
+  metrics: { value: string; label: string; href: string }[];
+  researchHref: string;
+  servicesHref: string;
+}
+
+const {
+  locale, title, intro, introEdit = {}, image, profile, products, services, groups,
+  latest, focus, expertiseTitle, role, metrics, researchHref,
+  servicesHref,
+} = Astro.props;
+const copy = getSiteMessages(locale).home;
+const t = (key: Parameters<typeof editorialText>[1]) => editorialText(locale, key);
+const resolvedExpertiseTitle = expertiseTitle?.trim() || t("ourExpertise");
+const expertiseTitleBreak = resolvedExpertiseTitle.lastIndexOf(" ");
+const expertiseTitleLead = expertiseTitleBreak > 0 ? resolvedExpertiseTitle.slice(0, expertiseTitleBreak + 1) : "";
+const expertiseTitleAccent = expertiseTitleBreak > 0 ? resolvedExpertiseTitle.slice(expertiseTitleBreak + 1) : resolvedExpertiseTitle;
+const nameParts = title.split(",")[0].trim().split(/\s+/);
+const surname = nameParts.at(-1) ?? title;
+const givenNames = nameParts.slice(0, -1).join(" ");
+const heroMetrics = metrics.slice(0, 3).map((metric) => {
+  const parsedValue = metric.value.match(/^(\d+)(.*)$/);
+  return { ...metric, countTarget: parsedValue?.[1] ?? metric.value, countSuffix: parsedValue?.[2] ?? "" };
+});
+const researchGroup = groups.find((group) => group.sourceSlug === "researches");
+const patentsGroup = groups.find((group) => group.sourceSlug === "patents");
+const researchStories = (researchGroup?.items.length ? researchGroup.items : latest).slice(0, 5);
+const productShowcase = products.slice(0, 2);
+const patentItem = patentsGroup?.items[0];
+const knowledgeItems = ["workshops", "tutorials", "solutions"].flatMap((slug) => {
+  const group = groups.find((candidate) => candidate.sourceSlug === slug);
+  const item = group?.items[0];
+  return item ? [{ ...item, kind: group?.title ?? slug }] : [];
+});
+const productFacts = productShowcase.map((item) => {
+  const facts: { value: string; label: string }[] = [];
+  const frequency = item.title.match(/\b\d+(?:\.\d+)?\s*GHz\b/i)?.[0];
+  const configuration = item.title.match(/\b\d+\s*:\s*\d+\b/)?.[0];
+  if (frequency) facts.push({ value: frequency, label: t("frequencyReference") });
+  if (configuration) facts.push({ value: configuration, label: t("configuration") });
+  if (item.year) facts.push({ value: item.year, label: t("published") });
+  facts.push({ value: item.kind ?? t("products"), label: t("collection") });
+  return facts.slice(0, 3);
+});
+const patentYear = patentItem?.date?.slice(0, 4) || t("published");
+---
+
+<div class="academic-home">
+  <section class="ah-hero" aria-labelledby="home-title">
+    <div class="ah-hero-art" aria-hidden="true">
+      {image && <Image image={image} loading="eager" fetchpriority="high" />}
+    </div>
+    <div class="ah-rf-environment" aria-hidden="true">
+      <span class="ah-rf-orbit ah-rf-orbit-a"></span><span class="ah-rf-orbit ah-rf-orbit-b"></span><span class="ah-rf-orbit ah-rf-orbit-c"></span>
+      <span class="ah-rf-particle ah-rf-particle-a"></span><span class="ah-rf-particle ah-rf-particle-b"></span><span class="ah-rf-particle ah-rf-particle-c"></span>
+      <svg class="ah-rf-energy" viewBox="0 0 1440 660" preserveAspectRatio="none">
+        <defs><linearGradient id="ah-rf-flow" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#f6a74e" stop-opacity="0" /><stop offset=".45" stop-color="#ffae4c" stop-opacity=".66" /><stop offset="1" stop-color="#f5a548" stop-opacity="0" /></linearGradient></defs>
+        <path class="ah-rf-trace" d="M-70 550 C125 445 270 650 476 532 S802 414 994 505 S1210 604 1510 435" />
+        <path class="ah-rf-trace" d="M-70 576 C180 496 253 660 480 553 S805 452 985 540 S1270 648 1510 490" />
+        <path class="ah-rf-trace" d="M-70 604 C150 514 260 685 480 580 S816 466 982 567 S1250 660 1510 517" />
+        <path class="ah-rf-trace" d="M-70 510 C173 426 275 608 480 508 S816 390 985 490 S1280 590 1510 395" />
+        <path class="ah-rf-trace" d="M-70 638 C200 560 270 700 515 617 S830 507 1021 601 S1240 670 1510 560" />
+        <path class="ah-rf-pulse" d="M-40 558 C173 424 289 666 487 540 S800 420 994 503 S1190 595 1480 435" />
+      </svg>
+    </div>
+
+    <Container class="ah-hero-layout">
+      <div class="ah-hero-content ah-reveal is-visible">
+        <span class="ah-hero-strap">{copy.heroTitle}</span>
+        <h1 id="home-title"><span>{givenNames}</span><em>{surname}.</em></h1>
+        <div class="ah-hero-role"><span aria-hidden="true"></span><strong>{role ?? copy.postsTitle}</strong></div>
+        {intro && <p class="ah-intro" {...introEdit}>{intro}</p>}
+        <div class="ah-actions">
+          <a class="ah-button ah-button-solid" href={profile.href}>{copy.aboutEyebrow} <span data-entry-arrow aria-hidden="true">↗</span></a>
+          <a class="ah-button ah-button-ghost" href={researchHref}>{copy.readKnowledge} <span data-entry-arrow aria-hidden="true">↗</span></a>
+        </div>
+        <div class="ah-hero-facts" aria-label={t("profileHighlights")}>
+          {heroMetrics.map((metric) => (
+            <a href={metric.href} aria-label={`${metric.value} ${metric.label}`}>
+              <b class="ah-metric-value" data-count-target={metric.countTarget} data-count-suffix={metric.countSuffix}>{metric.value}</b><span>{metric.label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <div class="home-reference-sections">
+    {researchStories.length > 0 && (
+      <section class="reference-section scientific-section" id="research" aria-labelledby="home-research-title">
+        <Container class="reference-shell">
+          <div class="research-topline">
+            <div><p class="reference-kicker"><span></span>{t("originalResearchKicker")}</p><h2 id="home-research-title">{t("ourResearchLead")} <em>{t("ourResearchAccent")}</em></h2></div>
+            <a class="research-browse site-cta" href={researchHref}>{t("browseAllResearch")} <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="story-layout">
+            <div class="story-list" role="tablist" aria-label={t("featuredResearchAria")}>
+              {researchStories.map((item, index) => (
+                <button class:list={["story-entry", { "is-selected": index === 0 }]} type="button" role="tab" id={`home-research-tab-${index}`} aria-controls={`home-research-panel-${index}`} aria-selected={index === 0 ? "true" : "false"} aria-pressed={index === 0 ? "true" : "false"} tabindex={index === 0 ? 0 : -1} data-home-research-tab={index}>
+                  <span class="story-num">{String(index + 1).padStart(2, "0")}</span><span class="story-head">{item.title}</span><span class="story-arrow" data-entry-arrow aria-hidden="true">↗︎</span>
+                </button>
+              ))}
+            </div>
+            <div class="story-stage" data-home-story-stage>
+              <div class="story-stage-top"><span>{t("originalScientificFigure")}</span><span data-home-story-count>FIG. 01 / {String(researchStories.length).padStart(2, "0")}</span></div>
+              <div class="scientific-figure-container">
+                {researchStories.map((item, index) => (
+                  <article role="tabpanel" id={`home-research-panel-${index}`} aria-labelledby={`home-research-tab-${index}`} hidden={index !== 0} data-home-research-panel={index}>
+                    {item.image ? <Image image={item.image} loading="lazy" /> : <span class="reference-image-fallback">{t("originalFigureUnavailable")}</span>}
+                  </article>
+                ))}
+              </div>
+              <div class="story-stage-caption">
+                {researchStories.map((item, index) => <h3 hidden={index !== 0} data-home-research-caption={index}>{item.title}</h3>)}
+              </div>
+              <div class="stage-controls"><span>{t("exploreOriginalFigures")}</span><div><button type="button" data-home-story-prev aria-label={t("previousResearch")}>←</button><button type="button" data-home-story-next aria-label={t("nextResearch")}>→</button></div></div>
+            </div>
+          </div>
+        </Container>
+      </section>
+    )}
+
+    {focus.length > 0 && (
+      <section class="reference-section expertise-section" aria-labelledby="expertise-title">
+        <Container class="reference-shell">
+          <div class="expertise-head"><p class="reference-kicker"><span></span>{t("capabilityKicker")}</p><h2 id="expertise-title">{expertiseTitleLead}<em>{expertiseTitleAccent}</em></h2></div>
+          <div class="expertise-grid">
+            {focus.slice(0, 3).map((item, index) => (
+              <article class="expertise-card">
+                <div class="expertise-headrow">
+                  <span class="expertise-icon" aria-hidden="true">
+                    {index === 0 && <svg viewBox="0 0 60 60"><rect x="8" y="8" width="44" height="44" rx="3"/><rect x="20" y="20" width="20" height="20" rx="2"/><path d="M20 10v10m10-10v10m10-10v10M20 40v10m10-10v10m10-10v10M10 20h10M10 30h10M10 40h10m20-20h10m-10 10h10m-10 10h10"/></svg>}
+                    {index === 1 && <svg viewBox="0 0 60 60"><rect x="20" y="8" width="24" height="42" rx="3"/><path d="M25 15h14M25 21h14M25 27h14m-14 7h14M25 40h14M7 19h10m-4-4 4 4-4 4M7 32h10m-4-4 4 4-4 4M7 45h10m-4-4 4 4-4 4"/><circle cx="32" cy="44" r="1"/></svg>}
+                    {index === 2 && <svg viewBox="0 0 60 60"><path d="M7 49h46M12 49V23l11 7V19l11 9V13h15v36M16 35h4m5 0h4m-13 7h4m5 0h4m11-20h4m-4 9h4m-4 9h4M37 13V7h7v6"/></svg>}
+                  </span>
+                  <h3>{item.title}</h3>
+                </div>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+    )}
+
+    {productShowcase.length > 0 && (
+      <section class="reference-section engineering-section" id="engineering" aria-labelledby="home-products-title">
+        <Container class="reference-shell">
+          <div class="reference-section-heading engineering-heading"><div><p class="reference-kicker"><span></span>{t("productsKicker")}</p><h2 id="home-products-title">{t("ourProductsLead")} <em>{t("ourProductsAccent")}</em></h2></div><p class="reference-section-intro">{copy.productsSummary}</p></div>
+          <div class="device-layout">
+            <div class="device-display" data-home-device-display>
+              <span class="device-cross device-cross-a" aria-hidden="true"></span><span class="device-cross device-cross-b" aria-hidden="true"></span>
+              <svg class="device-path" viewBox="0 0 700 500" preserveAspectRatio="none" aria-hidden="true"><path d="M-12 440H122L208 366H364L485 262H710"/></svg>
+              <div class="device-image-shell">
+                {productShowcase.map((item, index) => <div hidden={index !== 0} data-home-product-image={index}>{item.image ? <Image image={item.image} loading="lazy" /> : <span class="reference-image-fallback">{t("originalProductUnavailable")}</span>}</div>)}
+              </div>
+              <div class="device-image-label"><span>{t("originalDocumentation")}</span><span data-home-device-id data-product-label={t("productLabel").toLocaleUpperCase(locale)}>{t("productLabel").toLocaleUpperCase(locale)} 01 / {String(productShowcase.length).padStart(2, "0")}</span></div>
+            </div>
+            <div class="device-info">
+              {productShowcase.map((item, index) => (
+                <article hidden={index !== 0} data-home-product-panel={index}>
+                  <p class="device-eyebrow">{t("publishedRfDevice")}</p><h3>{item.title}</h3>{item.excerpt && <p class="device-summary">{item.excerpt}</p>}
+                  <div class="device-specs">{productFacts[index]?.map((fact) => <div><strong>{fact.value}</strong><small>{fact.label}</small></div>)}</div>
+                  <a class="inline-link site-cta" href={item.href}>{t("examineOriginalProduct")} <span aria-hidden="true">↗</span></a>
+                </article>
+              ))}
+              <div class="device-selector" role="tablist" aria-label={t("selectOriginalHardware")}>
+                {productShowcase.map((item, index) => <button class:list={["device-choice", { "is-selected": index === 0 }]} type="button" role="tab" aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? 0 : -1} data-home-product-tab={index}><span>{String(index + 1).padStart(2, "0")}</span>{item.title}</button>)}
+              </div>
+            </div>
+          </div>
+          {services.length > 0 && <div class="services-strip"><div><span class="mini-label">{t("engineeringServices")}</span><p>{t("relatedCapabilities")}</p></div><div class="services-list">{services.map((item) => <a href={item.href}>{item.title}</a>)}</div><a class="site-cta" href={servicesHref}>{t("viewServices")} <span aria-hidden="true">↗</span></a></div>}
+        </Container>
+      </section>
+    )}
+
+    {patentItem && (
+      <section class="reference-section patent-section" id="patented-innovation" aria-labelledby="home-patent-title">
+        <Container class="reference-shell">
+          <div class="reference-section-heading patent-heading"><div><p class="reference-kicker"><span></span>{t("patentsKicker")}</p><h2 id="home-patent-title">{t("ourPatentsLead")} <em>{t("ourPatentsAccent")}</em></h2></div>{patentItem.excerpt && <p class="reference-section-intro">{patentItem.excerpt}</p>}</div>
+          <div class="patent-dossier">
+            <div class="patent-copy"><p class="patent-status"><span class="status-dot"></span>{t("publishedPatentRecord")} <span>{patentYear}</span></p><h3>{patentItem.title}</h3>{patentItem.excerpt && <p class="patent-description">{patentItem.excerpt}</p>}<dl class="patent-facts"><div><dt>{t("type")}</dt><dd>{t("archiveEntry")}</dd></div><div><dt>{t("published")}</dt><dd>{patentYear}</dd></div><div><dt>{t("collection")}</dt><dd>{patentsGroup?.title ?? t("patents")}</dd></div></dl><a class="inline-link site-cta" href={patentItem.href}>{t("readOriginalPatent")} <span aria-hidden="true">↗</span></a></div>
+            <div class="patent-sheet"><div class="patent-sheet-top"><span>{t("originalPatentFigure")}</span><button type="button" data-home-figure disabled={!patentItem.image} aria-label={`${t("viewFigure")}: ${patentItem.title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 16 8-8M10 8h6v6"/></svg><span>{t("viewFigure")}</span></button></div><div class="patent-figure-frame">{patentItem.image ? <Image image={patentItem.image} loading="lazy" /> : <span class="reference-image-fallback">{t("originalPatentUnavailable")}</span>}</div><p>{t("selectedPatentFigureCaption")}</p></div>
+          </div>
+          <a class="quiet-cta site-cta" href={patentsGroup?.href ?? patentItem.href}>{t("explorePatentArchive")} <span aria-hidden="true">↗</span></a>
+        </Container>
+      </section>
+    )}
+
+    {knowledgeItems.length > 0 && (
+      <section class="reference-section knowledge-section" id="knowledge" aria-labelledby="home-knowledge-title">
+        <Container class="reference-shell">
+          <div class="reference-section-heading knowledge-heading"><div><p class="reference-kicker"><span></span>{t("knowledgeKicker")}</p><h2 id="home-knowledge-title">{t("knowledgeTitleLead")} <em>{t("knowledgeTitleAccent")}</em></h2></div><p class="reference-section-intro">{t("knowledgeDescription")}</p></div>
+          <div class="knowledge-grid">
+            {knowledgeItems.map((item, index) => (
+              <article class="knowledge-card"><a class="knowledge-image" href={item.href}>{item.image ? <Image image={item.image} loading="lazy" /> : <span class="reference-image-fallback">{t("originalFigureUnavailable")}</span>}</a><div class="knowledge-content"><span class="knowledge-type">{item.kind} <i>{String(index + 1).padStart(2, "0")}</i></span><h3>{item.title}</h3>{item.excerpt && <p>{item.excerpt}</p>}<a class="site-cta" href={item.href}>{t("exploreEntry")} <span aria-hidden="true">↗</span></a></div></article>
+            ))}
+          </div>
+        </Container>
+      </section>
+    )}
+
+    <dialog class="reference-figure-dialog" data-home-figure-dialog aria-label={t("originalPatentFigure")}><div class="reference-dialog-toolbar"><span>{t("originalPatentFigure")}</span><button type="button" data-home-dialog-close aria-label={t("closeFigure")}>✕</button></div><figure><img data-home-dialog-image alt="" /></figure></dialog>
+  </div>
+</div>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const metricValues = document.querySelectorAll<HTMLElement>(".ah-metric-value[data-count-target]");
+  const animateMetric = (element: HTMLElement) => {
+    const finalValue = element.dataset.countTarget ?? "";
+    const suffix = element.dataset.countSuffix ?? "";
+    if (!/^\d+$/.test(finalValue)) return;
+    const target = Number(finalValue);
+    let startedAt: number | undefined;
+    const tick = (now: number) => {
+      startedAt ??= now;
+      const progress = Math.min((now - startedAt) / 1100, 1);
+      element.textContent = `${Math.round(target * (1 - (1 - progress) ** 3))}${suffix}`;
+      if (progress < 1) requestAnimationFrame(tick); else element.textContent = `${finalValue}${suffix}`;
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const reveals = document.querySelectorAll<HTMLElement>(".home-reveal:not(.is-visible)");
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }), { threshold: .08, rootMargin: "0px 0px -24px" });
+    reveals.forEach((element) => observer.observe(element));
+    metricValues.forEach((element) => {
+      const metricObserver = new IntersectionObserver((entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        metricObserver.disconnect();
+        animateMetric(element);
+      }, { threshold: .4 });
+      metricObserver.observe(element);
+    });
+  } else reveals.forEach((element) => element.classList.add("is-visible"));
+
+  const researchTabs = [...document.querySelectorAll<HTMLButtonElement>("[data-home-research-tab]")];
+  const researchPanels = [...document.querySelectorAll<HTMLElement>("[data-home-research-panel]")];
+  const researchCaptions = [...document.querySelectorAll<HTMLElement>("[data-home-research-caption]")];
+  const researchStage = document.querySelector<HTMLElement>("[data-home-story-stage]");
+  const researchCount = document.querySelector<HTMLElement>("[data-home-story-count]");
+  let currentResearch = 0;
+  const activateResearch = (index: number) => {
+    if (!researchTabs.length) return;
+    const selectedIndex = (index + researchTabs.length) % researchTabs.length;
+    currentResearch = selectedIndex;
+    researchTabs.forEach((tab, tabIndex) => {
+      const active = tabIndex === selectedIndex;
+      tab.classList.toggle("is-selected", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.setAttribute("aria-pressed", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    researchPanels.forEach((panel, panelIndex) => panel.hidden = panelIndex !== selectedIndex);
+    researchCaptions.forEach((caption, captionIndex) => caption.hidden = captionIndex !== selectedIndex);
+    if (researchCount) researchCount.textContent = `FIG. ${String(selectedIndex + 1).padStart(2, "0")} / ${String(researchTabs.length).padStart(2, "0")}`;
+    if (!reducedMotion && researchStage) {
+      researchStage.classList.remove("is-switching");
+      void researchStage.offsetWidth;
+      researchStage.classList.add("is-switching");
+    }
+  };
+  researchTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateResearch(index));
+    tab.addEventListener("keydown", (event) => {
+      if (!["ArrowDown","ArrowUp","Home","End"].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === "Home" ? 0 : event.key === "End" ? researchTabs.length - 1 : event.key === "ArrowDown" ? (index + 1) % researchTabs.length : (index - 1 + researchTabs.length) % researchTabs.length;
+      activateResearch(next); researchTabs[next]?.focus();
+    });
+  });
+  document.querySelector<HTMLButtonElement>("[data-home-story-prev]")?.addEventListener("click", () => activateResearch(currentResearch - 1));
+  document.querySelector<HTMLButtonElement>("[data-home-story-next]")?.addEventListener("click", () => activateResearch(currentResearch + 1));
+
+  const productTabs = [...document.querySelectorAll<HTMLButtonElement>("[data-home-product-tab]")];
+  const productPanels = [...document.querySelectorAll<HTMLElement>("[data-home-product-panel]")];
+  const productImages = [...document.querySelectorAll<HTMLElement>("[data-home-product-image]")];
+  const productDisplay = document.querySelector<HTMLElement>("[data-home-device-display]");
+  const productId = document.querySelector<HTMLElement>("[data-home-device-id]");
+  const activateProduct = (index: number) => {
+    if (!productTabs.length) return;
+    const selectedIndex = (index + productTabs.length) % productTabs.length;
+    productTabs.forEach((candidate, candidateIndex) => {
+      const active = candidateIndex === selectedIndex;
+      candidate.classList.toggle("is-selected", active);
+      candidate.setAttribute("aria-selected", String(active));
+      candidate.tabIndex = active ? 0 : -1;
+    });
+    productPanels.forEach((panel, panelIndex) => panel.hidden = panelIndex !== selectedIndex);
+    productImages.forEach((panel, panelIndex) => panel.hidden = panelIndex !== selectedIndex);
+    if (productId) productId.textContent = `${productId.dataset.productLabel ?? "PRODUCT"} ${String(selectedIndex + 1).padStart(2, "0")} / ${String(productTabs.length).padStart(2, "0")}`;
+    if (!reducedMotion && productDisplay) {
+      productDisplay.classList.remove("is-animating");
+      void productDisplay.offsetWidth;
+      productDisplay.classList.add("is-animating");
+    }
+  };
+  productTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateProduct(index));
+    tab.addEventListener("keydown", (event) => {
+      if (!['ArrowDown','ArrowUp','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? productTabs.length - 1 : event.key === 'ArrowDown' ? (index + 1) % productTabs.length : (index - 1 + productTabs.length) % productTabs.length;
+      activateProduct(next); productTabs[next]?.focus();
+    });
+  });
+
+  const figureButton = document.querySelector<HTMLButtonElement>("[data-home-figure]");
+  const figureDialog = document.querySelector<HTMLDialogElement>("[data-home-figure-dialog]");
+  const figureImage = figureDialog?.querySelector<HTMLImageElement>("[data-home-dialog-image]");
+  figureButton?.addEventListener("click", () => {
+    const source = document.querySelector<HTMLImageElement>(".patent-figure-frame img");
+    if (!source || !figureDialog || !figureImage) return;
+    figureImage.src = source.currentSrc || source.src; figureImage.alt = source.alt; figureDialog.showModal();
+  });
+  figureDialog?.querySelector<HTMLButtonElement>("[data-home-dialog-close]")?.addEventListener("click", () => figureDialog.close());
+  figureDialog?.addEventListener("click", (event) => { if (event.target === figureDialog) figureDialog.close(); });
+
+  const hero = document.querySelector<HTMLElement>(".ah-hero");
+  if (hero && !reducedMotion) {
+    hero.addEventListener("pointermove", (event) => {
+      const bounds = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", `${((event.clientX - bounds.left - bounds.width / 2) / bounds.width) * 28}px`);
+      hero.style.setProperty("--my", `${((event.clientY - bounds.top - bounds.height / 2) / bounds.height) * 20}px`);
+    });
+    hero.addEventListener("pointerleave", () => { hero.style.setProperty("--mx", "0px"); hero.style.setProperty("--my", "0px"); });
+  }
+</script>

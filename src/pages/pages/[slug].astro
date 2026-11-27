@@ -1,0 +1,199 @@
+---
+import { restoreSeedMedia } from "@queries/source-media";
+
+import Base from "@layouts/Base.astro";
+import { resolveSiteLocale } from "@site/config/locale";
+import { wordpressCanonicalPath } from "@site/config/wordpress-permalinks";
+import {
+  entryHref,
+  homeHref,
+  termHref,
+} from "@site/config/url-policy";
+import { firstContentImage } from "@site/config/research";
+import { loadResearchProfile } from "@queries/research-profile";
+
+import {
+  decodeSlug,
+  getEmDashEntry,
+  getSeoMeta,
+  getTaxonomyTermsWithCacheHint,
+} from "emdash";
+import { loadSiteIdentity } from "@queries/site-identity";
+import { sourceTermSlug } from "@queries/term";
+import { resolveMediaUrl } from "@components/media";
+import ResearchDetail from "@site/compositions/ResearchDetail.astro";
+import AboutPage from "@site/compositions/AboutPage.astro";
+import { aboutPageCopyFor } from "@site/config/about-copy";
+import { getSiteMessages } from "@site/config/messages";
+const locale = resolveSiteLocale(Astro.currentLocale);
+const messages = getSiteMessages(locale);
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return new Response(null, { status: 404 });
+const originalPath = wordpressCanonicalPath("pages", slug);
+if (
+  locale === "en" && originalPath &&
+  Astro.originPathname === Astro.url.pathname &&
+  Astro.request.headers.get("x-wordpress-internal-rewrite") !== "1"
+) {
+  return Astro.redirect(`${originalPath}${Astro.url.search}`, 301);
+}
+const [result, profileResult, identityResult] = await Promise.all([
+  getEmDashEntry("pages", slug, { locale }),
+  loadResearchProfile(locale),
+  loadSiteIdentity(),
+]);
+
+if (result.error || profileResult.error)
+  return new Response("Unable to load content", { status: 500 });
+const entry = result.entry
+  ? restoreSeedMedia(result.entry, "pages", Astro.url.origin, resolveMediaUrl)
+  : null;
+if (!entry || result.fallbackLocale) return new Response(null, { status: 404 });
+if (Astro.cache?.enabled) {
+  Astro.cache.set(result.cacheHint);
+  Astro.cache.set(profileResult.cacheHint);
+  Astro.cache.set(identityResult.cacheHint);
+}
+// Home is backed by a translated Page entry for CMS editing, but its only
+// public route is the structural locale root: /, /fr/, /de/, etc.
+const isHome = entry.data.id === profileResult.portraitEntry?.data.id;
+if (isHome) {
+  return Astro.redirect(`${homeHref(locale)}${Astro.url.search}`, 301);
+}
+// Preserve the About composition when its localized public slug changes.
+const isAbout = entry.data.id === profileResult.entry?.data.id;
+const aboutCopy = aboutPageCopyFor(locale);
+
+let researchHref = "";
+let patentsHref = "";
+if (isAbout) {
+  const [localizedCategories, sourceCategories] = await Promise.all([
+    getTaxonomyTermsWithCacheHint("category", { locale, includeCounts: false }),
+    getTaxonomyTermsWithCacheHint("category", { locale: "en", includeCounts: false }),
+  ]);
+  if (Astro.cache?.enabled) {
+    Astro.cache.set(localizedCategories.cacheHint);
+    Astro.cache.set(sourceCategories.cacheHint);
+  }
+
+  const categoryBySourceSlug = (sourceSlug: string) =>
+    localizedCategories.data.find(
+      (term) => sourceTermSlug(sourceCategories.data, term) === sourceSlug,
+    );
+  const researchTerm = categoryBySourceSlug("researches");
+  const patentsTerm = categoryBySourceSlug("patents");
+  if (!researchTerm || !patentsTerm) {
+    return new Response("Localized About links are unavailable", { status: 500 });
+  }
+  researchHref = termHref("category", researchTerm, locale);
+  patentsHref = termHref("category", patentsTerm, locale);
+}
+
+let aboutMetrics: { value: string; label: string; href: string }[] = [];
+if (isAbout) {
+  aboutMetrics = [
+    {
+      value: "20+",
+      label: aboutCopy.metrics.years,
+      href: entryHref("pages", entry, locale),
+    },
+    {
+      value: "70+",
+      label: aboutCopy.metrics.patents,
+      href: patentsHref,
+    },
+    {
+      value: "70+",
+      label: aboutCopy.metrics.publications,
+      href: researchHref,
+    },
+  ];
+}
+const profileEntry =
+  profileResult.fallbackLocale || !profileResult.entry
+    ? null
+    : restoreSeedMedia(
+        profileResult.entry,
+        "pages",
+        Astro.url.origin,
+        resolveMediaUrl,
+      );
+const profile = profileEntry
+  ? {
+      title: profileEntry.data.title,
+      excerpt: profileEntry.data.excerpt,
+      content: (profileEntry.data.content ?? []).slice(0, 12),
+      image:
+        firstContentImage(profileEntry.data.content) ??
+        firstContentImage(
+          profileResult.portraitEntry
+            ? restoreSeedMedia(
+                profileResult.portraitEntry,
+                "pages",
+                Astro.url.origin,
+                resolveMediaUrl,
+              ).data.content
+            : [],
+        ),
+      href: entryHref("pages", profileEntry, locale),
+    }
+  : null;
+
+const seo = getSeoMeta(entry, {
+  siteTitle: identityResult.identity.siteTitle,
+  siteUrl: Astro.url.origin,
+  path: entryHref("pages", entry, locale),
+  defaultOgImage: resolveMediaUrl(entry.data.featured_image, Astro.url.origin),
+});
+const terms: { label: string; href: string }[] = [];
+const breadcrumbs = [
+  { label: messages.shell.home, href: homeHref(locale) },
+  { label: entry.data.title, href: entryHref("pages", entry, locale) },
+];
+const gallery: { image: import("emdash").MediaValue | string }[] = [];
+const date = undefined;
+const aboutLinks = {
+  researchHref,
+  patentsHref,
+  contactHref: `${homeHref(locale)}#contact-home`,
+};
+---
+
+<Base
+  title={seo.title}
+  pageTitle={seo.ogTitle}
+  description={seo.description}
+  image={seo.ogImage}
+  canonical={seo.canonical}
+  robots={seo.robots}
+  content={{ collection: "pages", id: entry.data.id, slug: entry.id }}
+>
+  {isAbout ? (
+    <AboutPage
+      title={entry.data.title}
+      excerpt={entry.data.excerpt}
+      body={entry.data.content ?? []}
+      {locale}
+      titleEdit={entry.edit.title}
+      bodyEdit={entry.edit.content}
+      portrait={profile?.image}
+      metrics={aboutMetrics}
+      {...aboutLinks}
+    />
+  ) : (
+    <ResearchDetail
+      {locale}
+      title={entry.data.title}
+      titleEdit={entry.edit.title}
+      excerpt={entry.data.excerpt}
+      body={entry.data.content ?? []}
+      bodyEdit={entry.edit.content}
+      {breadcrumbs}
+      {profile}
+      {terms}
+      {date}
+      {gallery}
+      isPage={true}
+    />
+  )}
+</Base>

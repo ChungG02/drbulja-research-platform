@@ -1,0 +1,36 @@
+---
+import { Image } from "emdash/ui";
+import type { ArchiveItem } from "@site/config/research";
+import type { SiteLocale } from "@site/config/locale";
+import { editorialText } from "@site/config/editorial-copy";
+interface Props {
+  locale: SiteLocale;
+  item: ArchiveItem;
+  compact?: boolean;
+  headingLevel?: 2 | 3 | 4;
+}
+const { locale, item, compact = false, headingLevel = 2 } = Astro.props;
+const t = (key: Parameters<typeof editorialText>[1]) => editorialText(locale, key);
+const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
+---
+
+<article
+  class:list={["research-entry", { "entry-compact": compact }]}
+  data-entry
+  data-title={item.title.toLocaleLowerCase()}
+>
+  <a href={item.href} class="entry-art" aria-label={item.title}>
+    {item.image ? (
+      <Image image={item.image} />
+    ) : (
+      <span class="media-placeholder">{t("imageUnavailable")}</span>
+    )}
+  </a>
+  <div class="entry-copy">
+    <Heading class="entry-title">
+      <a href={item.href}>{item.title}</a>
+    </Heading>
+    {item.excerpt && <p>{item.excerpt}</p>}
+    {item.date && <time>{item.date}</time>}
+  </div>
+</article>

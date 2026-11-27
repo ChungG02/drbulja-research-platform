@@ -1,0 +1,80 @@
+/*
+ * Site-wide card media policy.
+ * Technical figures must remain fully visible; hero, portrait and prose images
+ * are intentionally excluded.
+ */
+.public-site-root
+  :is(
+    .entry-art,
+    .post-card__image,
+    .product-card__image,
+    .service-visual,
+    .ah-work-image,
+    .ah-practice-image,
+    .home-story-figure,
+    .home-device-image,
+    .home-patent-figure,
+    .home-knowledge-image,
+    .scientific-figure-container,
+    .device-image-shell,
+    .patent-figure-frame,
+    .knowledge-image,
+    .feature-art,
+    .research-feature-media,
+    .research-card-media,
+    .featured-image-mat,
+    .card-image-wrap,
+    .workshop-figure,
+    .workshop-practice-image,
+    .patent-record-figure,
+    .product-feature-media,
+    .product-figure,
+    .product-row-media,
+    .tutorial-figure,
+    .solution-media,
+    .service-media,
+    .service-ref-media,
+    .service-resources-grid .emdash-image
+  )
+  img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+}
+
+.public-site-root
+  :is(
+    .entry-art,
+    .post-card__image,
+    .product-card__image,
+    .service-visual,
+    .ah-work-image,
+    .ah-practice-image,
+    .home-story-figure,
+    .home-device-image,
+    .home-patent-figure,
+    .home-knowledge-image,
+    .scientific-figure-container,
+    .device-image-shell,
+    .patent-figure-frame,
+    .knowledge-image,
+    .feature-art,
+    .research-feature-media,
+    .research-card-media,
+    .featured-image-mat,
+    .card-image-wrap,
+    .workshop-figure,
+    .workshop-practice-image,
+    .patent-record-figure,
+    .product-feature-media,
+    .product-figure,
+    .product-row-media,
+    .tutorial-figure,
+    .solution-media,
+    .service-media,
+    .service-ref-media
+  ) {
+  background-color: #f2f2ee;
+}

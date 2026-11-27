@@ -1,0 +1,142 @@
+/* Public Client behavior only; never applies to the EmDash Admin. */
+.public-site-root {
+  --site-motion-fast: 220ms;
+  --site-motion-reveal: 650ms;
+  --site-motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.public-site-root .reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--color-brand);
+  z-index: 70;
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+.public-site-root .motion-reveal {
+  transition:
+    opacity var(--site-motion-reveal) var(--site-motion-ease),
+    translate var(--site-motion-reveal) var(--site-motion-ease);
+}
+.public-site-root .motion-pending {
+  opacity: 0;
+  translate: 0 18px;
+}
+.public-site-root
+  :is(
+    .research-entry,
+    .service-tile,
+    .ah-focus-card,
+    .ah-project-card,
+    .aa-spotlight-card,
+    .aa-entry
+  ) {
+  transition:
+    opacity var(--site-motion-reveal) var(--site-motion-ease),
+    translate var(--site-motion-reveal) var(--site-motion-ease),
+    transform var(--site-motion-fast) var(--site-motion-ease),
+    background var(--site-motion-fast),
+    border-color var(--site-motion-fast),
+    box-shadow var(--site-motion-fast);
+}
+.public-site-root :is(.service-tile, .ah-project-card):hover {
+  background: color-mix(in srgb, var(--color-brand) 4%, var(--color-bg-subtle));
+  box-shadow: 0 10px 30px #0000001a;
+}
+.public-site-root .research-entry {
+  position: relative;
+}
+.public-site-root .research-entry::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-brand);
+  transition: width var(--site-motion-fast) var(--site-motion-ease);
+}
+.public-site-root .research-entry:hover::after {
+  width: 72px;
+}
+.public-site-root .research-entry .entry-title a {
+  transition: color var(--site-motion-fast) var(--site-motion-ease);
+}
+.public-site-root .research-entry:hover .entry-title a {
+  color: color-mix(in srgb, var(--color-brand) 82%, white);
+}
+.public-site-root :is(.entry-art, .service-visual, .ah-project-image) {
+  overflow: hidden;
+}
+.public-site-root .service-visual img {
+  transition: transform 500ms var(--site-motion-ease);
+}
+.public-site-root .service-visual:hover img {
+  transform: scale(1.035);
+}
+.public-site-root
+  :is(
+    .text-link,
+    .download-link,
+    .term-filters a,
+    .archive-pagination a,
+    .ah-text-link,
+    .ah-resource-links a,
+    .academic-footer a
+  ) {
+  transition:
+    color var(--site-motion-fast),
+    opacity var(--site-motion-reveal) var(--site-motion-ease),
+    translate var(--site-motion-reveal) var(--site-motion-ease),
+    transform var(--site-motion-fast) var(--site-motion-ease),
+    background var(--site-motion-fast),
+    border-color var(--site-motion-fast);
+}
+.public-site-root
+  :is(
+    .download-link,
+    .term-filters a,
+    .archive-pagination a,
+    .ah-resource-links a
+  ):hover {
+  border-color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+}
+.public-site-root .academic-home .ah-portrait img {
+  filter: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.public-site-root) {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-site-root .motion-reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .public-site-root .reading-progress {
+    display: none;
+  }
+  .public-site-root
+    :is(.entry-art, .service-visual, .ah-publication-image)
+    img {
+    transition: none;
+    transform: none;
+  }
+  .public-site-root .research-entry::after,
+  .public-site-root .research-entry .entry-title a {
+    transition: none;
+  }
+}
+@media print {
+  .public-site-root .motion-pending {
+    opacity: 1;
+    translate: none;
+  }
+  .public-site-root .reading-progress {
+    display: none;
+  }
+}

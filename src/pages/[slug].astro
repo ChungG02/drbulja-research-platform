@@ -1,0 +1,21 @@
+---
+/**
+ * WordPress-compatible root permalinks for imported Pages, Posts and Products.
+ * Keep the EmDash detail renderers as the single content/inline-edit owner.
+ */
+import {
+  wordpressInternalRoute,
+  wordpressRouteForPath,
+} from "@site/config/wordpress-permalinks";
+
+const originalPath = Astro.url.pathname;
+const route = wordpressRouteForPath(originalPath);
+const internalRoute = wordpressInternalRoute(originalPath);
+
+if (!route || !internalRoute) return new Response(null, { status: 404 });
+if (originalPath !== route.canonicalPath) {
+  return Astro.redirect(`${route.canonicalPath}${Astro.url.search}`, 301);
+}
+
+return Astro.rewrite(`${internalRoute}${Astro.url.search}`);
+---

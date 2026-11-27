@@ -1,0 +1,151 @@
+---
+import type { MediaValue, PortableTextBlock } from "emdash";
+import type { HTMLAttributes } from "astro/types";
+import { PortableText } from "emdash/ui";
+import ScientificHtml from "./ScientificHtml.astro";
+import ScientificImage from "./ScientificImage.astro";
+import { Container, Rail, Cluster, Grid, Sticky } from "@structure";
+import { Prose, ContentGallery } from "@components/content";
+import { Breadcrumbs, type BreadcrumbItemData } from "@components/navigation";
+import { PostComments } from "@components/post";
+import { Lightbox } from "@components/media";
+import EntryRow from "./EntryRow.astro";
+import ProfileSidebar from "./ProfileSidebar.astro";
+import {
+  type ArchiveItem,
+  type ProfileData,
+} from "@site/config/research";
+import type { SiteLocale } from "@site/config/locale";
+import { editorialText } from "@site/config/editorial-copy";
+interface Props {
+  locale: SiteLocale;
+  title: string;
+  excerpt?: string | null;
+  body: PortableTextBlock[];
+  titleEdit?: HTMLAttributes<"h1">;
+  bodyEdit?: HTMLAttributes<"div">;
+  breadcrumbs: BreadcrumbItemData[];
+  profile?: ProfileData | null;
+  terms?: { label: string; href: string }[];
+  date?: string;
+  authors?: string[];
+  resourceUrl?: string | null;
+  resourceLabel?: string | null;
+  contentId?: string;
+  gallery?: { image: MediaValue | string }[];
+  isPage?: boolean;
+  related?: ArchiveItem[];
+}
+const {
+  locale,
+  title,
+  excerpt,
+  body,
+  titleEdit = {},
+  bodyEdit = {},
+  breadcrumbs,
+  profile,
+  terms = [],
+  date,
+  authors = [],
+  resourceUrl,
+  resourceLabel,
+  contentId,
+  gallery = [],
+  isPage = false,
+  related = [],
+} = Astro.props;
+const t = (key: Parameters<typeof editorialText>[1]) => editorialText(locale, key);
+const group = breadcrumbs.length > 2 ? breadcrumbs[1] : null;
+---
+
+<section class="archive-banner detail-banner">
+  <Container>
+    {group && <p class="detail-group">{group.label}</p>}
+    <Breadcrumbs items={breadcrumbs} label={t("breadcrumb")} />
+  </Container>
+</section>
+<Container class:list={["archive-body", { "about-body": isPage }]}>
+  <Rail width="lg" gap="md" align="stretch" class="research-rail">
+    <article class="scientific-article">
+      <h1 {...titleEdit}>{title}</h1>
+      {(date || authors.length > 0 || resourceUrl) && (
+        <Cluster class="detail-meta" gap="md">
+          {authors.length > 0 && (
+            <span>
+              {t("author")}: <b>{authors.join(", ")}</b>
+            </span>
+          )}
+          {date && (
+            <span>
+              {t("date")}: <time>{date}</time>
+            </span>
+          )}
+          {resourceUrl && (
+            <a href={resourceUrl} class="download-link">
+              <svg
+                class="download-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>{resourceLabel || t("downloadHere")}</span>
+            </a>
+          )}
+        </Cluster>
+      )}
+      {isPage && excerpt && <p class="page-intro">{excerpt}</p>}
+      <Lightbox>
+        <Prose id="research-content" {...bodyEdit}>
+          <PortableText
+            value={body}
+            components={{
+              type: { htmlBlock: ScientificHtml, image: ScientificImage },
+            }}
+          />
+        </Prose>
+        {gallery.length > 0 && (
+          <ContentGallery items={gallery} title={t("gallery")} />
+        )}
+      </Lightbox>
+      {terms.length > 0 && (
+        <nav class="term-filters" aria-label={t("topics")}>
+          {terms.map((t) => (
+            <a href={t.href}>
+              <span>{t.label}</span>
+              <span class="term-arrow" data-entry-arrow aria-hidden="true">↗︎</span>
+            </a>
+          ))}
+        </nav>
+      )}
+      {contentId && (
+        <PostComments contentId={contentId} title={t("leaveReply")} />
+      )}
+      {related.length > 0 && (
+        <section class="related-entries">
+          <h2>{t("otherEntries")}</h2>
+          <Grid columns={1} gap="none">
+            {related.map((item) => (
+              <EntryRow {locale} {item} compact headingLevel={3} />
+            ))}
+          </Grid>
+        </section>
+      )}
+    </article>
+    <Sticky
+      slot="rail"
+      class="profile-sticky"
+      style="--sticky-offset: calc(var(--nav-height) + var(--spacing-4));"
+    >
+      <ProfileSidebar {locale} profile={profile} />
+    </Sticky>
+  </Rail>
+</Container>
