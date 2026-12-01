@@ -41,6 +41,8 @@
     "verify:advisories": "node scripts/verify-advisories.mjs",
     "verify:changed": "node scripts/verify-changed.mjs",
     "verify:chatbot": "node --experimental-strip-types scripts/verify-chatbot.mjs && tsc -p tsconfig.chatbot.json --pretty false",
+    "chatbot:usage-report": "node --experimental-strip-types scripts/chatbot-usage-report.mjs",
+    "chatbot:benchmark": "node scripts/chatbot-model-benchmark.mjs",
     "verify:wordpress-urls": "node scripts/verify-wordpress-permalinks.mjs",
     "analyze:unused": "knip --cache --no-progress --reporter compact --no-exit-code"
   },

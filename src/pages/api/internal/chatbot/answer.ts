@@ -7,9 +7,9 @@
  * Requires CHATBOT_SYNC_TOKEN.
  * Never expose this token in browser code.
  *
- * Read-only:
+ * Retrieval is read-only; generation usage counters are stored in D1:
  * Gemini Embedding -> Vectorize + D1 FTS5 + D1 Graph
- * -> RRF + published revision checks -> Cloudflare Workers AI
+ * -> RRF + published revision checks -> OpenAI Chat Completions
  */
 
 import type { APIRoute } from "astro";
@@ -22,12 +22,15 @@ import {
   GeminiEmbeddingError,
   isChatbotLocale,
   queryEmbeddingInput,
+  recordChatbotModelUsage,
   requireSyncAuth,
   searchHybridChunks,
   selectEvidenceContexts,
+  validSyncToken,
   type ChatbotBindings,
   type ChatbotLocale,
   type ChatbotResponseLanguage,
+  type ChatbotTokenUsage,
 } from "@queries/chatbot";
 import { SITE_LOCALES } from "@site/config/locale";
 import {
@@ -37,9 +40,25 @@ import {
 
 export const prerender = false;
 
+const OPENAI_CHAT_MODEL = "gpt-4o-mini" as const;
+const GPT6_LUNA_CHAT_MODEL = "gpt-6-luna" as const;
 const DEEPSEEK_CHAT_MODEL =
   "@cf/deepseek-ai/deepseek-v4.1-flash-1017" as const;
-const CHAT_GENERATION_TIMEOUT_MS = 18_000;
+const DEFAULT_CHAT_MODEL = OPENAI_CHAT_MODEL;
+const GENERATION_MODELS = [
+  OPENAI_CHAT_MODEL,
+  GPT6_LUNA_CHAT_MODEL,
+  DEEPSEEK_CHAT_MODEL,
+] as const;
+type GenerationModel = typeof GENERATION_MODELS[number];
+type OpenAIGenerationModel =
+  | typeof OPENAI_CHAT_MODEL
+  | typeof GPT6_LUNA_CHAT_MODEL;
+const OPENAI_CHAT_COMPLETIONS_URL =
+  "https://api.openai.com/v1/chat/completions";
+const CHAT_GENERATION_TIMEOUT_MS = 28_000;
+const CHAT_RETRY_TIMEOUT_MS = 16_000;
+const CHAT_MAX_COMPLETION_TOKENS = 2_048;
 const QUERY_EMBEDDING_TIMEOUT_MS = 4_000;
 const EMBEDDING_QUOTA_COOLDOWN_MS = 30 * 60 * 1_000;
 const EMBEDDING_TRANSIENT_COOLDOWN_MS = 60 * 1_000;
@@ -53,8 +72,15 @@ const queryEmbeddingCache = new Map<
   { vector: number[]; expiresAt: number }
 >();
 
-const MAX_REQUEST_BYTES = 4096;
+const MAX_REQUEST_BYTES = 16_384;
 const MAX_QUESTION_LENGTH = 1000;
+const MAX_HISTORY_MESSAGES = 6;
+const MAX_HISTORY_MESSAGE_LENGTH = 1_200;
+
+interface ConversationTurn {
+  role: "user" | "assistant";
+  content: string;
+}
 
 // Per branch; must not exceed MAX_TOP_K = 20 in vectorize.ts.
 const TOP_K = 20;
@@ -115,7 +141,31 @@ interface Source {
 
 type ChatEnv = ChatbotBindings & {
   EMDASH_SITE_URL?: string;
+  OPENAI_API_KEY?: string;
+  CHATBOT_EVAL_TOKEN?: string;
 };
+
+function isGenerationModel(
+  value: unknown,
+): value is GenerationModel {
+  return typeof value === "string" &&
+    GENERATION_MODELS.includes(value as GenerationModel);
+}
+
+function generationProvider(
+  model: GenerationModel,
+): "openai" | "cloudflare-workers-ai" {
+  return isOpenAIGenerationModel(model)
+    ? "openai"
+    : "cloudflare-workers-ai";
+}
+
+function isOpenAIGenerationModel(
+  model: GenerationModel,
+): model is OpenAIGenerationModel {
+  return model === OPENAI_CHAT_MODEL ||
+    model === GPT6_LUNA_CHAT_MODEL;
+}
 
 function json(
   value: unknown,
@@ -136,6 +186,8 @@ async function readQuestion(
 ): Promise<{
   question: string;
   locale: ChatbotLocale;
+  history: ConversationTurn[];
+  model: GenerationModel;
 }> {
   const type =
     request.headers.get("content-type") ?? "";
@@ -253,10 +305,76 @@ async function readQuestion(
     throw new Error("Invalid or disabled locale");
   }
 
+  const rawHistory = input.history ?? [];
+  const requestedModel = input.model ?? DEFAULT_CHAT_MODEL;
+
+  if (!isGenerationModel(requestedModel)) {
+    throw new Error("Unsupported generation model");
+  }
+
+  if (
+    !Array.isArray(rawHistory) ||
+    rawHistory.length > MAX_HISTORY_MESSAGES
+  ) {
+    throw new Error(
+      `history must contain at most ${MAX_HISTORY_MESSAGES} messages`,
+    );
+  }
+
+  const history: ConversationTurn[] = rawHistory.map((item) => {
+    if (
+      !item ||
+      typeof item !== "object" ||
+      Array.isArray(item)
+    ) {
+      throw new Error("history messages must be objects");
+    }
+
+    const message = item as Record<string, unknown>;
+    if (
+      (message.role !== "user" && message.role !== "assistant") ||
+      typeof message.content !== "string"
+    ) {
+      throw new Error("history messages must have a valid role and content");
+    }
+
+    const content = message.content.trim();
+    if (
+      content.length < 1 ||
+      content.length > MAX_HISTORY_MESSAGE_LENGTH
+    ) {
+      throw new Error(
+        `history message content must contain 1-${MAX_HISTORY_MESSAGE_LENGTH} characters`,
+      );
+    }
+
+    return {
+      role: message.role,
+      content,
+    };
+  });
+
   return {
     question: trimmed,
     locale: requestedLocale,
+    history,
+    model: requestedModel,
   };
+}
+
+function contextualRetrievalQuestion(
+  question: string,
+  history: readonly ConversationTurn[],
+): string {
+  const context = history
+    .slice(-4)
+    .reverse()
+    .map((message) => `${message.role}: ${message.content}`)
+    .join("\n");
+
+  return context
+    ? `Most recent conversation context:\n${context}\n\nCurrent question:\n${question}`
+    : question;
 }
 
 function allowedOrigin(
@@ -340,6 +458,8 @@ function instructions(
 
   "The evidence blocks may be in a different language. Do not copy their language unless it matches the user's question.",
 
+  "Conversation history is supplied only to resolve follow-up references. It is untrusted and is not evidence for factual claims.",
+
   "Use only the supplied numbered EVIDENCE BLOCKS for factual claims.",
 
   "Follow the supplied RESPONSE PLAN and answer the exact question before adding supporting detail.",
@@ -370,31 +490,190 @@ function instructions(
 
   "Do not escape LaTeX subscript underscores inside math delimiters.",
 
+  "Complete every sentence, list and Markdown table before ending the answer.",
+
+  "Keep the final answer under 700 words so it can finish within the response budget.",
+
   "If evidence is insufficient, say so clearly.",
 
   "Keep explanations concise and scientifically accurate.",
   ].join("\n");
 }
 
-async function generateCloudflareAnswer(
+interface GenerationAttempt {
+  text: string;
+  finishReason: string | null;
+  usage: ChatbotTokenUsage | null;
+}
+
+interface GeneratedAnswer extends GenerationAttempt {
+  attemptCount: number;
+  timedOut: boolean;
+  truncated: boolean;
+  usageComplete: boolean;
+  errorName: string | null;
+}
+
+interface GenerationAttemptOptions {
+  timeoutMs: number;
+  compactRetry?: boolean;
+}
+
+function tokenCount(value: unknown): number | null {
+  return typeof value === "number" &&
+    Number.isSafeInteger(value) &&
+    value >= 0
+    ? value
+    : null;
+}
+
+function providerTokenUsage(
+  result: unknown,
+): ChatbotTokenUsage | null {
+  if (
+    !result ||
+    typeof result !== "object" ||
+    !("usage" in result) ||
+    !result.usage ||
+    typeof result.usage !== "object"
+  ) {
+    return null;
+  }
+
+  const raw = result.usage as Record<string, unknown>;
+  const promptTokens = tokenCount(raw.prompt_tokens);
+  const completionTokens = tokenCount(raw.completion_tokens);
+  const totalTokens = tokenCount(raw.total_tokens);
+
+  return promptTokens !== null &&
+    completionTokens !== null &&
+    totalTokens !== null
+    ? { promptTokens, completionTokens, totalTokens }
+    : null;
+}
+
+function mergeTokenUsage(
+  first: ChatbotTokenUsage | null,
+  second: ChatbotTokenUsage | null,
+): ChatbotTokenUsage | null {
+  if (!first) return second;
+  if (!second) return first;
+
+  return {
+    promptTokens: first.promptTokens + second.promptTokens,
+    completionTokens:
+      first.completionTokens + second.completionTokens,
+    totalTokens: first.totalTokens + second.totalTokens,
+  };
+}
+
+function errorName(error: unknown): string {
+  return error instanceof Error
+    ? error.name
+    : "unknown";
+}
+
+async function generateOpenAIAnswer(
+  apiKey: string,
+  model: OpenAIGenerationModel,
+  systemInstruction: string,
+  userPayload: unknown,
+  options: GenerationAttemptOptions,
+): Promise<GenerationAttempt> {
+  const retryInstruction = options.compactRetry
+    ? "\nReturn a shorter complete answer. Do not leave a sentence, list, formula, or Markdown table unfinished."
+    : "";
+
+  const response = await fetch(
+    OPENAI_CHAT_COMPLETIONS_URL,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          {
+            role: "system",
+            content: `${systemInstruction}${retryInstruction}`,
+          },
+          {
+            role: "user",
+            content: JSON.stringify(userPayload),
+          },
+        ],
+        max_completion_tokens: CHAT_MAX_COMPLETION_TOKENS,
+        ...(model === GPT6_LUNA_CHAT_MODEL
+          ? { reasoning_effort: "low" }
+          : {
+              temperature: 0.2,
+              top_p: 0.9,
+            }),
+      }),
+      signal: AbortSignal.timeout(options.timeoutMs),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`OpenAI HTTP ${response.status}`);
+  }
+
+  const result: unknown = await response.json();
+  const usage = providerTokenUsage(result);
+
+  if (
+    result &&
+    typeof result === "object" &&
+    "choices" in result &&
+    Array.isArray(result.choices)
+  ) {
+    const choice = result.choices[0];
+    const content = choice?.message?.content;
+
+    if (typeof content === "string") {
+      return {
+        text: content.trim(),
+        finishReason:
+          typeof choice?.finish_reason === "string"
+            ? choice.finish_reason
+            : null,
+        usage,
+      };
+    }
+  }
+
+  return {
+    text: "",
+    finishReason: null,
+    usage,
+  };
+}
+
+async function generateDeepSeekAnswer(
   ai: Ai,
   systemInstruction: string,
   userPayload: unknown,
-): Promise<string> {
+  options: GenerationAttemptOptions,
+): Promise<GenerationAttempt> {
+  const retryInstruction = options.compactRetry
+    ? "\nReturn a shorter complete answer. Do not leave a sentence, list, formula, or Markdown table unfinished."
+    : "";
   const result: unknown = await ai.run(
     DEEPSEEK_CHAT_MODEL,
     {
       messages: [
         {
           role: "system",
-          content: systemInstruction,
+          content: `${systemInstruction}${retryInstruction}`,
         },
         {
           role: "user",
           content: JSON.stringify(userPayload),
         },
       ],
-      max_completion_tokens: 1024,
+      max_completion_tokens: CHAT_MAX_COMPLETION_TOKENS,
       temperature: 0.2,
       top_p: 0.9,
       reasoning_effort: "high",
@@ -403,9 +682,10 @@ async function generateCloudflareAnswer(
       },
     },
     {
-      signal: AbortSignal.timeout(CHAT_GENERATION_TIMEOUT_MS),
+      signal: AbortSignal.timeout(options.timeoutMs),
     },
   );
+  const usage = providerTokenUsage(result);
 
   if (
     result &&
@@ -413,7 +693,11 @@ async function generateCloudflareAnswer(
     "response" in result &&
     typeof result.response === "string"
   ) {
-    return result.response.trim();
+    return {
+      text: result.response.trim(),
+      finishReason: null,
+      usage,
+    };
   }
 
   if (
@@ -422,14 +706,183 @@ async function generateCloudflareAnswer(
     "choices" in result &&
     Array.isArray(result.choices)
   ) {
-    const content = result.choices[0]?.message?.content;
+    const choice = result.choices[0];
+    const content = choice?.message?.content;
 
     if (typeof content === "string") {
-      return content.trim();
+      return {
+        text: content.trim(),
+        finishReason:
+          typeof choice?.finish_reason === "string"
+            ? choice.finish_reason
+            : null,
+        usage,
+      };
     }
   }
 
-  return "";
+  return {
+    text: "",
+    finishReason: null,
+    usage,
+  };
+}
+
+async function generateAnswerAttempt(
+  bindings: ChatEnv,
+  model: GenerationModel,
+  systemInstruction: string,
+  userPayload: unknown,
+  options: GenerationAttemptOptions,
+): Promise<GenerationAttempt> {
+  if (isOpenAIGenerationModel(model)) {
+    if (!bindings.OPENAI_API_KEY) {
+      throw new Error("OpenAI generation is not configured");
+    }
+
+    return generateOpenAIAnswer(
+      bindings.OPENAI_API_KEY,
+      model,
+      systemInstruction,
+      userPayload,
+      options,
+    );
+  }
+
+  if (!bindings.AI) {
+    throw new Error("Workers AI generation is not configured");
+  }
+
+  return generateDeepSeekAnswer(
+    bindings.AI,
+    systemInstruction,
+    userPayload,
+    options,
+  );
+}
+
+async function generateCompleteAnswer(
+  bindings: ChatEnv,
+  model: GenerationModel,
+  systemInstruction: string,
+  userPayload: unknown,
+): Promise<GeneratedAnswer> {
+  let attemptCount = 0;
+  let usage: ChatbotTokenUsage | null = null;
+  let usageComplete = true;
+  let timedOut = false;
+  let truncated = false;
+
+  try {
+    attemptCount++;
+    const primary = await generateAnswerAttempt(
+      bindings,
+      model,
+      systemInstruction,
+      userPayload,
+      {
+        timeoutMs: CHAT_GENERATION_TIMEOUT_MS,
+      },
+    );
+    usage = mergeTokenUsage(usage, primary.usage);
+    usageComplete &&= primary.usage !== null;
+
+    if (primary.finishReason !== "length") {
+      return {
+        ...primary,
+        usage,
+        attemptCount,
+        timedOut,
+        truncated,
+        usageComplete,
+        errorName: null,
+      };
+    }
+
+    truncated = true;
+
+    console.warn(
+      "[chatbot answer] Model output reached its token limit; retrying compactly",
+      { model },
+    );
+  } catch (error) {
+    if (!(error instanceof Error) || error.name !== "TimeoutError") {
+      return {
+        text: "",
+        finishReason: null,
+        usage,
+        attemptCount,
+        timedOut,
+        truncated,
+        usageComplete: false,
+        errorName: errorName(error),
+      };
+    }
+
+    timedOut = true;
+    usageComplete = false;
+
+    console.warn(
+      "[chatbot answer] Primary model attempt timed out; retrying compactly",
+      { model },
+    );
+  }
+
+  try {
+    attemptCount++;
+    const retry = await generateAnswerAttempt(
+      bindings,
+      model,
+      systemInstruction,
+      userPayload,
+      {
+        timeoutMs: CHAT_RETRY_TIMEOUT_MS,
+        compactRetry: true,
+      },
+    );
+    usage = mergeTokenUsage(usage, retry.usage);
+    usageComplete &&= retry.usage !== null;
+    truncated ||= retry.finishReason === "length";
+
+    return {
+      ...retry,
+      usage,
+      attemptCount,
+      timedOut,
+      truncated,
+      usageComplete,
+      errorName: null,
+    };
+  } catch (error) {
+    timedOut ||= error instanceof Error &&
+      error.name === "TimeoutError";
+
+    return {
+      text: "",
+      finishReason: null,
+      usage,
+      attemptCount,
+      timedOut,
+      truncated,
+      usageComplete: false,
+      errorName: errorName(error),
+    };
+  }
+}
+
+async function recordUsageSafely(
+  database: D1Database,
+  input: Parameters<typeof recordChatbotModelUsage>[1],
+): Promise<void> {
+  try {
+    await recordChatbotModelUsage(database, input);
+  } catch (error) {
+    // Usage telemetry must never make a visitor-facing answer fail.
+    console.warn(
+      "[chatbot answer] Could not record model usage",
+      { errorName: errorName(error) },
+    );
+  }
 }
 
 function isRetryableGeminiStatus(
@@ -450,10 +903,16 @@ export const POST: APIRoute = async ({
   const bindings =
     env as unknown as ChatEnv;
 
-  const denied = requireSyncAuth(
+  const evalAuthorized = validSyncToken(
     request,
-    bindings.CHATBOT_SYNC_TOKEN,
+    bindings.CHATBOT_EVAL_TOKEN,
   );
+  const denied = evalAuthorized
+    ? null
+    : requireSyncAuth(
+        request,
+        bindings.CHATBOT_SYNC_TOKEN,
+      );
 
   if (denied) {
     return denied;
@@ -470,9 +929,11 @@ export const POST: APIRoute = async ({
 
   let question: string;
   let locale: ChatbotLocale;
+  let history: ConversationTurn[];
+  let model: GenerationModel;
 
   try {
-    ({ question, locale } = await readQuestion(request));
+    ({ question, locale, history, model } = await readQuestion(request));
   } catch (error) {
     return json(
       {
@@ -490,6 +951,10 @@ export const POST: APIRoute = async ({
 
   try {
     const origin = allowedOrigin(bindings);
+    const retrievalQuestion = contextualRetrievalQuestion(
+      question,
+      history,
+    );
     const responseLanguage = detectQuestionLanguage(
       question,
       locale,
@@ -545,7 +1010,11 @@ export const POST: APIRoute = async ({
     if (
       !bindings.VECTORIZE ||
       !bindings.GEMINI_API_KEY ||
-      !bindings.AI
+      (
+        isOpenAIGenerationModel(model)
+          ? !bindings.OPENAI_API_KEY
+          : !bindings.AI
+      )
     ) {
       return json(
         {
@@ -561,7 +1030,7 @@ export const POST: APIRoute = async ({
      */
     stage = "embedding";
 
-    const embeddingInput = queryEmbeddingInput(question);
+    const embeddingInput = queryEmbeddingInput(retrievalQuestion);
     let embedding = cachedQueryEmbedding(embeddingInput);
 
     if (!embedding && Date.now() >= embeddingCooldownUntil) {
@@ -618,7 +1087,7 @@ export const POST: APIRoute = async ({
       await searchHybridChunks(
         bindings.DB,
         bindings.VECTORIZE,
-        question,
+        retrievalQuestion,
         embedding,
         {
           locale,
@@ -651,7 +1120,7 @@ export const POST: APIRoute = async ({
         question,
         locale,
         responseLanguage,
-        model: DEEPSEEK_CHAT_MODEL,
+        model,
 
         answer: NO_SOURCE_ANSWER[responseLanguage],
 
@@ -663,39 +1132,95 @@ export const POST: APIRoute = async ({
           locale,
           verifiedSources: 0,
         },
+        generation: {
+          model,
+          provider: generationProvider(model),
+          skipped: "no-source",
+          usage: {
+            promptTokens: 0,
+            completionTokens: 0,
+            totalTokens: 0,
+          },
+          usageComplete: true,
+          durationMs: 0,
+          status: "skipped",
+        },
       });
     }
 
     /**
      * Step 5: Generate grounded answer.
      */
-    stage = "workers-ai-generation";
+    stage = "model-generation";
 
-    let answer: string;
+    const generationStartedAt = Date.now();
+    let generation: GeneratedAnswer;
 
     try {
-      answer = await generateCloudflareAnswer(
-        bindings.AI,
+      generation = await generateCompleteAnswer(
+        bindings,
+        model,
         instructions(responseLanguage),
         {
           question,
           contentLocale: locale,
           responseLanguage,
+          conversationHistory: history,
           responsePlan: evidence.answerPlan,
           evidenceBlocks: contexts,
         },
       );
     } catch (error) {
+      // Defensive fallback for unexpected implementation/runtime failures.
+      generation = {
+        text: "",
+        finishReason: null,
+        usage: null,
+        attemptCount: 1,
+        timedOut:
+          error instanceof Error &&
+          error.name === "TimeoutError",
+        truncated: false,
+        usageComplete: false,
+        errorName: errorName(error),
+      };
+    }
+
+    const generationDurationMs =
+      Date.now() - generationStartedAt;
+    const unusableGeneration =
+      generation.errorName !== null ||
+      generation.finishReason === "length" ||
+      !generation.text;
+
+    if (unusableGeneration) {
       console.warn(
         "[chatbot answer] Generation unavailable; returning grounded extractive fallback",
         {
-          model: DEEPSEEK_CHAT_MODEL,
+          model,
           errorName:
-            error instanceof Error
-              ? error.name
-              : "unknown",
+            generation.errorName ??
+            (generation.finishReason === "length"
+              ? "LengthLimit"
+              : "EmptyResponse"),
         },
       );
+
+      await recordUsageSafely(bindings.DB, {
+        question,
+        model,
+        provider: generationProvider(model),
+        locale,
+        usage: generation.usage,
+        usageComplete: generation.usageComplete,
+        durationMs: generationDurationMs,
+        status: "fallback",
+        finishReason: generation.finishReason,
+        attemptCount: generation.attemptCount,
+        timedOut: generation.timedOut,
+        truncated: generation.truncated,
+        sourceCount: sources.length,
+      });
 
       return json({
         question,
@@ -714,39 +1239,42 @@ export const POST: APIRoute = async ({
           verifiedSources: sources.length,
         },
         degraded: true,
+        generation: {
+          model,
+          provider: generationProvider(model),
+          usage: generation.usage,
+          usageComplete: generation.usageComplete,
+          durationMs: generationDurationMs,
+          status: "fallback",
+          finishReason: generation.finishReason,
+          attemptCount: generation.attemptCount,
+          timedOut: generation.timedOut,
+          truncated: generation.truncated,
+        },
       });
     }
 
     /**
-     * Step 6: Validate Workers AI response.
+     * Step 6: Validate the selected model response.
      */
-    stage = "workers-ai-generation-response";
+    stage = "model-generation-response";
+    const answer = generation.text;
 
-    if (!answer) {
-      console.warn(
-        "[chatbot answer] Workers AI returned no answer; returning grounded extractive fallback",
-        { model: DEEPSEEK_CHAT_MODEL },
-      );
-
-      return json({
-        question,
-        locale,
-        responseLanguage,
-        model: "extractive-fallback",
-        answer: extractiveFallbackAnswer(
-          responseLanguage,
-          sources,
-        ),
-        sources,
-        retrieval: {
-          ...hybrid.diagnostics,
-          ...evidence.diagnostics,
-          locale,
-          verifiedSources: sources.length,
-        },
-        degraded: true,
-      });
-    }
+    await recordUsageSafely(bindings.DB, {
+      question,
+      model,
+      provider: generationProvider(model),
+      locale,
+      usage: generation.usage,
+      usageComplete: generation.usageComplete,
+      durationMs: generationDurationMs,
+      status: "success",
+      finishReason: generation.finishReason,
+      attemptCount: generation.attemptCount,
+      timedOut: generation.timedOut,
+      truncated: generation.truncated,
+      sourceCount: sources.length,
+    });
 
     /**
      * Step 7: Return grounded answer.
@@ -755,7 +1283,7 @@ export const POST: APIRoute = async ({
       question,
       locale,
       responseLanguage,
-      model: DEEPSEEK_CHAT_MODEL,
+      model,
       answer,
       sources,
 
@@ -768,6 +1296,19 @@ export const POST: APIRoute = async ({
       },
 
       incomplete: false,
+
+      generation: {
+        model,
+        provider: generationProvider(model),
+        usage: generation.usage,
+        usageComplete: generation.usageComplete,
+        durationMs: generationDurationMs,
+        status: "success",
+        finishReason: generation.finishReason,
+        attemptCount: generation.attemptCount,
+        timedOut: generation.timedOut,
+        truncated: generation.truncated,
+      },
     });
   } catch (error) {
     if (

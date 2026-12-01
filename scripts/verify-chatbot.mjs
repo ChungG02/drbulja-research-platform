@@ -68,6 +68,11 @@ import {
   detectQuestionLanguage,
 } from "../src/queries/chatbot/response-language.ts";
 
+import {
+  sharedQuestionCount,
+  summarizeChatbotUsage,
+} from "../src/queries/chatbot/usage.ts";
+
 const root = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "..",
@@ -84,6 +89,7 @@ const requiredFiles = [
   "src/queries/chatbot/evidence.ts",
   "src/queries/chatbot/response-language.ts",
   "src/queries/chatbot/structured-query.ts",
+  "src/queries/chatbot/usage.ts",
   "src/queries/chatbot/sync.ts",
   "src/queries/chatbot/scheduled-sync.ts",
   "src/queries/chatbot/auth.ts",
@@ -98,8 +104,13 @@ const requiredFiles = [
   "migrations/0001_chatbot_hybrid_search.sql",
   "migrations/0002_chatbot_multilingual_sync.sql",
   "migrations/0003_chatbot_graph_search.sql",
+  "migrations/0004_chatbot_model_usage.sql",
 
   "scripts/chatbot-sync.mjs",
+  "scripts/chatbot-usage-report.mjs",
+  "scripts/chatbot-model-benchmark.mjs",
+  "scripts/build-chatbot-benchmark-report.ps1",
+  "benchmarks/drbulja-chatbot-30-questions.json",
 ];
 
 /**
@@ -204,6 +215,25 @@ function validateFiles() {
     "Deleting an authoritative chunk must remove its graph evidence",
   );
 
+  const usageMigration = readFileSync(
+    path.join(
+      root,
+      "migrations/0004_chatbot_model_usage.sql",
+    ),
+    "utf8",
+  );
+
+  assert.match(
+    usageMigration,
+    /CREATE TABLE IF NOT EXISTS chatbot_model_usage/i,
+    "Model comparisons require persistent D1 usage measurements",
+  );
+  assert.doesNotMatch(
+    usageMigration,
+    /question_text|answer_text|ip_address/i,
+    "Usage measurements must not retain raw visitor content or IP addresses",
+  );
+
   const hybridRoute = readFileSync(
     path.join(
       root,
@@ -233,44 +263,144 @@ function validateFiles() {
 
   assert.match(
     answerRoute,
+    /const OPENAI_CHAT_MODEL = "gpt-4o-mini"/,
+    "Answer generation must use the selected OpenAI gpt-4o-mini model",
+  );
+
+  assert.match(
+    answerRoute,
+    /https:\/\/api\.openai\.com\/v1\/chat\/completions/,
+    "Answer generation must use the OpenAI Chat Completions endpoint",
+  );
+
+  assert.match(
+    answerRoute,
+    /signal: AbortSignal\.timeout\(options\.timeoutMs\)/,
+    "OpenAI generation must have a bounded timeout",
+  );
+
+  assert.match(
+    answerRoute,
     /"@cf\/deepseek-ai\/deepseek-v4\.1-flash-1017"/,
-    "Answer generation must use the selected Cloudflare DeepSeek model",
+    "The protected benchmark must support the selected Cloudflare DeepSeek model",
   );
 
   assert.match(
     answerRoute,
-    /generateCloudflareAnswer\(/,
-    "Answer generation must use the Cloudflare Workers AI binding",
+    /const GPT6_LUNA_CHAT_MODEL = "gpt-6-luna"/,
+    "The protected benchmark must support the selected OpenAI GPT-6 Luna model",
   );
 
   assert.match(
     answerRoute,
-    /signal: AbortSignal\.timeout\(CHAT_GENERATION_TIMEOUT_MS\)/,
-    "Workers AI generation must have a bounded timeout",
+    /model === GPT6_LUNA_CHAT_MODEL[\s\S]*reasoning_effort: "low"/,
+    "GPT-6 Luna benchmark generation must use bounded low reasoning effort",
   );
 
-  assert.doesNotMatch(
+  assert.match(
     answerRoute,
-    /api\.openai\.com|OPENAI_CHAT_MODEL|generateOpenAIAnswer|gemini-3\.1-flash-lite|:generateContent|llama-3\.3-70b-instruct-fp8-fast/,
-    "Previous OpenAI, Gemini, and Llama generators must be disabled for a clean comparison",
+    /const DEFAULT_CHAT_MODEL = OPENAI_CHAT_MODEL/,
+    "Public chatbot traffic must continue to default to gpt-4o-mini",
+  );
+
+  assert.match(
+    answerRoute,
+    /CHATBOT_EVAL_TOKEN/,
+    "Benchmark model selection must require a separate internal token",
+  );
+
+  assert.match(
+    answerRoute,
+    /generateDeepSeekAnswer\(/,
+    "Benchmark generation must execute DeepSeek through Workers AI",
   );
 
   assert.match(
     answerRoute,
     /reasoning_effort: "high"/,
-    "DeepSeek generation must use high reasoning effort",
+    "DeepSeek benchmark generation must retain its tested high reasoning mode",
   );
 
   assert.match(
     answerRoute,
-    /max_completion_tokens: 1024/,
-    "DeepSeek output must use a bounded, non-deprecated token limit",
+    /CHAT_MAX_COMPLETION_TOKENS = 2_048/,
+    "OpenAI output must use a bounded token limit",
   );
 
   assert.match(
     answerRoute,
-    /result\.choices\[0\]\?\.message\?\.content/,
-    "DeepSeek Chat Completions output must be decoded",
+    /primary\.finishReason !== "length"/,
+    "A length-truncated OpenAI answer must not be returned to visitors",
+  );
+
+  assert.match(
+    answerRoute,
+    /contextualRetrievalQuestion\(/,
+    "Follow-up questions must use bounded conversation context for retrieval",
+  );
+
+  assert.match(
+    answerRoute,
+    /conversationHistory: history/,
+    "The generator must receive validated conversation history",
+  );
+
+  assert.match(
+    answerRoute,
+    /const choice = result\.choices\[0\]/,
+    "OpenAI Chat Completions output must be decoded",
+  );
+
+  assert.match(
+    answerRoute,
+    /prompt_tokens/,
+    "OpenAI prompt token usage must be captured",
+  );
+
+  assert.match(
+    answerRoute,
+    /recordChatbotModelUsage\(/,
+    "Model usage must be recorded for later comparison",
+  );
+
+  const publicAnswerRoute = readFileSync(
+    path.join(
+      root,
+      "src/pages/api/chatbot/ask.ts",
+    ),
+    "utf8",
+  );
+
+  assert.doesNotMatch(
+    publicAnswerRoute,
+    /model:\s*input\.model/,
+    "The public chatbot must not allow browser-selected generation models",
+  );
+
+  const benchmarkQuestions = JSON.parse(
+    readFileSync(
+      path.join(
+        root,
+        "benchmarks/drbulja-chatbot-30-questions.json",
+      ),
+      "utf8",
+    ),
+  );
+
+  assert.equal(
+    benchmarkQuestions.length,
+    30,
+    "The supplied benchmark must contain exactly 30 questions",
+  );
+  assert.deepEqual(
+    benchmarkQuestions.map((item) => item.number),
+    Array.from({ length: 30 }, (_, index) => index + 1),
+    "Benchmark question numbers must be unique and sequential",
+  );
+  assert.equal(
+    benchmarkQuestions[29].historyFrom,
+    29,
+    "Question 30 must retain its dependency on question 29",
   );
 
   assert.match(
@@ -299,8 +429,8 @@ function validateFiles() {
 
   assert.match(
     answerRoute,
-    /CHAT_GENERATION_TIMEOUT_MS = 18_000/,
-    "Workers AI generation must have a bounded latency budget",
+    /CHAT_GENERATION_TIMEOUT_MS = 28_000/,
+    "OpenAI generation must have a bounded latency budget",
   );
 
   assert.match(
@@ -990,6 +1120,87 @@ async function validateGraphIndexing() {
   );
 }
 
+function usageSample(overrides = {}) {
+  return {
+    id: 1,
+    questionId: "question-a",
+    model: "model-a",
+    provider: "provider-a",
+    locale: "en",
+    promptTokens: 100,
+    completionTokens: 50,
+    totalTokens: 150,
+    usageComplete: true,
+    durationMs: 1_000,
+    status: "success",
+    finishReason: "stop",
+    attemptCount: 1,
+    timedOut: false,
+    truncated: false,
+    sourceCount: 3,
+    createdAt: "2026-11-27 00:00:00",
+    ...overrides,
+  };
+}
+
+function validateUsageStatistics() {
+  const first = [
+    usageSample(),
+    usageSample({
+      id: 2,
+      questionId: "question-b",
+      promptTokens: 200,
+      completionTokens: 100,
+      totalTokens: 300,
+      durationMs: 2_000,
+    }),
+  ];
+  const second = [
+    usageSample({
+      id: 3,
+      questionId: "question-a",
+      model: "model-b",
+    }),
+    usageSample({
+      id: 4,
+      questionId: "question-c",
+      model: "model-b",
+      promptTokens: null,
+      completionTokens: null,
+      totalTokens: null,
+      usageComplete: false,
+      status: "fallback",
+      timedOut: true,
+    }),
+  ];
+
+  const summary = summarizeChatbotUsage(
+    "model-a",
+    first,
+  );
+
+  assert.equal(summary.samples, 2);
+  assert.equal(summary.completeUsageSamples, 2);
+  assert.equal(summary.promptTokens, 300);
+  assert.equal(summary.completionTokens, 150);
+  assert.equal(summary.totalTokens, 450);
+  assert.equal(summary.averageTotalTokens, 225);
+  assert.equal(summary.averageDurationMs, 1_500);
+
+  const incomplete = summarizeChatbotUsage(
+    "model-b",
+    second,
+  );
+  assert.equal(incomplete.completeUsageSamples, 1);
+  assert.equal(incomplete.fallbackSamples, 1);
+  assert.equal(incomplete.timeoutSamples, 1);
+  assert.equal(
+    sharedQuestionCount(first, second),
+    1,
+    "Model comparison must pair identical hashed questions",
+  );
+}
+
 /**
  * Test 6: Exact count intent detection and deterministic answers.
  */
@@ -1240,6 +1451,11 @@ async function main() {
   await asyncStep(
     "bounded D1 graph indexing statements",
     validateGraphIndexing,
+  );
+
+  step(
+    "privacy-preserving model token statistics",
+    validateUsageStatistics,
   );
 
   step(

@@ -219,6 +219,8 @@ const messagesJson = JSON.stringify(messages).replace(/</g, "\\u003c");
     `drbulja-chatbot:verification:v${VERIFICATION_STORAGE_VERSION}`;
   const MAX_STORED_MESSAGES = 24;
   const MAX_STORED_TEXT_LENGTH = 8_000;
+  const MAX_CONTEXT_MESSAGES = 6;
+  const MAX_CONTEXT_TEXT_LENGTH = 1_200;
 
   type InlineToken = {
     start: number;
@@ -1052,6 +1054,12 @@ const messagesJson = JSON.stringify(messages).replace(/</g, "\\u003c");
       const submittedToken = verifiedSession
         ? ""
         : turnstileToken;
+      const conversationContext = conversationHistory
+        .slice(-MAX_CONTEXT_MESSAGES)
+        .map((message) => ({
+          role: message.role,
+          content: message.content.slice(0, MAX_CONTEXT_TEXT_LENGTH),
+        }));
       // A Turnstile token must not be reused, even after a failed request.
       if (!verifiedSession) {
         turnstileToken = "";
@@ -1072,6 +1080,7 @@ const messagesJson = JSON.stringify(messages).replace(/</g, "\\u003c");
             question,
             locale,
             turnstileToken: submittedToken,
+            history: conversationContext,
           }),
           signal: AbortSignal.timeout(55_000),
         });

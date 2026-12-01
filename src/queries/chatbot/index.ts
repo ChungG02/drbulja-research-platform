@@ -153,7 +153,24 @@ export type {
 } from "./response-language";
 
 // ============================================
-// 8. Exact structured questions
+// 8. Privacy-preserving model usage metrics
+// ============================================
+
+export {
+  recordChatbotModelUsage,
+  summarizeChatbotUsage,
+  sharedQuestionCount,
+} from "./usage";
+
+export type {
+  ChatbotTokenUsage,
+  ChatbotModelUsageInput,
+  ChatbotUsageSample,
+  ChatbotUsageSummary,
+} from "./usage";
+
+// ============================================
+// 9. Exact structured questions
 // ============================================
 
 export {
@@ -172,7 +189,7 @@ export type {
 } from "./structured-query";
 
 // ============================================
-// 9. Indexing and Synchronization
+// 10. Indexing and Synchronization
 // ============================================
 
 export {

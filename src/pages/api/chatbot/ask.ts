@@ -29,8 +29,10 @@ import {
 
 export const prerender = false;
 
-const MAX_REQUEST_BYTES = 6144;
+const MAX_REQUEST_BYTES = 16_384;
 const MAX_QUESTION_LENGTH = 600;
+const MAX_HISTORY_MESSAGES = 6;
+const MAX_HISTORY_MESSAGE_LENGTH = 1_200;
 
 const TURNSTILE_ACTION = "chatbot_ask";
 const VERIFICATION_COOKIE =
@@ -90,6 +92,11 @@ function json(
     status,
     headers,
   });
+}
+
+interface ConversationTurn {
+  role: "user" | "assistant";
+  content: string;
 }
 
 function toBase64Url(
@@ -320,6 +327,7 @@ async function readBody(
   question: string;
   locale: SiteLocale;
   turnstileToken: string;
+  history: ConversationTurn[];
 }> {
   const type =
     request.headers.get("content-type") ?? "";
@@ -451,10 +459,55 @@ async function readBody(
     );
   }
 
+  const rawHistory = value.history ?? [];
+
+  if (
+    !Array.isArray(rawHistory) ||
+    rawHistory.length > MAX_HISTORY_MESSAGES
+  ) {
+    throw new Error(
+      `history must contain at most ${MAX_HISTORY_MESSAGES} messages`,
+    );
+  }
+
+  const history: ConversationTurn[] = rawHistory.map((item) => {
+    if (
+      !item ||
+      typeof item !== "object" ||
+      Array.isArray(item)
+    ) {
+      throw new Error("history messages must be objects");
+    }
+
+    const message = item as Record<string, unknown>;
+    if (
+      (message.role !== "user" && message.role !== "assistant") ||
+      typeof message.content !== "string"
+    ) {
+      throw new Error("history messages must have a valid role and content");
+    }
+
+    const content = message.content.trim();
+    if (
+      content.length < 1 ||
+      content.length > MAX_HISTORY_MESSAGE_LENGTH
+    ) {
+      throw new Error(
+        `history message content must contain 1-${MAX_HISTORY_MESSAGE_LENGTH} characters`,
+      );
+    }
+
+    return {
+      role: message.role,
+      content,
+    };
+  });
+
   return {
     question,
     locale,
     turnstileToken,
+    history,
   };
 }
 
@@ -762,6 +815,7 @@ export const POST: APIRoute = async (
         body: JSON.stringify({
           question: input.question,
           locale: input.locale,
+          history: input.history,
         }),
       },
     );
