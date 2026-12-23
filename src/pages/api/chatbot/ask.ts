@@ -1,4 +1,3 @@
-
 /**
  * DrBulja Public Chatbot API
  *
@@ -23,9 +22,15 @@ import {
   type SiteLocale,
 } from "@site/config/locale";
 
+import { POST as internalAnswer } from "../internal/chatbot/answer";
+
 import {
-  POST as internalAnswer,
-} from "../internal/chatbot/answer";
+  beginConversationTurn,
+  finishConversationTurn,
+  parseConversationId,
+  type ConversationOutcome,
+  type ConversationTurnHandle,
+} from "@queries/chatbot";
 
 export const prerender = false;
 
@@ -35,11 +40,9 @@ const MAX_HISTORY_MESSAGES = 6;
 const MAX_HISTORY_MESSAGE_LENGTH = 1_200;
 
 const TURNSTILE_ACTION = "chatbot_ask";
-const VERIFICATION_COOKIE =
-  "__Host-drbulja-chat-verification";
+const VERIFICATION_COOKIE = "__Host-drbulja-chat-verification";
 const VERIFICATION_SESSION_SECONDS = 8 * 60 * 60;
-const VERIFICATION_SESSION_MS =
-  VERIFICATION_SESSION_SECONDS * 1000;
+const VERIFICATION_SESSION_MS = VERIFICATION_SESSION_SECONDS * 1000;
 
 interface VerificationSessionPayload {
   version: 1;
@@ -49,12 +52,11 @@ interface VerificationSessionPayload {
 }
 
 interface RateLimitBinding {
-  limit(
-    options: { key: string },
-  ): Promise<{ success: boolean }>;
+  limit(options: { key: string }): Promise<{ success: boolean }>;
 }
 
 interface PublicBindings {
+  DB?: D1Database;
   CHATBOT_SYNC_TOKEN?: string;
   CHATBOT_TURNSTILE_SECRET?: string;
   CHATBOT_PUBLIC_ENABLED?: string;
@@ -71,21 +73,15 @@ function json(
 ): Response {
   const headers = new Headers({
     "Cache-Control": "no-store",
-    "Content-Security-Policy":
-      "default-src 'none'",
+    "Content-Security-Policy": "default-src 'none'",
     "X-Content-Type-Options": "nosniff",
     "X-Robots-Tag": "noindex, nofollow",
   });
 
   if (extraHeaders) {
-    new Headers(extraHeaders).forEach(
-      (headerValue, headerName) => {
-        headers.append(
-          headerName,
-          headerValue,
-        );
-      },
-    );
+    new Headers(extraHeaders).forEach((headerValue, headerName) => {
+      headers.append(headerName, headerValue);
+    });
   }
 
   return Response.json(value, {
@@ -99,9 +95,7 @@ interface ConversationTurn {
   content: string;
 }
 
-function toBase64Url(
-  bytes: Uint8Array,
-): string {
+function toBase64Url(bytes: Uint8Array): string {
   let binary = "";
 
   for (const byte of bytes) {
@@ -114,9 +108,7 @@ function toBase64Url(
     .replace(/=+$/g, "");
 }
 
-function fromBase64Url(
-  value: string,
-): Uint8Array | null {
+function fromBase64Url(value: string): Uint8Array | null {
   if (!/^[A-Za-z0-9_-]+$/.test(value)) {
     return null;
   }
@@ -124,35 +116,23 @@ function fromBase64Url(
   const base64 = value
     .replace(/-/g, "+")
     .replace(/_/g, "/")
-    .padEnd(
-      Math.ceil(value.length / 4) * 4,
-      "=",
-    );
+    .padEnd(Math.ceil(value.length / 4) * 4, "=");
 
   try {
     const binary = atob(base64);
-    return Uint8Array.from(
-      binary,
-      (character) => character.charCodeAt(0),
-    );
+    return Uint8Array.from(binary, (character) => character.charCodeAt(0));
   } catch {
     return null;
   }
 }
 
-function toArrayBuffer(
-  bytes: Uint8Array,
-): ArrayBuffer {
-  const buffer = new ArrayBuffer(
-    bytes.byteLength,
-  );
+function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
+  const buffer = new ArrayBuffer(bytes.byteLength);
   new Uint8Array(buffer).set(bytes);
   return buffer;
 }
 
-async function verificationKey(
-  secret: string,
-): Promise<CryptoKey> {
+async function verificationKey(secret: string): Promise<CryptoKey> {
   return crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(secret),
@@ -165,13 +145,9 @@ async function verificationKey(
   );
 }
 
-function verificationSigningInput(
-  encodedPayload: string,
-): ArrayBuffer {
+function verificationSigningInput(encodedPayload: string): ArrayBuffer {
   return toArrayBuffer(
-    new TextEncoder().encode(
-      `drbulja-chat-verification.v1.${encodedPayload}`,
-    ),
+    new TextEncoder().encode(`drbulja-chat-verification.v1.${encodedPayload}`),
   );
 }
 
@@ -183,8 +159,7 @@ async function createVerificationSession(
   expiresAt: number;
 }> {
   const issuedAt = Date.now();
-  const expiresAt =
-    issuedAt + VERIFICATION_SESSION_MS;
+  const expiresAt = issuedAt + VERIFICATION_SESSION_MS;
   const payload: VerificationSessionPayload = {
     version: 1,
     issuedAt,
@@ -192,9 +167,7 @@ async function createVerificationSession(
     hostname: hostname.toLowerCase(),
   };
   const encodedPayload = toBase64Url(
-    new TextEncoder().encode(
-      JSON.stringify(payload),
-    ),
+    new TextEncoder().encode(JSON.stringify(payload)),
   );
   const signature = await crypto.subtle.sign(
     "HMAC",
@@ -203,16 +176,12 @@ async function createVerificationSession(
   );
 
   return {
-    token:
-      `${encodedPayload}.${toBase64Url(new Uint8Array(signature))}`,
+    token: `${encodedPayload}.${toBase64Url(new Uint8Array(signature))}`,
     expiresAt,
   };
 }
 
-function readCookie(
-  request: Request,
-  name: string,
-): string | null {
+function readCookie(request: Request, name: string): string | null {
   const header = request.headers.get("cookie");
   if (!header) return null;
 
@@ -220,9 +189,7 @@ function readCookie(
     const separator = part.indexOf("=");
     if (separator < 1) continue;
 
-    if (
-      part.slice(0, separator).trim() === name
-    ) {
+    if (part.slice(0, separator).trim() === name) {
       return part.slice(separator + 1).trim();
     }
   }
@@ -235,10 +202,7 @@ async function readVerificationSession(
   secret: string,
   expectedHostname: string,
 ): Promise<number | null> {
-  const token = readCookie(
-    request,
-    VERIFICATION_COOKIE,
-  );
+  const token = readCookie(request, VERIFICATION_COOKIE);
 
   if (!token || token.length > 2048) {
     return null;
@@ -266,10 +230,7 @@ async function readVerificationSession(
 
   try {
     payload = JSON.parse(
-      new TextDecoder(
-        "utf-8",
-        { fatal: true },
-      ).decode(payloadBytes),
+      new TextDecoder("utf-8", { fatal: true }).decode(payloadBytes),
     ) as VerificationSessionPayload;
   } catch {
     return null;
@@ -281,12 +242,10 @@ async function readVerificationSession(
     payload.version !== 1 ||
     !Number.isSafeInteger(payload.issuedAt) ||
     !Number.isSafeInteger(payload.expiresAt) ||
-    payload.hostname !==
-      expectedHostname.toLowerCase() ||
+    payload.hostname !== expectedHostname.toLowerCase() ||
     payload.issuedAt > now + 60_000 ||
     payload.expiresAt <= now ||
-    payload.expiresAt - payload.issuedAt !==
-      VERIFICATION_SESSION_MS
+    payload.expiresAt - payload.issuedAt !== VERIFICATION_SESSION_MS
   ) {
     return null;
   }
@@ -294,9 +253,7 @@ async function readVerificationSession(
   return payload.expiresAt;
 }
 
-function verificationCookie(
-  token: string,
-): string {
+function verificationCookie(token: string): string {
   return [
     `${VERIFICATION_COOKIE}=${token}`,
     "Path=/",
@@ -321,31 +278,23 @@ function clearVerificationCookie(): string {
 /**
  * Read bounded JSON input.
  */
-async function readBody(
-  request: Request,
-): Promise<{
+async function readBody(request: Request): Promise<{
   question: string;
   locale: SiteLocale;
   turnstileToken: string;
   history: ConversationTurn[];
+  conversationId: string;
 }> {
-  const type =
-    request.headers.get("content-type") ?? "";
+  const type = request.headers.get("content-type") ?? "";
 
-  if (
-    !/^application\/json(?:\s*;|\s*$)/i.test(type)
-  ) {
-    throw new Error(
-      "Content-Type must be application/json",
-    );
+  if (!/^application\/json(?:\s*;|\s*$)/i.test(type)) {
+    throw new Error("Content-Type must be application/json");
   }
 
   const reader = request.body?.getReader();
 
   if (!reader) {
-    throw new Error(
-      "JSON body is required",
-    );
+    throw new Error("JSON body is required");
   }
 
   let size = 0;
@@ -353,8 +302,7 @@ async function readBody(
 
   try {
     while (true) {
-      const { value, done } =
-        await reader.read();
+      const { value, done } = await reader.read();
 
       if (done) break;
 
@@ -363,9 +311,7 @@ async function readBody(
       if (size > MAX_REQUEST_BYTES) {
         await reader.cancel();
 
-        throw new Error(
-          "Request body is too large",
-        );
+        throw new Error("Request body is too large");
       }
 
       chunks.push(value);
@@ -386,96 +332,58 @@ async function readBody(
 
   try {
     parsed = JSON.parse(
-      new TextDecoder(
-        "utf-8",
-        { fatal: true },
-      ).decode(bytes),
+      new TextDecoder("utf-8", { fatal: true }).decode(bytes),
     );
   } catch {
-    throw new Error(
-      "Invalid JSON or UTF-8",
-    );
+    throw new Error("Invalid JSON or UTF-8");
   }
 
-  if (
-    !parsed ||
-    typeof parsed !== "object" ||
-    Array.isArray(parsed)
-  ) {
-    throw new Error(
-      "JSON body must be an object",
-    );
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("JSON body must be an object");
   }
 
-  const value =
-    parsed as Record<string, unknown>;
+  const value = parsed as Record<string, unknown>;
 
   if (typeof value.question !== "string") {
-    throw new Error(
-      "question must be a string",
-    );
+    throw new Error("question must be a string");
   }
 
-  const question =
-    value.question.trim();
+  const question = value.question.trim();
 
   const locale = value.locale ?? "en";
 
-  if (
-    !isSiteLocale(locale) ||
-    !SITE_LOCALES.includes(locale)
-  ) {
-    throw new Error(
-      "Invalid or disabled locale",
-    );
+  if (!isSiteLocale(locale) || !SITE_LOCALES.includes(locale)) {
+    throw new Error("Invalid or disabled locale");
   }
 
-  if (
-    question.length < 3 ||
-    question.length > MAX_QUESTION_LENGTH
-  ) {
-    throw new Error(
-      "question must contain 3-600 characters",
-    );
+  if (question.length < 3 || question.length > MAX_QUESTION_LENGTH) {
+    throw new Error("question must contain 3-600 characters");
   }
 
   if (
     value.turnstileToken !== undefined &&
     typeof value.turnstileToken !== "string"
   ) {
-    throw new Error(
-      "turnstileToken must be a string",
-    );
+    throw new Error("turnstileToken must be a string");
   }
 
   const turnstileToken =
-    typeof value.turnstileToken === "string"
-      ? value.turnstileToken.trim()
-      : "";
+    typeof value.turnstileToken === "string" ? value.turnstileToken.trim() : "";
 
   if (turnstileToken.length > 2048) {
-    throw new Error(
-      "turnstileToken is too long",
-    );
+    throw new Error("turnstileToken is too long");
   }
 
   const rawHistory = value.history ?? [];
 
-  if (
-    !Array.isArray(rawHistory) ||
-    rawHistory.length > MAX_HISTORY_MESSAGES
-  ) {
+  if (!Array.isArray(rawHistory) || rawHistory.length > MAX_HISTORY_MESSAGES) {
     throw new Error(
       `history must contain at most ${MAX_HISTORY_MESSAGES} messages`,
     );
   }
 
   const history: ConversationTurn[] = rawHistory.map((item) => {
-    if (
-      !item ||
-      typeof item !== "object" ||
-      Array.isArray(item)
-    ) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
       throw new Error("history messages must be objects");
     }
 
@@ -488,10 +396,7 @@ async function readBody(
     }
 
     const content = message.content.trim();
-    if (
-      content.length < 1 ||
-      content.length > MAX_HISTORY_MESSAGE_LENGTH
-    ) {
+    if (content.length < 1 || content.length > MAX_HISTORY_MESSAGE_LENGTH) {
       throw new Error(
         `history message content must contain 1-${MAX_HISTORY_MESSAGE_LENGTH} characters`,
       );
@@ -508,6 +413,7 @@ async function readBody(
     locale,
     turnstileToken,
     history,
+    conversationId: parseConversationId(value.conversationId),
   };
 }
 
@@ -526,10 +432,7 @@ async function verifyTurnstile(
   });
 
   if (remoteIp) {
-    fields.set(
-      "remoteip",
-      remoteIp,
-    );
+    fields.set("remoteip", remoteIp);
   }
 
   const response = await fetch(
@@ -538,24 +441,20 @@ async function verifyTurnstile(
       method: "POST",
 
       headers: {
-        "Content-Type":
-          "application/x-www-form-urlencoded",
+        "Content-Type": "application/x-www-form-urlencoded",
       },
 
       body: fields,
 
-      signal:
-        AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(10000),
     },
   );
 
   if (!response.ok) {
-    throw new Error(
-      "Turnstile verification unavailable",
-    );
+    throw new Error("Turnstile verification unavailable");
   }
 
-  const data = await response.json() as {
+  const data = (await response.json()) as {
     success?: boolean;
     hostname?: string;
     action?: string;
@@ -563,8 +462,7 @@ async function verifyTurnstile(
 
   return (
     data.success === true &&
-    data.hostname?.toLowerCase() ===
-      expectedHostname.toLowerCase() &&
+    data.hostname?.toLowerCase() === expectedHostname.toLowerCase() &&
     data.action === TURNSTILE_ACTION
   );
 }
@@ -572,16 +470,12 @@ async function verifyTurnstile(
 /**
  * Public chatbot endpoint.
  */
-export const POST: APIRoute = async (
-  context,
-) => {
-  const bindings =
-    env as unknown as PublicBindings;
+export const POST: APIRoute = async (context) => {
+  const bindings = env as unknown as PublicBindings;
 
   const { request } = context;
 
-  const current =
-    new URL(request.url);
+  const current = new URL(request.url);
 
   /**
    * 1. Feature switch.
@@ -589,14 +483,10 @@ export const POST: APIRoute = async (
    * Public access is disabled until
    * security configuration is ready.
    */
-  if (
-    bindings.CHATBOT_PUBLIC_ENABLED !==
-    "true"
-  ) {
+  if (bindings.CHATBOT_PUBLIC_ENABLED !== "true") {
     return json(
       {
-        error:
-          "Public chatbot is not enabled",
+        error: "Public chatbot is not enabled",
       },
       503,
     );
@@ -612,8 +502,7 @@ export const POST: APIRoute = async (
   ) {
     return json(
       {
-        error:
-          "Public chatbot security is not configured",
+        error: "Public chatbot security is not configured",
       },
       503,
     );
@@ -624,13 +513,9 @@ export const POST: APIRoute = async (
    *
    * This does not replace Turnstile.
    */
-  const origin =
-    request.headers.get("origin");
+  const origin = request.headers.get("origin");
 
-  if (
-    !origin ||
-    origin !== current.origin
-  ) {
+  if (!origin || origin !== current.origin) {
     return json(
       {
         error: "Forbidden origin",
@@ -642,19 +527,14 @@ export const POST: APIRoute = async (
   /**
    * 4. Validate request.
    */
-  let input: Awaited<
-    ReturnType<typeof readBody>
-  >;
+  let input: Awaited<ReturnType<typeof readBody>>;
 
   try {
     input = await readBody(request);
   } catch (error) {
     return json(
       {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Invalid request",
+        error: error instanceof Error ? error.message : "Invalid request",
       },
       400,
     );
@@ -666,22 +546,17 @@ export const POST: APIRoute = async (
    * Approximate limit per Cloudflare
    * location, using visitor IP.
    */
-  const ip =
-    request.headers.get(
-      "cf-connecting-ip",
-    ) ?? "unknown";
+  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
 
   try {
-    const result =
-      await bindings.CHATBOT_RATE_LIMIT.limit({
-        key: `chatbot:${ip}`,
-      });
+    const result = await bindings.CHATBOT_RATE_LIMIT.limit({
+      key: `chatbot:${ip}`,
+    });
 
     if (!result.success) {
       return json(
         {
-          error:
-            "Too many questions. Please try again later.",
+          error: "Too many questions. Please try again later.",
         },
         429,
       );
@@ -689,8 +564,7 @@ export const POST: APIRoute = async (
   } catch {
     return json(
       {
-        error:
-          "Rate limiting is unavailable",
+        error: "Rate limiting is unavailable",
       },
       503,
     );
@@ -703,12 +577,11 @@ export const POST: APIRoute = async (
   let verificationExpiresAt: number | null = null;
 
   try {
-    verificationExpiresAt =
-      await readVerificationSession(
-        request,
-        bindings.CHATBOT_SYNC_TOKEN,
-        current.hostname,
-      );
+    verificationExpiresAt = await readVerificationSession(
+      request,
+      bindings.CHATBOT_SYNC_TOKEN,
+      current.hostname,
+    );
   } catch {
     verificationExpiresAt = null;
   }
@@ -719,59 +592,48 @@ export const POST: APIRoute = async (
     if (!input.turnstileToken) {
       return json(
         {
-          error:
-            "Human verification is required",
+          error: "Human verification is required",
           code: "verification_required",
         },
         403,
         {
-          "Set-Cookie":
-            clearVerificationCookie(),
+          "Set-Cookie": clearVerificationCookie(),
         },
       );
     }
 
     try {
-      const verified =
-        await verifyTurnstile(
-          bindings.CHATBOT_TURNSTILE_SECRET,
-          input.turnstileToken,
-          current.hostname,
-          request.headers.get(
-            "cf-connecting-ip",
-          ),
-        );
+      const verified = await verifyTurnstile(
+        bindings.CHATBOT_TURNSTILE_SECRET,
+        input.turnstileToken,
+        current.hostname,
+        request.headers.get("cf-connecting-ip"),
+      );
 
       if (!verified) {
         return json(
           {
-            error:
-              "Human verification failed",
+            error: "Human verification failed",
             code: "verification_required",
           },
           403,
           {
-            "Set-Cookie":
-              clearVerificationCookie(),
+            "Set-Cookie": clearVerificationCookie(),
           },
         );
       }
 
-      const session =
-        await createVerificationSession(
-          bindings.CHATBOT_SYNC_TOKEN,
-          current.hostname,
-        );
+      const session = await createVerificationSession(
+        bindings.CHATBOT_SYNC_TOKEN,
+        current.hostname,
+      );
 
-      verificationExpiresAt =
-        session.expiresAt;
-      responseCookie =
-        verificationCookie(session.token);
+      verificationExpiresAt = session.expiresAt;
+      responseCookie = verificationCookie(session.token);
     } catch {
       return json(
         {
-          error:
-            "Human verification is temporarily unavailable",
+          error: "Human verification is temporarily unavailable",
         },
         503,
       );
@@ -786,6 +648,45 @@ export const POST: APIRoute = async (
     ? { "Set-Cookie": responseCookie }
     : undefined;
 
+  // Record only questions accepted by the existing security checks. No raw IP,
+  // verification token, browser-supplied transcript, or provider prompt is stored.
+  let storedTurn: ConversationTurnHandle | undefined;
+  try {
+    if (bindings.DB) {
+      storedTurn = await beginConversationTurn(bindings.DB, input);
+    } else {
+      console.error("[chatbot history] D1 binding unavailable");
+    }
+  } catch {
+    console.error("[chatbot history] Could not persist question");
+  }
+
+  async function persistOutcome(
+    outcome: ConversationOutcome,
+  ): Promise<boolean> {
+    if (!storedTurn || !bindings.DB) return false;
+    try {
+      await finishConversationTurn(bindings.DB, storedTurn, outcome);
+      return true;
+    } catch {
+      // Fail open: an unavailable history database must not break the RAG answer.
+      console.error("[chatbot history] Could not persist outcome");
+      return false;
+    }
+  }
+
+  async function recordedError(
+    error: string,
+    httpStatus: number,
+  ): Promise<Response> {
+    const historyStored = await persistOutcome({ status: "error", httpStatus });
+    return json(
+      { ...verifiedResponse, error, historyStored },
+      httpStatus,
+      verifiedHeaders,
+    );
+  }
+
   /**
    * 7. Build an authenticated request.
    *
@@ -795,30 +696,25 @@ export const POST: APIRoute = async (
    * No external HTTP request to
    * the same Worker is needed.
    */
-  const internalRequest =
-    new Request(
-      new URL(
-        "/api/internal/chatbot/answer",
-        current.origin,
-      ),
-      {
-        method: "POST",
+  const internalRequest = new Request(
+    new URL("/api/internal/chatbot/answer", current.origin),
+    {
+      method: "POST",
 
-        headers: {
-          Authorization:
-            `Bearer ${bindings.CHATBOT_SYNC_TOKEN}`,
+      headers: {
+        Authorization: `Bearer ${bindings.CHATBOT_SYNC_TOKEN}`,
 
-          "Content-Type":
-            "application/json",
-        },
-
-        body: JSON.stringify({
-          question: input.question,
-          locale: input.locale,
-          history: input.history,
-        }),
+        "Content-Type": "application/json",
       },
-    );
+
+      body: JSON.stringify({
+        question: input.question,
+        locale: input.locale,
+        history: input.history,
+        model: "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      }),
+    },
+  );
 
   /**
    * 8. Reuse the existing RAG API.
@@ -831,15 +727,7 @@ export const POST: APIRoute = async (
       request: internalRequest,
     });
   } catch {
-    return json(
-      {
-        ...verifiedResponse,
-        error:
-          "Unable to process your question",
-      },
-      502,
-      verifiedHeaders,
-    );
+    return recordedError("Unable to process your question", 502);
   }
 
   /**
@@ -847,22 +735,13 @@ export const POST: APIRoute = async (
    */
   if (!result.ok) {
     const code =
-      result.status === 429
-        ? 429
-        : result.status === 504
-          ? 504
-          : 502;
+      result.status === 429 ? 429 : result.status === 504 ? 504 : 502;
 
-    return json(
-      {
-        ...verifiedResponse,
-        error:
-          code === 429
-            ? "The assistant is busy. Please try again later."
-            : "The assistant is temporarily unavailable.",
-      },
+    return recordedError(
+      code === 429
+        ? "The assistant is busy. Please try again later."
+        : "The assistant is temporarily unavailable.",
       code,
-      verifiedHeaders,
     );
   }
 
@@ -874,49 +753,27 @@ export const POST: APIRoute = async (
   try {
     payload = await result.json();
   } catch {
-    return json(
-      {
-        ...verifiedResponse,
-        error:
-          "Invalid assistant response",
-      },
-      502,
-      verifiedHeaders,
-    );
+    return recordedError("Invalid assistant response", 502);
   }
 
-  if (
-    !payload ||
-    typeof payload !== "object" ||
-    Array.isArray(payload)
-  ) {
-    return json(
-      {
-        ...verifiedResponse,
-        error:
-          "Invalid assistant response",
-      },
-      502,
-      verifiedHeaders,
-    );
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return recordedError("Invalid assistant response", 502);
   }
 
-  const answer =
-    payload as Record<string, unknown>;
+  const answer = payload as Record<string, unknown>;
 
-  if (
-    typeof answer.answer !== "string"
-  ) {
-    return json(
-      {
-        ...verifiedResponse,
-        error:
-          "Invalid assistant response",
-      },
-      502,
-      verifiedHeaders,
-    );
+  if (typeof answer.answer !== "string" || !answer.answer.trim()) {
+    return recordedError("Invalid assistant response", 502);
   }
+
+  const historyStored = await persistOutcome({
+    status: "answered",
+    answer: answer.answer,
+    sources: answer.sources,
+    model: answer.model,
+    incomplete: answer.incomplete === true,
+    degraded: answer.degraded === true,
+  });
 
   /**
    * 11. Return public-safe fields.
@@ -924,26 +781,19 @@ export const POST: APIRoute = async (
   return json(
     {
       ...verifiedResponse,
+      historyStored,
       question: input.question,
       locale: input.locale,
 
       answer: answer.answer,
 
-      model:
-        typeof answer.model === "string"
-          ? answer.model
-          : undefined,
+      model: typeof answer.model === "string" ? answer.model : undefined,
 
-      sources:
-        Array.isArray(answer.sources)
-          ? answer.sources
-          : [],
+      sources: Array.isArray(answer.sources) ? answer.sources : [],
 
-      incomplete:
-        answer.incomplete === true,
+      incomplete: answer.incomplete === true,
 
-      degraded:
-        answer.degraded === true,
+      degraded: answer.degraded === true,
     },
     200,
     verifiedHeaders,

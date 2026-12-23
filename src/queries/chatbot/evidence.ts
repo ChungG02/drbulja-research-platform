@@ -63,22 +63,35 @@ const DEFAULT_MAX_TOTAL_CHARACTERS = 7800;
 
 const ANSWER_PLANS: Record<ChatbotAnswerMode, string[]> = {
   calculation: [
-    "State the source-supported input values before calculating.",
-    "Show the formula and substitutions, then give the result with units.",
-    "Separate source facts from any derived result or engineering inference.",
+    "Identify the required input values and their units.",
+    "Present the formula, substitution, and calculated result in a logical sequence.",
+    "Distinguish source-supported facts from derived calculations and engineering assumptions.",
+    "State the final numerical result once unless repetition is necessary for interpretation.",
   ],
+
   comparison: [
-    "Compare the requested items using the same criteria.",
-    "State the decisive similarities and differences before the conclusion.",
-    "Do not declare a winner unless the evidence supports the decision criteria.",
+    "Compare the requested items using consistent criteria.",
+    "Use a table when it makes the comparison clearer.",
+    "Highlight only meaningful similarities, differences, and trade-offs.",
+    "Provide a recommendation only when supported by the evidence and requested criteria.",
+    "Do not repeat the comparison in a separate conclusion.",
   ],
+
   list: [
-    "Return a concise, complete list supported by the selected evidence.",
+    "Return a concise and complete list supported by the selected evidence.",
+    "Group related items when appropriate.",
+    "Avoid duplicate or semantically equivalent list items.",
     "Keep names, identifiers, frequencies, years, and units exactly as sourced.",
+    "Do not repeat the list in a summary paragraph.",
   ],
+
   explanation: [
-    "Begin with a direct answer to the question.",
-    "Then explain only the source-supported details needed to understand it.",
+    "Answer the user's main question directly.",
+    "Address each requested sub-question once.",
+    "Add supporting details only when they provide new and relevant information.",
+    "Group related limitations or missing information into a single section when needed.",
+    "Provide practical next steps only when relevant.",
+    "Do not restate the opening answer in a conclusion.",
   ],
 };
 
@@ -91,9 +104,7 @@ function foldedQuestion(value: string): string {
     .trim();
 }
 
-export function detectAnswerMode(
-  question: string,
-): ChatbotAnswerMode {
+export function detectAnswerMode(question: string): ChatbotAnswerMode {
   const folded = foldedQuestion(question);
 
   if (
@@ -131,11 +142,7 @@ function boundedInteger(
 ): number {
   if (value === undefined) return fallback;
 
-  if (
-    !Number.isSafeInteger(value) ||
-    value < min ||
-    value > max
-  ) {
+  if (!Number.isSafeInteger(value) || value < min || value > max) {
     throw new Error(
       `Evidence limit must be an integer between ${min} and ${max}`,
     );
@@ -145,22 +152,14 @@ function boundedInteger(
 }
 
 function normalizedText(value: string): string {
-  return value
-    .normalize("NFKC")
-    .replace(/\s+/g, " ")
-    .trim();
+  return value.normalize("NFKC").replace(/\s+/g, " ").trim();
 }
 
 function fingerprint(value: string): string {
-  return normalizedText(value)
-    .toLocaleLowerCase("en")
-    .slice(0, 800);
+  return normalizedText(value).toLocaleLowerCase("en").slice(0, 800);
 }
 
-function truncateAtBoundary(
-  value: string,
-  maxCharacters: number,
-): string {
+function truncateAtBoundary(value: string, maxCharacters: number): string {
   const cleaned = value.trim();
 
   if (cleaned.length <= maxCharacters) {
@@ -180,9 +179,10 @@ function truncateAtBoundary(
     }
   }
 
-  const result = boundary >= minimumBoundary
-    ? slice.slice(0, boundary)
-    : slice.replace(/\s+\S*$/u, "");
+  const result =
+    boundary >= minimumBoundary
+      ? slice.slice(0, boundary)
+      : slice.replace(/\s+\S*$/u, "");
 
   return `${result.trimEnd()}…`;
 }
@@ -212,10 +212,7 @@ function isRelevantCandidate(
     return true;
   }
 
-  return (
-    topScore > 0 &&
-    candidate.score >= topScore * 0.72
-  );
+  return topScore > 0 && candidate.score >= topScore * 0.72;
 }
 
 /**
@@ -257,9 +254,10 @@ export function selectEvidenceContexts(
     throw new Error("Evidence origin must use HTTPS");
   }
 
-  const topScore = candidates.find((candidate) =>
-    Number.isFinite(candidate.score) && candidate.score > 0
-  )?.score ?? 0;
+  const topScore =
+    candidates.find(
+      (candidate) => Number.isFinite(candidate.score) && candidate.score > 0,
+    )?.score ?? 0;
 
   interface SourceGroup {
     url: string;
@@ -333,14 +331,13 @@ export function selectEvidenceContexts(
   for (const group of orderedGroups) {
     const blocks: string[] = [];
 
-    const orderedChunks = [...group.chunks].sort((left, right) => (
-      left.chunkIndex - right.chunkIndex ||
-      right.score - left.score
-    ));
+    const orderedChunks = [...group.chunks].sort(
+      (left, right) =>
+        left.chunkIndex - right.chunkIndex || right.score - left.score,
+    );
 
     for (const candidate of orderedChunks) {
-      const remaining =
-        maxTotalCharacters - contextCharacters;
+      const remaining = maxTotalCharacters - contextCharacters;
 
       if (remaining < 240) break;
 

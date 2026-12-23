@@ -13,7 +13,7 @@
     "generate:source-media-fallbacks": "node scripts/source-media-fallbacks.mjs",
     "build": "pnpm generate:source-media-fallbacks && astro build",
     "preview": "astro preview",
-    "deploy": "pnpm build && wrangler deploy",
+    "deploy": "pnpm build && pnpm chatbot:migrate:conversations && wrangler deploy",
     "typecheck": "astro check",
     "verify:baseline": "node scripts/verify-baseline.mjs",
     "seed:validate": "emdash seed seed/seed.json --validate",
@@ -44,7 +44,9 @@
     "chatbot:usage-report": "node --experimental-strip-types scripts/chatbot-usage-report.mjs",
     "chatbot:benchmark": "node scripts/chatbot-model-benchmark.mjs",
     "verify:wordpress-urls": "node scripts/verify-wordpress-permalinks.mjs",
-    "analyze:unused": "knip --cache --no-progress --reporter compact --no-exit-code"
+    "analyze:unused": "knip --cache --no-progress --reporter compact --no-exit-code",
+    "chatbot:migrate:conversations": "wrangler d1 execute drbulja --remote --config wrangler.jsonc --file migrations/0005_chatbot_conversations.sql --yes",
+    "verify:chatbot:conversations": "node --experimental-strip-types --experimental-sqlite scripts/verify-chatbot-conversations.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.3.4",

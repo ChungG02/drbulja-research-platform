@@ -210,3 +210,6 @@ export type {
   ScheduledChatbotBindings,
   ScheduledChatbotSyncOptions,
 } from "./scheduled-sync";
+
+export { beginConversationTurn, finishConversationTurn, parseConversationId } from "./conversations";
+export type { ConversationOutcome, ConversationTurnHandle } from "./conversations";

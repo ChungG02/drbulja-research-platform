@@ -590,6 +590,7 @@ const messagesJson = JSON.stringify(messages).replace(/</g, "\\u003c");
     let busy = false;
     let verifiedSession = false;
     let conversationHistory: StoredMessage[] = [];
+    let conversationId: string = crypto.randomUUID();
 
     const api = (): TurnstileAPI | undefined =>
       (window as Window & { turnstile?: TurnstileAPI }).turnstile;
@@ -734,6 +735,7 @@ const messagesJson = JSON.stringify(messages).replace(/</g, "\\u003c");
         const stored = JSON.parse(raw) as {
           version?: unknown;
           messages?: unknown;
+          conversationId?: unknown;
         };
 
         if (
@@ -741,6 +743,11 @@ const messagesJson = JSON.stringify(messages).replace(/</g, "\\u003c");
           !Array.isArray(stored.messages)
         ) {
           return [];
+        }
+
+        if (typeof stored.conversationId === "string" &&
+          /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(stored.conversationId)) {
+          conversationId = stored.conversationId;
         }
 
         const restored: StoredMessage[] = [];
@@ -786,6 +793,7 @@ const messagesJson = JSON.stringify(messages).replace(/</g, "\\u003c");
           storageKey,
           JSON.stringify({
             version: HISTORY_STORAGE_VERSION,
+            conversationId,
             messages: conversationHistory.slice(-MAX_STORED_MESSAGES),
           }),
         );
@@ -1019,6 +1027,7 @@ const messagesJson = JSON.stringify(messages).replace(/</g, "\\u003c");
       if (busy) return;
 
       conversationHistory = [];
+      conversationId = crypto.randomUUID();
       try {
         window.localStorage.removeItem(storageKey);
       } catch {
@@ -1081,8 +1090,9 @@ const messagesJson = JSON.stringify(messages).replace(/</g, "\\u003c");
             locale,
             turnstileToken: submittedToken,
             history: conversationContext,
+            conversationId,
           }),
-          signal: AbortSignal.timeout(55_000),
+          signal: AbortSignal.timeout(100_000),
         });
 
         const payload: AskResponse = await response.json();
